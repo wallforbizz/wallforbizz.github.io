@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WallForBizz onboarding prototype</title>
-<meta name="claude:search" content="A clickable end-to-end prototype of the WallForBizz sign-up and onboarding flow with a cinematic full-screen intro for Premium pages: landing page, sign-up with validation, welcome questions, a five-step page builder with live phone preview, map location picker, AI tagline suggestions, editable link labels, a one-screen page layout with big buttons and small icons, Basic and Premium plans with photo or video backgrounds, a page-is-live celebration and an owner dashboard with tour, checklist, stats, review wall, QR and a 7-day trial paywall. Light and dark themes. Similar to Linktree or Famewall onboarding.">
+<meta name="claude:search" content="A clickable end-to-end prototype of the WallForBizz sign-up and onboarding flow with a cinematic full-screen intro for Premium pages: landing page, sign-up with validation, welcome questions, a five-step page builder with live phone preview, map location picker, AI tagline suggestions, editable link labels, a one-screen page layout with big buttons and small icons, Basic and Premium plans with photo or video backgrounds, a page-is-live celebration and an owner dashboard with tour, checklist, stats, review wall, QR and a 7-day trial paywall. Light and dark themes. Published pages get a shareable link that opens the live page with working buttons. Similar to Linktree or Famewall onboarding.">
+<meta name="description" content="Call, WhatsApp, location, menu and UPI on one beautiful page. Tap to open.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WallForBizz">
+<meta property="og:title" content="WallForBizz · A digital house for your business">
+<meta property="og:description" content="Call, WhatsApp, location, menu and UPI on one beautiful page. Tap to open.">
+<meta property="og:url" content="https://wallforbizz.github.io/demo/">
+<meta property="og:image" content="https://wallforbizz.github.io/demo/og.jpg">
+<meta property="og:image:secure_url" content="https://wallforbizz.github.io/demo/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WallForBizz: a phone showing The Cupid's page with Call, WhatsApp, Directions and UPI buttons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wallforbizz.github.io/demo/og.jpg">
+<meta name="theme-color" content="#1c0a29">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20672%20641%22%3E%3Cpath%20fill%3D%22%23FC5D5C%22%20d%3D%22M0%200H524A148%20148%200%200%201%20672%20148A126%20126%200%200%201%20546%20274H0Z%22/%3E%3Cpath%20fill%3D%22%23FDAC4D%22%20d%3D%22M0%20305H254A135%20135%200%200%201%20389%20440V641H0Z%22/%3E%3Cpath%20fill%3D%22%23FCEB9B%22%20d%3D%22M414%20641V433A128.5%20135%200%200%201%20671%20433V641Z%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
@@ -442,6 +458,10 @@ input.bad,.bad input,.phf.bad{border-color:var(--co)!important}
 .pg-rc b{display:block;font-size:11.5px;color:var(--pm);margin-top:3px;font-weight:600}
 .pg-made{flex:none;padding:8px 10px 12px;text-align:center;font-size:11px;color:var(--pm);display:flex;gap:6px;justify-content:center;align-items:center}
 .pg-made svg{width:12px;height:12px}
+.pg a{color:inherit;text-decoration:none}a.pg-main,a.pg-btn,a.pg-ic{cursor:pointer;-webkit-tap-highlight-color:transparent}a.pg-main:active,a.pg-btn:active,a.pg-ic:active{transform:scale(.97)}
+#viewer{position:fixed;inset:0;z-index:100;background:#120a16;display:grid;place-items:center}
+#viewer .vbox{position:relative;width:min(480px,100vw);height:100dvh;overflow:hidden;box-shadow:0 0 80px #0008}
+#viewer .verr{color:#fff4e3;text-align:center;padding:24px;display:grid;gap:14px;justify-items:center}
 /* cinematic intro (Premium) */
 .pg-intro{position:absolute;inset:0;z-index:6;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:9px;padding:24px 18px;text-align:center;color:var(--ic);background:radial-gradient(circle at 50% 36%,var(--i1) 0,var(--a) 48%,var(--i2) 100%);clip-path:circle(150% at 50% 24%);animation:ciris .8s cubic-bezier(.7,0,.3,1) 3.7s forwards;cursor:pointer}
 @keyframes ciris{to{clip-path:circle(0% at 50% 24%);visibility:hidden}}
@@ -759,23 +779,89 @@ function renderPage(st,opt={}){
   const logoIn=st.logo?`<img src="${st.logo}" alt="">`:esc(initials(st.biz.name));
   const logo=`<div class="pg-logo${st.logo?'':' ini'}">${logoIn}</div>`;
   const vis=visKeys(st),bigs=vis.filter(k=>sizeOf(st,k,vis)==='big'),n=Math.min(F.n||0,Math.max(0,bigs.length-1)),fb=bigs.slice(0,bigs.length-n),icons=vis.filter(k=>!fb.includes(k));
-  const bigH=fb.map((k,i)=>`<span class="${i===0?'pg-main'+(P&&P.shine?' shine':''):'pg-btn'}">${I(iconOf(k))}<span>${esc(label(st,k))}</span></span>`).join('');
+  const T=(k,cls,inner,extra='')=>opt.live?`<a class="${cls}" href="${esc(hrefOf(st,k))}"${/^(tel|mailto|upi):/.test(hrefOf(st,k))?'':' target="_blank" rel="noopener"'}${extra}>${inner}</a>`:`<span class="${cls}"${extra}>${inner}</span>`;
+  const bigH=fb.map((k,i)=>T(k,i===0?'pg-main'+(P&&P.shine?' shine':''):'pg-btn',`${I(iconOf(k))}<span>${esc(label(st,k))}</span>`)).join('');
   const canSave=has(st.links.phone)||has(st.links.whatsapp);
-  const icH=icons.map(k=>`<span class="pg-ic" title="${esc(label(st,k))}" aria-label="${esc(label(st,k))}">${I(iconOf(k))}</span>`).join('')+(canSave?`<span class="pg-ic" title="Save contact" aria-label="Save contact">${I('user')}</span>`:'');
+  const icH=icons.map(k=>T(k,'pg-ic',I(iconOf(k)),` title="${esc(label(st,k))}" aria-label="${esc(label(st,k))}"`)).join('')+(canSave?`<span class="pg-ic" title="Save contact" aria-label="Save contact"${opt.live?' data-act="vcard" role="button" tabindex="0" style="cursor:pointer"':''}>${I('user')}</span>`:'');
   const rv=(st.reviews||[]).filter(r=>r.ok),avg=rv.length?(rv.reduce((s,r)=>s+r.stars,0)/rv.length).toFixed(1):0,area=shortAddr(st.loc.address);
   const chips=[oi?`<span class="pg-chip${oi.open?'':' cl'}"><i></i>${oi.open?'Open now':'Closed'} · ${oi.txt}</span>`:'',area?`<span class="pg-chip">${I('pin')}${esc(area)}</span>`:'',rv.length?`<span class="pg-chip">★ ${avg} · ${rv.length} review${rv.length>1?'s':''}</span>`:''].join('');
   const intro=opt.intro&&P&&P.intro?introHTML(st):'';
   const cls=`pg f-${st.look.font}${F.lvl>=2?' tight':''}${F.lvl>=3?' l3':''}`;
-  return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
+  return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
 }
 /* Fit the page on one phone screen: hide the review quote, tighten, then turn the last big buttons into icons */
 let MEAS=null;
-function fitFor(st){
-  if(!MEAS){MEAS=document.createElement('div');MEAS.setAttribute('aria-hidden','true');MEAS.style.cssText='position:fixed;left:-10000px;top:0;width:280px;height:613px;visibility:hidden;pointer-events:none';document.body.appendChild(MEAS)}
+function fitFor(st,w=280,h=613){
+  if(!MEAS){MEAS=document.createElement('div');MEAS.setAttribute('aria-hidden','true');document.body.appendChild(MEAS)}
+  MEAS.style.cssText=`position:fixed;left:-10000px;top:0;width:${w}px;height:${h}px;visibility:hidden;pointer-events:none`;
   const vis=visKeys(st),nb=vis.filter(k=>sizeOf(st,k,vis)==='big').length,tries=[{lvl:0,n:0},{lvl:1,n:0},{lvl:2,n:0}];
   for(let i=1;i<nb;i++)tries.push({lvl:2,n:i});tries.push({lvl:3,n:Math.max(0,nb-1)});
-  for(const f of tries){MEAS.innerHTML=renderPage(st,{fit:f});const b=MEAS.querySelector('.pg-b');if(!b||b.scrollHeight<=b.clientHeight+1){MEAS.innerHTML='';return f}}
+  for(const f of tries){MEAS.innerHTML=renderPage(st,{fit:f,live:w!==280});const b=MEAS.querySelector('.pg-b');if(!b||b.scrollHeight<=b.clientHeight+1){MEAS.innerHTML='';return f}}
   MEAS.innerHTML='';return tries[tries.length-1];
+}
+/* ---------- demo share links: the link carries the whole page (no database) ---------- */
+const baseURL=()=>location.href.split('#')[0];
+const absURL=v=>/^https?:\/\//i.test(v)?v:'https://'+v;
+function hrefOf(st,k){
+  const v=String(k==='maps'?'':st.links[k]||'').trim();
+  switch(k){
+    case 'whatsapp':return 'https://wa.me/91'+mobDigits(v)+'?text='+encodeURIComponent('Hi '+(st.biz.name||'')+', I found you on WallForBizz.');
+    case 'phone':return 'tel:+91'+mobDigits(v);
+    case 'email':return 'mailto:'+v;
+    case 'instagram':return 'https://instagram.com/'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/.*$/,'');
+    case 'upi':return 'upi://pay?pa='+encodeURIComponent(v)+'&pn='+encodeURIComponent(st.biz.name||'')+'&cu=INR';
+    case 'maps':return st.loc.lat!=null?`https://www.google.com/maps/search/?api=1&query=${st.loc.lat},${st.loc.lng}`:has(st.loc.link)?absURL(st.loc.link.trim()):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((st.biz.name||'')+' '+st.loc.address);
+    default:return absURL(v);
+  }
+}
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+let TINY={src:'',out:''};
+function tinyLogo(src){return new Promise(res=>{if(!src)return res('');if(TINY.src===src)return res(TINY.out);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,96,96);const k=Math.min(96/im.width,96/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(96-w)/2,(96-h)/2,w,h);let o=c.toDataURL('image/webp',.72);if(!o.startsWith('data:image/webp'))o=c.toDataURL('image/jpeg',.72);TINY={src,out:o};res(o)};im.onerror=()=>res('');im.src=src})}
+async function packPage(withLogo){
+  const L={};LKEYS.forEach(k=>{if(has(S.links[k]))L[k]=S.links[k].trim()});
+  const d={v:1,cat:S.cat,biz:S.biz,loc:{address:S.loc.address,link:S.loc.lat!=null?'':S.loc.link,lat:S.loc.lat,lng:S.loc.lng},colors:S.colors,links:L,labels:S.labels,hours:S.hours,look:{theme:S.look.theme,pat:S.look.pat,font:S.look.font},prem:{intro:S.prem.intro,scene:S.prem.scene,domain:S.prem.domain,offer:S.prem.offer,shine:S.prem.shine},order:visKeys(S),size:S.size,sizedOnce:S.sizedOnce,plan:S.plan,tier:S.tier,reviews:withLogo?S.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
+  if(withLogo)d.logo=await tinyLogo(S.logo);
+  const json=JSON.stringify(d);
+  try{const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u(new Uint8Array(buf))}
+  catch(e){return 'j'+b64u(new TextEncoder().encode(json))}
+}
+async function unpackPage(code){
+  const t=code.slice(1),bytes=unb64u(t);let json;
+  if(code[0]==='z')json=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  else json=new TextDecoder().decode(bytes);
+  const d=JSON.parse(json),D=def(),st=Object.assign(D,d);
+  ['biz','loc','colors','labels','size','hours','look','prem'].forEach(k=>st[k]=Object.assign(def()[k],d[k]||{}));
+  st.links=Object.assign(def().links,d.links||{});st.prem.bg='none';st.look.bg='';st.logo=d.logo||'';st.reviews=d.reviews||[];
+  return st;
+}
+const shareLink=async withLogo=>baseURL()+'#p='+await packPage(withLogo);
+async function fillLive(){
+  if(!S.published)return;
+  try{
+    const full=await shareLink(true),lite=await shareLink(false);
+    $$('[data-live-href]').forEach(a=>{a.href=full});
+    $$('[data-live-text]').forEach(e=>{e.textContent=full;e.title=full});
+    $$('[data-wa-share]').forEach(a=>{a.href='https://wa.me/?text='+encodeURIComponent(`Check out ${S.biz.name}: ${full}`)});
+    $$('[data-qr]').forEach(e=>{e.innerHTML=qrSvg(lite)});
+  }catch(e){}
+}
+async function openViewer(code){
+  SCREENS.forEach(s=>{$('#s-'+s).hidden=true});$('#demoBtn').hidden=true;
+  const v=document.createElement('div');v.id='viewer';document.body.appendChild(v);
+  try{
+    const st=await unpackPage(code);document.title=(st.biz.name||'WallForBizz')+' · WallForBizz';
+    v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
+    const draw=intro=>{box.innerHTML=renderPage(st,{live:true,intro,fit:fitFor(st,box.clientWidth,box.clientHeight)})};
+    draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
+    VIEW=st;
+  }catch(e){v.innerHTML=`<div class="verr"><div style="width:44px">${MARK}</div><h2>This link didn’t open</h2><p style="color:#d3c0d9">It may have been cut off when it was copied. Ask for the link again.</p><a class="btn" href="${esc(baseURL())}">Make your own page</a></div>`}
+}
+let VIEW=null;
+function vcard(st){
+  const ph=mobDigits(st.links.phone||st.links.whatsapp||'');
+  const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+(st.biz.name||''),'ORG:'+(st.biz.name||''),ph?'TEL;TYPE=CELL:+91'+ph:'',has(st.links.email)?'EMAIL:'+st.links.email.trim():'',has(st.loc.address)?'ADR:;;'+st.loc.address.replace(/[;,]/g,' ')+';;;;':'','URL:'+location.href,'END:VCARD'].filter(Boolean);
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/vcard'}));a.download=slugify(st.biz.name||'contact')+'.vcf';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Couldn’t save the contact','Long-press the Call button to save the number instead.','user')}
 }
 const phoneHTML=(st,opt={})=>`<div class="scr">${renderPage(st,{...opt,fit:opt.paused?null:fitFor(st)})}</div>`;
 
@@ -789,7 +875,7 @@ function toast(title,body,ic='bell',small=''){
   t.innerHTML=`<span class="ti">${I(ic)}</span><div>${small?`<small>${esc(small)}</small>`:''}<b>${esc(title)}</b>${body?`<p>${esc(body)}</p>`:''}</div>`;
   $('#toasts').prepend(t);setTimeout(()=>t.remove(),5200);
 }
-async function copy(text){try{await navigator.clipboard.writeText(text);toast('Link copied','Paste it in your Instagram bio or WhatsApp.','copy')}catch(e){toast('Copy this link',text,'copy')}}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Link copied','Paste it in WhatsApp, your Instagram bio or a browser.','copy')}catch(e){modal(`<h2>Copy your link</h2><p class="hint">Select it and copy.</p><textarea id="cp-link" rows="5" readonly style="margin-top:12px;font-size:13px">${esc(text)}</textarea>`);setTimeout(()=>{const t=$('#cp-link');if(t){t.focus();t.select()}},50)}}
 
 /* ---------- confetti ---------- */
 function confetti(){
@@ -1048,11 +1134,13 @@ function myLocation(){
 function rLive(){
   const u=url(),wa='https://wa.me/?text='+encodeURIComponent(`Check out ${S.biz.name}: https://${u}`);
   $('#liveBody').innerHTML=`<div><span class="badge-ok">${I('check')}Published</span><h1>Your page is live.</h1><p class="hint" style="font-size:18px;margin-top:12px">Share it everywhere your customers are. Your 7-day free trial has started.</p>
-  <div class="urlbox"><b>${esc(u)}</b><button class="btn sm" data-act="copy">${I('copy')}Copy</button></div>
-  <div class="shares"><a href="${wa}" target="_blank" rel="noopener">${I('wa')}WhatsApp</a><button data-act="insta">${I('ig')}Instagram</button><button data-act="qr">${I('qr')}QR code</button></div>
+  <div class="urlbox"><b data-live-text>Making your link…</b><button class="btn sm" data-act="copy">${I('copy')}Copy</button></div>
+  <p class="note" style="margin:-6px 0 14px">Demo link: it carries your whole page, so it’s long. In the real app it will be <b>${esc(u)}</b>.</p>
+  <div class="shares"><a href="${wa}" target="_blank" rel="noopener" data-wa-share>${I('wa')}WhatsApp</a><a href="#" target="_blank" rel="noopener" data-live-href>${I('eye')}Open page</a><button data-act="qr">${I('qr')}QR code</button></div>
   <div class="next">${I('ig')}<div><b>Next: add it to your Instagram bio</b><p>Takes 30 seconds.</p></div><button class="btn sm" data-act="insta">Show me</button></div>
   <button class="btn wide ghost" data-act="dash" style="margin-top:14px">Go to dashboard ${I('arrow')}</button></div>
   <div class="livepv"><div class="phone">${phoneHTML(S,{intro:true})}</div></div>`;
+  fillLive();
 }
 
 /* dashboard */
@@ -1070,6 +1158,7 @@ function rDash(){
   $('#dash').innerHTML=`<nav class="dnav" aria-label="Dashboard"><span class="brand navbrand">${MARK}WallForBizz</span>${NAV.map(([id,n,i])=>`<button class="${S.tab===id?'on':''}" data-act="tab:${id}" data-tour="${id}" aria-current="${S.tab===id?'page':'false'}">${I(i)}<span>${n}</span></button>`).join('')}<button class="desk ${S.tab==='plan'?'on':''}" data-act="tab:plan">${I('crown')}<span>Plan</span></button><button class="desk" data-act="tour-start">${I('spark')}<span>Restart tour</span></button></nav>
   <header class="dtop"><div class="dtl">${avHTML()}<div><b>${esc(S.biz.name||'Your page')}</b><small>${esc(url())}</small></div></div><div class="dtr">${uiBtn()}${pill}${st==='pro'&&S.tier==='premium'?'':`<button class="btn sm" data-act="${st==='pro'?'upgrade':'paywall'}">Upgrade</button>`}</div></header>
   <main class="dmain" id="dmain">${tabHTML()}</main>`;
+  fillLive();
   if(S.tab==='stats'&&!S.check.stats){S.check.stats=true;save()}
   if(!S.tourDone&&S.tab==='home'&&!$('#modal').innerHTML)setTimeout(tourIntro,650);
 }
@@ -1087,7 +1176,7 @@ function tabHTML(){
     return `${banner()}<h1>Good ${hr<12?'morning':hr<17?'afternoon':'evening'}${nm?', '+esc(nm):''}</h1>
     <div class="g2"><div style="display:grid;gap:18px;align-content:start">
       <div class="box"><div class="lkcard">${avHTML()}<div class="meta"><b>${esc(S.biz.name)}</b><span>${esc(u)}</span></div></div>
-      <div class="acts"><button class="btn sm" data-act="copy">${I('copy')}Copy link</button><button class="btn sm soft" data-act="view">${I('eye')}View page</button><button class="btn sm soft" data-act="qr">${I('qr')}QR</button></div></div>
+      <div class="acts"><button class="btn sm" data-act="copy">${I('copy')}Copy link</button><a class="btn sm soft" href="#" target="_blank" rel="noopener" data-live-href>${I('eye')}Open live page</a><button class="btn sm soft" data-act="view">${I('eye')}Preview</button><button class="btn sm soft" data-act="qr">${I('qr')}QR</button></div><p class="note" style="margin-top:10px">Demo: your link changes when you edit the page. Copy it again after changes.</p></div>
       ${S.day>0?`<div class="tiles"><div class="tile"><small>${I('eye')}Visits · 7 days</small><b>${s.tot}</b></div><div class="tile"><small>${I('wa')}WhatsApp taps</small><b>${s.wa}</b></div><div class="tile"><small>${I('pin')}Directions</small><b>${s.maps}</b></div></div><p class="note">Sample numbers for this prototype.</p>`:`<div class="box empty"><span class="eic">${I('chart')}</span><h3>No visits yet</h3><p>Share your link and your numbers will show up here.</p><button class="btn sm" data-act="copy">${I('copy')}Copy link</button></div>`}
       ${promo}
     </div>
@@ -1117,8 +1206,8 @@ function tabHTML(){
   }
   if(S.tab==='share'){
     const a=S.colors.accent;
-    return `<h1>Share your page</h1><div class="g2"><div class="box"><div class="poster" style="background:${a};color:${onC(a)}"><h3>${esc(S.biz.name)}</h3><div class="qr">${qrSvg('https://'+u)}</div><p>Scan to ${cat().id==='cafe'?'see our menu and order':'contact us'}</p><b style="font-size:14px">${esc(u)}</b></div><p class="note" style="text-align:center;margin-top:12px">Print this for your counter or table.</p></div>
-    <div class="box"><h2>Your link</h2><div class="urlbox" style="margin:12px 0"><b>${esc(u)}</b><button class="btn sm" data-act="copy">${I('copy')}Copy</button></div><div class="rows"><a href="https://wa.me/?text=${encodeURIComponent('Check out '+S.biz.name+': https://'+u)}" target="_blank" rel="noopener"><span class="ri">${I('wa')}</span><span><b>Share on WhatsApp</b><small>Send to contacts or post on your status</small></span></a><button data-act="insta"><span class="ri">${I('ig')}</span><span><b>Add to Instagram bio</b><small>Step-by-step guide</small></span><span class="go">${I('arrow')}</span></button><button data-act="view"><span class="ri">${I('eye')}</span><span><b>View your page</b><small>See it the way customers do</small></span><span class="go">${I('arrow')}</span></button></div></div></div>`;
+    return `<h1>Share your page</h1><div class="g2"><div class="box"><div class="poster" style="background:${a};color:${onC(a)}"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+u)}</div><p>Scan to ${cat().id==='cafe'?'see our menu and order':'contact us'}</p><b style="font-size:14px">${esc(u)}</b></div><p class="note" style="text-align:center;margin-top:12px">Print this for your counter or table.</p></div>
+    <div class="box"><h2>Your link</h2><div class="urlbox" style="margin:12px 0"><b data-live-text>${esc(u)}</b><button class="btn sm" data-act="copy">${I('copy')}Copy</button></div><div class="rows"><a href="https://wa.me/?text=${encodeURIComponent('Check out '+S.biz.name+': https://'+u)}" target="_blank" rel="noopener" data-wa-share><span class="ri">${I('wa')}</span><span><b>Share on WhatsApp</b><small>Send to contacts or post on your status</small></span></a><button data-act="insta"><span class="ri">${I('ig')}</span><span><b>Add to Instagram bio</b><small>Step-by-step guide</small></span><span class="go">${I('arrow')}</span></button><button data-act="view"><span class="ri">${I('eye')}</span><span><b>View your page</b><small>See it the way customers do</small></span><span class="go">${I('arrow')}</span></button></div></div></div>`;
   }
   /* plan */
   const p=PRICE[S.cur],l=left(),tot=7+(S.bonus?3:0),tp=S.tier&&p[S.tier];
@@ -1244,9 +1333,10 @@ function act(a,el){
     case 'ptog':S.prem[v]=!S.prem[v];rWizard();if(v==='intro'&&S.prem.intro)preview(true);break;
     case 'replay':preview(true);if(innerWidth<960)modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:true})}</div>`,'phonewrap');break;
     case 'preview':modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
-    case 'copy':copy('https://'+url());break;
+    case 'copy':(S.published?shareLink(true):Promise.resolve('https://'+url())).then(copy);break;
+    case 'vcard':if(VIEW)vcard(VIEW);break;
     case 'copyrev':copy('https://'+url()+'/review');break;
-    case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="background:${a};color:${onC(a)};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr">${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div><button class="btn wide" style="margin-top:16px" data-act="copy">${I('copy')}Copy link</button>`);break}
+    case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="background:${a};color:${onC(a)};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div><button class="btn wide" style="margin-top:16px" data-act="copy">${I('copy')}Copy link</button><p class="note" style="text-align:center;margin-top:10px">Demo QR opens your page without the logo, to keep the code scannable.</p>`);fillLive();break}
     case 'insta':insta();break;
     case 'insta-done':S.check.insta=true;closeModal();toast('Nice. Your bio is set','Customers can now tap your page from Instagram.','ig');if(S.screen==='dash')rDash();break;
     case 'view':modal(`<div class="phone">${phoneHTML(S,{paused:status()==='paused',intro:true})}</div>`,'phonewrap');break;
@@ -1336,12 +1426,14 @@ addEventListener('resize',()=>{if(ti>=0)tourStep()});
 
 /* ---------- boot ---------- */
 function start(d){
+  if(location.hash.startsWith('#p=')){openViewer(location.hash.slice(3));return}
   let base=d&&d.screen?d:null;
   if(!base){try{base=JSON.parse(localStorage.getItem('wfb-proto-v3')||'null')}catch(e){}}
   if(base){const D=def();S=Object.assign(D,base);['user','biz','loc','colors','links','labels','size','hours','look','prem','check'].forEach(k=>S[k]=Object.assign(D[k],base[k]||{}));if(S.prem.video&&S.prem.video.startsWith('blob:')&&!(d&&d.screen))S.prem.video='';S.touched={}}
   show();
 }
 document.fonts&&document.fonts.ready.then(()=>{if(S.screen==='wizard'){if(S.step===3)rWizard();else preview()}});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#p=')||$('#viewer'))location.reload()});
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
