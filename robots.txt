@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wallforbizz.github.io/sitemap.xml

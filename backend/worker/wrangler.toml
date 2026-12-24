@@ -1,0 +1,52 @@
+# WallForBizz Worker — deploy with:  npx wrangler deploy
+# Secrets are NOT here. Add them with:  npx wrangler secret put NAME
+#   SUPABASE_SERVICE_ROLE_KEY   RAZORPAY_KEY_SECRET   RAZORPAY_WEBHOOK_SECRET
+#   BREVO_API_KEY (or RESEND_API_KEY)   WHATSAPP_TOKEN   ADMIN_ALERT_WEBHOOK (n8n, optional)
+
+name = "wallforbizz"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# The Worker serves your whole domain: shop pages (wallforbizz.com/cupid)
+# with real link previews, and passes every other file to ORIGIN_URL.
+# Uncomment after the domain is on Cloudflare:
+# routes = [
+#   { pattern = "wallforbizz.com/*",     zone_name = "wallforbizz.com" },
+#   { pattern = "api.wallforbizz.com/*", zone_name = "wallforbizz.com" }
+# ]
+
+[triggers]
+crons = ["30 3 * * *"]   # every day 09:00 IST → trial reminders
+
+[vars]
+SITE_URL        = "https://wallforbizz.com"          # PASTE your domain
+PAGE_BASE       = "https://wallforbizz.com/"
+# Where the static files live. Must NOT be the custom domain itself
+# (use the Cloudflare Pages address, or wallforbizz.github.io without a custom domain).
+ORIGIN_URL      = "https://wallforbizz.pages.dev"     # PASTE
+ALLOWED_ORIGINS = "https://wallforbizz.com,https://www.wallforbizz.com,http://localhost:8765"
+
+SUPABASE_URL      = ""                                # PASTE  https://xxxx.supabase.co
+SUPABASE_ANON_KEY = ""                                # PASTE  anon public key
+
+RAZORPAY_KEY_ID          = ""                         # PASTE  rzp_test_… then rzp_live_…
+RZP_PLAN_BASIC_MONTHLY   = ""                         # PASTE  plan_… (₹99 / 1 month)
+RZP_PLAN_BASIC_YEARLY    = ""                         # PASTE  plan_… (₹999 / 12 months)
+RZP_PLAN_PREMIUM_MONTHLY = ""                         # PASTE  plan_… (₹199 / 1 month)
+RZP_PLAN_PREMIUM_YEARLY  = ""                         # PASTE  plan_… (₹1,999 / 12 months)
+
+EMAIL_PROVIDER  = "brevo"                             # brevo | resend
+EMAIL_FROM      = "hello@wallforbizz.com"             # must be a verified sender
+EMAIL_FROM_NAME = "WallForBizz"
+
+WHATSAPP_PHONE_ID    = ""                             # PASTE  Meta → WhatsApp → API setup → Phone number ID
+WHATSAPP_API_VERSION = "v21.0"
+WA_TEMPLATE_LANG     = "en"
+WA_TPL_PAYMENT       = "payment_received"             # approved template names (each: {{1}} name, {{2}} detail)
+WA_TPL_FAILED        = "payment_failed"
+WA_TPL_TRIAL         = "trial_reminder"
+WA_TPL_PUBLISHED     = "page_published"
+WA_TPL_ADMIN         = "admin_alert"
+
+ADMIN_WHATSAPP = "916369252024"                       # gets add-on and new-page alerts
+ADMIN_EMAIL    = "wallforbizz@gmail.com"
