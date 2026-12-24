@@ -1,4 +1,4 @@
-/* WallForBizz · Admin panel (admin.html)
+/* WallForBizz · Admin panel (admin)
    DEMO: reads the browser database; anyone can open it.
    LIVE: Supabase RLS + admin_* functions only answer for profiles.role = 'admin'. */
 (function () {
@@ -11,7 +11,7 @@
     while (!window.WFBUI) await new Promise(r => setTimeout(r, 30));
     const { esc } = U(), el = $('#adm');
     const me = await WFB.auth.session();
-    if (!me) { el.innerHTML = `<div class="box empty"><h3>Log in first</h3><p>Admin needs a logged-in account.</p><a class="btn" href="signup.html?mode=login">Log in</a></div>`; return }
+    if (!me) { el.innerHTML = `<div class="box empty"><h3>Log in first</h3><p>Admin needs a logged-in account.</p><a class="btn" href="signup?mode=login">Log in</a></div>`; return }
     const ok = WFB.live ? await WFB.admin.isAdmin() : true;
     if (!ok) { el.innerHTML = `<div class="box empty"><h3>Not allowed</h3><p>${esc(me.email)} is not an admin. In Supabase run:<br><code>update profiles set role='admin' where email='${esc(me.email)}';</code></p></div>`; return }
     await load();
@@ -37,7 +37,7 @@
       fmtDT(a.created_at), `<b>${esc(a.name)}</b><br><small>${esc(a.business)}${a.city ? ' · ' + esc(a.city) : ''}</small>`, `<span class="wrap">${esc((a.items || []).join(', '))}</span>`, `<span class="wrap">${esc(a.notes || '')}</span>`,
       `<select data-ao="${esc(a.id)}">${['new', 'quoted', 'won', 'done', 'lost'].map(s => `<option ${a.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>`]));
     if (TAB === 'outbox') body = table(['When', 'Channel', 'To', 'Message'], (D.outbox || []).map(m => [fmtDT(m.created_at), m.channel, esc(m.to), `<b>${esc(m.subject)}</b><br><span class="wrap">${esc(m.body)}</span>`]));
-    $('#adm').innerHTML = `<div class="admbar"><h1 style="margin:0">Admin</h1><div class="acts" style="margin:0"><span class="tag ${WFB.live ? 'live' : 'pend'}">${WFB.live ? 'Live data' : 'Demo data · this browser'}</span><button class="btn sm soft" data-r="1">Refresh</button><a class="btn sm ghost" href="dashboard.html">Dashboard</a></div></div>
+    $('#adm').innerHTML = `<div class="admbar"><h1 style="margin:0">Admin</h1><div class="acts" style="margin:0"><span class="tag ${WFB.live ? 'live' : 'pend'}">${WFB.live ? 'Live data' : 'Demo data · this browser'}</span><button class="btn sm soft" data-r="1">Refresh</button><a class="btn sm ghost" href="dashboard">Dashboard</a></div></div>
     <div class="tiles" style="margin-top:16px">${tiles.map(([k, v]) => `<div class="tile"><small>${k}</small><b>${v ?? 0}</b></div>`).join('')}</div>
     <div class="tabsx">${tabs.map(([id, n]) => `<button class="${TAB === id ? 'on' : ''}" data-tab="${id}">${n}</button>`).join('')}</div>${body}`;
   }

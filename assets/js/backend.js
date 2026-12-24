@@ -247,7 +247,7 @@
       async session() { const { data } = await sb.auth.getSession(); return toUser(data.session) },
       async sendOtp(email, name) { must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, data: { full_name: name } } })); return {} },
       async verifyOtp(email, code) { const d = must(await sb.auth.verifyOtp({ email, token: code, type: 'email' })); return { user: toUser(d.session), isNew: false } },
-      async google() { must(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: ROOT + 'signup.html?auth=google', queryParams: { prompt: 'select_account' } } })); return new Promise(() => { }) /* page redirects */ },
+      async google() { must(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: ROOT + 'signup?auth=google', queryParams: { prompt: 'select_account' } } })); return new Promise(() => { }) /* page redirects */ },
       async signOut() { await sb.auth.signOut() }
     },
     profile: {
@@ -351,7 +351,7 @@
 
   function pageURL(slug) {
     if (C.PAGE_BASE) return C.PAGE_BASE.replace(/\/?$/, '/') + slug;
-    return ROOT + 'view.html?s=' + encodeURIComponent(slug);
+    return ROOT + 'view?s=' + encodeURIComponent(slug);
   }
   /* Display form for links/QR (no https://) */
   function prettyURL(slug) {

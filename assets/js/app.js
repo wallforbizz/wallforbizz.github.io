@@ -88,10 +88,10 @@ const TAKEN=['cafe','shop','salon','thecupid',...(window.WFB?WFB.reserved:[])];
 const PRICE={INR:{s:'₹',basic:{m:99,y:999},premium:{m:199,y:1999}},USD:{s:'$',basic:{m:3,y:29},premium:{m:5,y:49}}};
 const TIERF={basic:['Your page with all links','Review wall','Visits and tap stats','QR code','No WallForBizz badge'],premium:['Everything in Basic','Photo or video page background','Cinematic full-screen intro','Offer banner','Shiny animated button','Priority WhatsApp support']};
 const VIS=[0,14,22,18,31,36,27,42,39,48,51,44,57,61];
-const SAMPLE={cat:'service',biz:{name:'WallForBizz',slug:'wallforbizz',tagline:'Digital House for Business'},loc:{mode:'type',address:'Coimbatore, Tamil Nadu',link:'',lat:null,lng:null},logo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGHklEQVR42u3dTWwUZRjA8ed5d0khBC1B1ODFRAmVJhw9glKIJgQOLZIG2iOFAz2pBxMTQyAxES+UhCzbeLEtIbR4MDEaEGw5Eb1BiJ89ocZ2UyFBQmVn5vEgsUWg9GN35t15/78b9LDd6fuf952PnRUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkAVN40Wq3V0dTmQNm7uxJCJTM/+yG8XYxvX06SkCWKCou+u8iGxjSOWDmV0V1TERuVyMk9FGjoIAUJMgnOpJFyfnGi0Gx58PS96Lqm4ykVJccJVqd9dx279/JQEg1IPK3nj67u1qd9dx27t3DQEg3BD+nRE6CAAhhzAcdXed93U2IACkYVvk9GK1e9+rBIBgD5RV9IpvSyICQOpLIp8iIAAEHQEBIMMIsj8mIABkGIFeyfrsEAEgU5HTi1lGQADI/OxQUnAdBIBgmUgpq+MBAoAvxwNHCQAh25bFLEAACHoWIAAEPQsQAHybB/YRAIL+HEGanygjAHgnmr77JgEgZJsJABLwYya2EADCfspESvcHEQD8PA4ouNcIAMFK61GaBADx9LmkrQQAEAACvSD2CgEABAAQAEAAkJA+Jvk9ASDkPfN1AoDw/WQEgAAV42SUABDsd46l9V1jBADx8HbQMc4CIeQ5YCi1pRYbG74tf4qDQ98xAyBITvWkihgBIMwAlq8Y4kowQr0D9KD2998hAAS59k97708A8OnU55G09/4EAF9ufDuxbGDwXBavzWlQZH/a89ff3uZ2aIQ5+JvubdXR0YgAEN7gT6xNPxn+U/hADIIc/Cnd8EYA8MnXvgx+DoIhaV/ocgOD/Wne6sAMAC/2+oVCvLEwMFj2afAzA6Dua31RPZLVOX4CQGYXtkRsaNng0Le+/64EgFrt6cdE5HJx+YqvsrilwesATOx9ET3FUMnVsL9RjG3cl7M5AAAAACDzuzgHPHRWR+NK/0ZT2aCi68xs/SO+yfFnE/tdTX4sPttznQDm2qBnd60WF6/J5WhJClNy8/m/9EC52tCDfqLUHDm3VU07RWX3Ik71jZjamWKSXNLnDt4igFni4Z0XRKQtgJ3nRVEZN5FLhUQv6J7Pb/r+C0eT5VYT6VHV3hrOICdUpNwIMwMB1HOvqnJVRE4VEj3jWwzRZLlVRD9Y1N5+AbOCiB32OQQCSG9Ll50kH+vuL37JNMrxUlO0yn1Uyz3+fGaE4trmd1X33CMATjuUXaLvZTEjRJPlVlMdVpGWDO4P+kHN3vJtNuB26PRHQk+iNhWN7NyT5stWK+V2Ub2WxeC/v6dtEdVr1Uq5nQAganImHt55wc7uWl33PX+l/5CKjvgxAepIVOk/RAAQEWmLnX1jIzterufgF5E+z953ny8REED2M8GmxNxP9Yjg/nKjz9O33ufDcogAPFHrCKqVcrsvy545l0OT5VYCQE0jsOqxJt8H/8y1Eh22iVIzAUBERGJxI0s9MI5vNg800K0ILZG6wwSAmWMCtbNLO91Zx6u7dXkwtPZmdTxAAH5qW8x1AhsvNYno0QZN/6hVjzURAP67TrDQpVD8VGF/Vhe6arIUuvX0DgLAzEGxsw8XcuAr/p7y9HYWIADx+7aJ+Z4VymLvmYdZgAB8nwXEvTO/JZN25mPpl+77IIBGmAWecCxgE6XmRjvzM8c0sDvN6wIE0ABiZ51z/7zQlaf3Gzm3lQAw24EnzBKbczbrbSEAPHBxbM5lUF6WPzNXxrYTAP6/DNr+2PV//p7V02J/fLqSADB7UDxyXRyreyGfwU+/SACYvS5+6THLhddz+kSNDQSA2QNibVgznq4jADx4IPzlG82PeOTIerYOAYThdpMG9HzS9QSAB63629gIBBCuO8Vn2AgEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAYAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAA8U03gRU/lMRcbZ3EuUFKYe+j+VMTPL33tVGeMPDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOTXPzYzB5rJAi23AAAAAElFTkSuQmCC',colors:{accent:'#e23d4b'},links:{whatsapp:'63692 52024',phone:'63692 52024',email:'wallforbizz@gmail.com',instagram:'@wallforbizz',upi:'',menu:'wallforbizz.github.io/pricing.html',website:'wallforbizz.github.io',youtube:''},labels:{whatsapp:'Chat on WhatsApp',menu:'See plans and demo',website:'Website'},hours:{on:true,open:'10:00',close:'19:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:['whatsapp','menu','phone','instagram','email','website','maps'],size:{whatsapp:'big',menu:'big',phone:'icon',instagram:'icon',email:'icon',website:'icon',maps:'icon'},sizedOnce:true,prem:{bg:'none',photo:'',video:'',intro:true,scene:'',domain:'wallforbizz.com',offer:'7 days free · no card needed',shine:true},reviews:[],plan:'yearly',tier:'premium'};
+const SAMPLE={cat:'service',biz:{name:'WallForBizz',slug:'wallforbizz',tagline:'Digital House for Business'},loc:{mode:'type',address:'Coimbatore, Tamil Nadu',link:'',lat:null,lng:null},logo:'data:image/png;base64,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',colors:{accent:'#e23d4b'},links:{whatsapp:'63692 52024',phone:'63692 52024',email:'wallforbizz@gmail.com',instagram:'@wallforbizz',upi:'',menu:'wallforbizz.github.io/pricing',website:'wallforbizz.github.io',youtube:''},labels:{whatsapp:'Chat on WhatsApp',menu:'See plans and demo',website:'Website'},hours:{on:true,open:'10:00',close:'19:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:['whatsapp','menu','phone','instagram','email','website','maps'],size:{whatsapp:'big',menu:'big',phone:'icon',instagram:'icon',email:'icon',website:'icon',maps:'icon'},sizedOnce:true,prem:{bg:'none',photo:'',video:'',intro:true,trans:'reveal',scene:'',domain:'wallforbizz.com',offer:'7 days free · no card needed',shine:true},reviews:[],plan:'yearly',tier:'premium'};
 
-const sysUI=()=>{const t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return 'dark'};
-const def=()=>({screen:'landing',ui:sysUI(),step:0,maxStep:0,editing:false,user:{name:'',email:''},otp:false,askName:false,cat:'',goal:'',biz:{name:'',slug:'',tagline:''},slugTouched:false,loc:{mode:'type',address:'',link:'',lat:null,lng:null},logo:'',palette:[],colors:{accent:'#e23d4b'},links:{whatsapp:'',phone:'',email:'',instagram:'',upi:'',menu:'',website:'',youtube:''},labels:{},hours:{on:true,open:'10:00',close:'22:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:[],size:{},sizedOnce:false,prem:{bg:'none',photo:'',video:'',intro:true,scene:'',domain:'',offer:'',shine:true},published:false,day:0,bonus:false,plan:'',tier:'',pickTier:'premium',billing:'yearly',cur:'INR',tourDone:false,check:{insta:false,stats:false},reviews:[],tab:'home',touched:{},addons:[]});
+const sysUI=()=>{const t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return 'light'};
+const def=()=>({screen:'landing',ui:sysUI(),step:0,maxStep:0,editing:false,user:{name:'',email:''},otp:false,askName:false,cat:'',goal:'',biz:{name:'',slug:'',tagline:''},slugTouched:false,loc:{mode:'type',address:'',link:'',lat:null,lng:null},logo:'',palette:[],colors:{accent:'#e23d4b'},links:{whatsapp:'',phone:'',email:'',instagram:'',upi:'',menu:'',website:'',youtube:''},labels:{},hours:{on:true,open:'10:00',close:'22:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:[],size:{},sizedOnce:false,prem:{bg:'none',photo:'',video:'',intro:true,trans:'reveal',scene:'',domain:'',offer:'',shine:true},published:false,day:0,bonus:false,plan:'',tier:'',pickTier:'premium',billing:'yearly',cur:'INR',tourDone:false,check:{insta:false,stats:false},reviews:[],tab:'home',touched:{},addons:[]});
 let S=def();
 
 /* ---------- helpers ---------- */
@@ -177,6 +177,7 @@ const SCENES={
  creator:{n:'Creator',i:'video',m:['video','spark','star','heart'],p:['M36 142 H204','M62 60 H178 Q190 60 190 72 V124 Q190 136 178 136 H62 Q50 136 50 124 V72 Q50 60 62 60 Z','M88 60 L98 44 H142 L152 60','M146 98 a26 26 0 1 1 -52 0 a26 26 0 1 1 52 0','M132 98 a12 12 0 1 1 -24 0 a12 12 0 1 1 24 0','M174 76 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0']}
 };
 const FLOATS=[[7,11,26,.5,-12],[80,8,22,.7,10],[88,30,30,.6,-8],[4,38,20,.9,14],[12,68,28,.8,-6],[83,60,24,1,8],[62,86,20,1.1,-10],[28,88,22,.9,12],[46,5,18,.8,6],[71,44,16,1.2,-14],[20,24,16,1.1,8],[91,82,18,1.3,-4],[2,86,16,1,10],[52,74,14,1.4,-8]];
+const TRANS=[['reveal','Soft fade'],['slide','Slide up'],['circle','Circle open'],['split','Split open'],['zoom','Zoom through'],['iris','Classic iris']];
 function introHTML(st){
   const a=st.colors.accent,P=st.prem||{},sc=SCENES[P.scene]||SCENES[st.cat]||SCENES.cafe,nm=(st.biz.name||'Your business').trim();
   const len=nm.replace(/\s/g,'').length||1,step=Math.min(45,560/len);let k=0;
@@ -184,7 +185,8 @@ function introHTML(st){
   const logo=st.logo?`<img src="${st.logo}" alt="">`:esc(initials(st.biz.name));
   const dom=has(P.domain)?P.domain.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,''):url(st);
   const fl=FLOATS.map((f,i)=>`<span class="cin-fl" style="--l:${f[0]}%;--t:${f[1]}%;--s:${f[2]}px;--d:${f[3]}s;--r:${f[4]}deg">${I(sc.m[i%sc.m.length])}</span>`).join('');
-  return `<div class="pg-intro" data-act="skipintro" role="button" aria-label="Skip intro" style="--i1:${mix(a,'#ffffff',.72)};--i2:${mix(a,'#000000',.55)};--ic:${onC(a)};--st:${step}ms"><span class="cin-bar t"></span><span class="cin-bar b"></span><span class="cin-sweep"></span>${fl}<div class="cin-logo">${logo}</div><div class="cin-name">${name}</div><span class="cin-line"></span>${has(st.biz.tagline)?`<div class="cin-sub">${esc(st.biz.tagline)}</div>`:''}<svg class="cin-scene" viewBox="0 0 240 150" aria-hidden="true">${sc.p.map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${(.2+i*.13).toFixed(2)}s"/>`).join('')}</svg><span class="cin-dom">${esc(dom)}</span><span class="cin-skip">Tap to skip</span></div>`;
+  const tr=TRANS.some(t=>t[0]===P.trans)?P.trans:'reveal';
+  return `<div class="pg-intro t-${tr}" data-act="skipintro" role="button" aria-label="Skip intro" style="--i1:${mix(a,'#ffffff',.72)};--i2:${mix(a,'#000000',.55)};--ic:${onC(a)};--st:${step}ms"><span class="cin-bar t"></span><span class="cin-bar b"></span><span class="cin-sweep"></span>${fl}<div class="cin-logo">${logo}</div><div class="cin-name">${name}</div><span class="cin-line"></span>${has(st.biz.tagline)?`<div class="cin-sub">${esc(st.biz.tagline)}</div>`:''}<svg class="cin-scene" viewBox="0 0 240 150" aria-hidden="true">${sc.p.map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${(.2+i*.13).toFixed(2)}s"/>`).join('')}</svg><span class="cin-dom">${esc(dom)}</span><span class="cin-skip">Tap to skip</span></div>`;
 }
 function orderOf(st){const c=catOf(st),d=['whatsapp','phone','maps',...c.links.filter(k=>k!=='whatsapp'&&k!=='phone')];const o=(st.order&&st.order.length?st.order:d).filter(k=>k==='maps'||LINKS[k]);d.forEach(k=>{if(!o.includes(k))o.push(k)});LKEYS.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
 const visKeys=st=>orderOf(st).filter(k=>k==='maps'?hasLoc(st):has(st.links[k]));
@@ -205,7 +207,7 @@ function renderPage(st,opt={}){
   const rv=(st.reviews||[]).filter(r=>r.ok),avg=rv.length?(rv.reduce((s,r)=>s+r.stars,0)/rv.length).toFixed(1):0,area=shortAddr(st.loc.address);
   const chips=[oi?`<span class="pg-chip${oi.open?'':' cl'}"><i></i>${oi.open?'Open now':'Closed'} · ${oi.txt}</span>`:'',area?`<span class="pg-chip">${I('pin')}${esc(area)}</span>`:'',rv.length?`<span class="pg-chip">★ ${avg} · ${rv.length} review${rv.length>1?'s':''}</span>`:''].join('');
   const intro=opt.intro&&P&&P.intro?introHTML(st):'';
-  const cls=`pg f-${st.look.font}${F.lvl>=2?' tight':''}${F.lvl>=3?' l3':''}`;
+  const cls=`pg f-${st.look.font}${F.lvl>=2?' tight':''}${F.lvl>=3?' l3':''}${intro?' intro-on':''}`;
   return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
 }
 /* Fit the page on one phone screen: hide the review quote, tighten, then turn the last big buttons into icons */
@@ -219,7 +221,7 @@ function fitFor(st,w=280,h=613){
   MEAS.innerHTML='';return tries[tries.length-1];
 }
 /* ---------- demo share links: the link carries the whole page (no database) ---------- */
-const baseURL=()=>ROOT+'index.html';
+const baseURL=()=>ROOT;
 const absURL=v=>/^https?:\/\//i.test(v)?v:'https://'+v;
 function hrefOf(st,k){
   const v=String(k==='maps'?'':st.links[k]||'').trim();
@@ -239,7 +241,7 @@ let TINY={src:'',out:''};
 function tinyLogo(src){return new Promise(res=>{if(!src)return res('');if(TINY.src===src)return res(TINY.out);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,96,96);const k=Math.min(96/im.width,96/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(96-w)/2,(96-h)/2,w,h);let o=c.toDataURL('image/webp',.72);if(!o.startsWith('data:image/webp'))o=c.toDataURL('image/jpeg',.72);TINY={src,out:o};res(o)};im.onerror=()=>res('');im.src=src})}
 async function packPage(withLogo){
   const L={};LKEYS.forEach(k=>{if(has(S.links[k]))L[k]=S.links[k].trim()});
-  const d={v:1,cat:S.cat,biz:S.biz,loc:{address:S.loc.address,link:S.loc.lat!=null?'':S.loc.link,lat:S.loc.lat,lng:S.loc.lng},colors:S.colors,links:L,labels:S.labels,hours:S.hours,look:{theme:S.look.theme,pat:S.look.pat,font:S.look.font},prem:{intro:S.prem.intro,scene:S.prem.scene,domain:S.prem.domain,offer:S.prem.offer,shine:S.prem.shine},order:visKeys(S),size:S.size,sizedOnce:S.sizedOnce,plan:S.plan,tier:S.tier,reviews:withLogo?S.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
+  const d={v:1,cat:S.cat,biz:S.biz,loc:{address:S.loc.address,link:S.loc.lat!=null?'':S.loc.link,lat:S.loc.lat,lng:S.loc.lng},colors:S.colors,links:L,labels:S.labels,hours:S.hours,look:{theme:S.look.theme,pat:S.look.pat,font:S.look.font},prem:{intro:S.prem.intro,trans:S.prem.trans,scene:S.prem.scene,domain:S.prem.domain,offer:S.prem.offer,shine:S.prem.shine},order:visKeys(S),size:S.size,sizedOnce:S.sizedOnce,plan:S.plan,tier:S.tier,reviews:withLogo?S.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
   if(withLogo)d.logo=await tinyLogo(S.logo);
   const json=JSON.stringify(d);
   try{const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u(new Uint8Array(buf))}
@@ -254,7 +256,7 @@ async function unpackPage(code){
   st.links=Object.assign(def().links,d.links||{});st.prem.bg='none';st.look.bg='';st.logo=d.logo||'';st.reviews=d.reviews||[];
   return st;
 }
-const shareLink=async withLogo=>WFB.live?WFB.pageURL(S.biz.slug):ROOT+'view.html#p='+await packPage(withLogo);
+const shareLink=async withLogo=>WFB.live?WFB.pageURL(S.biz.slug):ROOT+'view#p='+await packPage(withLogo);
 async function fillLive(){
   if(!S.published)return;
   try{
@@ -327,8 +329,10 @@ function applyUI(){document.documentElement.dataset.ui=S.ui;$$('.uislot').forEac
 /* ---------- screens ---------- */
 const SCREENS=['landing','signup','welcome','wizard','live','dash'];
 const PAGE=document.body.dataset.page||'static';
-const URLS={landing:'index.html',signup:'signup.html',welcome:'welcome.html',wizard:'builder.html',live:'published.html',dash:'dashboard.html'};
+const URLS={landing:'',signup:'signup',welcome:'welcome',wizard:'builder',live:'published',dash:'dashboard'};
 const ROOT=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');
+/* clean address bar: /builder.html -> /builder (GitHub Pages serves both) */
+if(/\.html$/.test(location.pathname)){try{history.replaceState(history.state,'',location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')+location.search+location.hash)}catch(e){}}
 function show(){
   SCREENS.forEach(s=>{const e=$('#s-'+s);if(e)e.hidden=S.screen!==s});
   if(S.screen!=='wizard'&&MAP){MAP.remove();MAP=null;MK=null}
@@ -366,7 +370,7 @@ function rSignup(){
     <p class="note" style="text-align:center;margin-top:14px">${L?`New here? <button class="link" data-act="authmode:signup" style="padding:0">Create a page</button>`:`Already have a page? <button class="link" data-act="authmode:login" style="padding:0">Log in</button>`}</p>
     ${L?'':`<div class="perks"><span>${I('check')}Ready in 3 minutes</span><span>${I('check')}Cancel anytime</span><span>${I('check')}Tamil and English help</span></div>`}
     ${WFB.live?'':`<p class="modechip">${I('sliders')}Demo mode · login, payments and messages are simulated in this browser</p>`}
-    <p class="note" style="text-align:center;margin-top:10px;font-size:12px">By continuing you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>`;
+    <p class="note" style="text-align:center;margin-top:10px;font-size:12px">By continuing you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>`;
   }else{
     c.innerHTML=`<button class="link" data-act="otp-back" style="padding-left:0;text-decoration:none;display:inline-flex;gap:6px;align-items:center">${I('back')} Back</button><h2>Check your email</h2><p class="hint">We sent a ${N}-digit code to <b style="color:var(--ink)">${esc(S.user.email)}</b></p>
     <form id="otpForm" novalidate><div class="otp otp${N}">${Array.from({length:N},(_,i)=>`<input id="otp${i}" inputmode="numeric" maxlength="1" autocomplete="${i?'off':'one-time-code'}" aria-label="Digit ${i+1}">`).join('')}</div>
@@ -469,6 +473,7 @@ function stepHTML(){
       <div class="tog"><span>Cinematic intro<small>A full-screen movie-style intro with your logo, name and drawings for your business. Plays when someone opens your page.</small></span><button class="sw2" role="switch" aria-checked="${P.intro}" data-act="ptog:intro" aria-label="Cinematic intro"></button></div>
       ${P.intro?`<div class="f"><span>Intro drawing</span><div class="scn">${Object.entries(SCENES).map(([id,v])=>`<button class="${(P.scene||S.cat||'cafe')===id?'on':''}" data-act="scene:${id}">${I(v.i)}${v.n}</button>`).join('')}</div></div>
       <label class="f"><span>Your domain <span class="opt">optional · shown in the intro</span></span><input id="p-dom" data-k="prem.domain" value="${esc(P.domain)}" placeholder="${esc(url())}" autocapitalize="off" spellcheck="false" maxlength="60"></label>${fe('p-dom')}
+      <div class="f"><span>Transition into your page</span><div class="scn">${TRANS.map(([id,n])=>`<button class="${(P.trans||'reveal')===id?'on':''}" data-act="trans:${id}">${n}</button>`).join('')}</div></div>
       <button class="btn sm soft" data-act="replay" style="justify-self:start">${I('refresh')}Play intro in preview</button>`:''}
       <label class="f">Offer banner <input id="p-offer" data-k="prem.offer" value="${esc(P.offer)}" placeholder="Today’s special: Ghee roast dosa ₹90" maxlength="60"></label>
       <div class="tog"><span>Shiny main button<small>A soft shine moves across your WhatsApp button</small></span><button class="sw2" role="switch" aria-checked="${P.shine}" data-act="ptog:shine" aria-label="Shiny main button"></button></div>
@@ -776,7 +781,7 @@ function act(a,el){
   const [k,v]=a.split(/:(.*)/s);
   switch(k){
     case 'ui':S.ui=S.ui==='dark'?'light':'dark';applyUI();$$('.uib:not(.bell)').forEach(b=>{b.outerHTML=uiBtn()});save();break;
-    case 'go':if(v==='login'){S.authMode='login';S.otp=false;save();location.href=ROOT+'signup.html?mode=login';break}if(v==='signup'){S.authMode='signup';if(S.published&&S.uid){go('dash');break}}go(v);break;
+    case 'go':if(v==='login'){S.authMode='login';S.otp=false;save();location.href=ROOT+'signup?mode=login';break}if(v==='signup'){S.authMode='signup';if(S.published&&S.uid){go('dash');break}}go(v);break;
     case 'dj':if(v==='dash'||v==='live'||v==='wizard'||v==='welcome'){demoEnsure(v==='dash'||v==='live').then(()=>go(v));break}go(v);break;
     case 'close':closeModal();if(S.screen==='dash'&&!S.tourDone)setTimeout(tourIntro,300);break;
     case 'sampleview':modal(`<div class="phone">${phoneHTML(SAMPLE,{intro:true})}</div><p class="note" style="text-align:center;margin-top:12px;color:#fff4e3">Our own WallForBizz page</p>`,'phonewrap');break;
@@ -792,7 +797,7 @@ function act(a,el){
     case 'receipt':receipt(v);break;
     case 'cancel-sub':cancelSub();break;
     case 'cancel-go':cancelGo();break;
-    case 'admin':location.href=ROOT+'admin.html';break;
+    case 'admin':location.href=ROOT+'admin';break;
     case 'otp-back':S.otp=false;rSignup();break;
         case 'cat':S.cat=v;rWelcome();break;
     case 'goal':S.goal=v;rWelcome();break;
@@ -822,7 +827,8 @@ function act(a,el){
     case 'font':S.look.font=v;rWizard();break;
     case 'pbg':S.prem.bg=v;rWizard();break;
     case 'scene':S.prem.scene=v;rWizard();preview(true);break;
-    case 'skipintro':el.remove();break;
+    case 'skipintro':{const pg=el.closest('.pg');el.classList.add('go');if(pg)pg.classList.add('intro-skip');setTimeout(()=>el.remove(),700);break}
+    case 'trans':S.prem.trans=v;rWizard();preview(true);break;
     case 'ptog':S.prem[v]=!S.prem[v];rWizard();if(v==='intro'&&S.prem.intro)preview(true);break;
     case 'replay':preview(true);if(innerWidth<960)modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:true})}</div>`,'phonewrap');break;
     case 'preview':modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
@@ -953,6 +959,7 @@ function cleanPage(d){
   d.look.pat=Math.max(0,Math.min(9,+d.look.pat||0));
   if(!CATS.some(c=>c.id===d.cat))d.cat='shop';
   if(!['none','photo','video'].includes(d.prem.bg))d.prem.bg='none';
+  if(!TRANS.some(t=>t[0]===d.prem.trans))d.prem.trans='reveal';
   d.palette=(d.palette||[]).filter(h=>/^#[0-9a-f]{6}$/i.test(h));
   d.order=(d.order||[]).filter(k=>LKEYS.includes(k)||k==='maps');
   return d;
@@ -1102,7 +1109,7 @@ async function outboxModal(){
   const o=await WFB.notify.outbox();
   modal(`<span class="tag pend">Demo mode</span><h2 style="margin-top:8px">Demo inbox</h2><p class="hint">Emails and WhatsApp messages the live app would send. In live mode Brevo/Resend and the WhatsApp Cloud API deliver these.</p><div class="nlist">${o.length?o.slice(0,40).map(m=>`<div class="nitem"><span class="ti">${I(m.channel==='whatsapp'?'wa':'mail')}</span><div><small>${m.channel==='whatsapp'?'WhatsApp':'Email'} to ${esc(m.to)} · ${fmtDT(m.created_at)}</small><b>${esc(m.subject)}</b><p>${esc(m.body)}</p></div></div>`).join(''):'<p class="note">Nothing sent yet.</p>'}</div>`);
 }
-function reviewLink(){return WFB.live?WFB.pageURL(S.biz.slug)+'#review':ROOT+'view.html?s='+encodeURIComponent(S.biz.slug)+'#review'}
+function reviewLink(){return WFB.live?WFB.pageURL(S.biz.slug)+'#review':ROOT+'view?s='+encodeURIComponent(S.biz.slug)+'#review'}
 
 /* ----- payments ----- */
 async function livePay(el){
@@ -1190,13 +1197,13 @@ async function demoEnsure(needPage){
   await syncAccount();save();
 }
 
-/* ----- public page viewer (view.html?s=slug, or injected by the Worker) ----- */
+/* ----- public page viewer (view?s=slug, or injected by the Worker) ----- */
 async function startViewer(){
   if(location.hash.startsWith('#p='))return openViewer(location.hash.slice(3));
   const slug=new URLSearchParams(location.search).get('s')||(window.__WFB_SLUG__||'');
   let row=window.__WFB_PAGE__||null;
   if(!row&&slug){try{row=await WFB.pages.get(slug.toLowerCase())}catch(e){}}
-  if(!row){if(!slug){location.replace(ROOT+'index.html');return}return viewerError('This page isn’t available','The link may be wrong, or the page was removed.')}
+  if(!row){if(!slug){location.replace(ROOT);return}return viewerError('This page isn’t available','The link may be wrong, or the page was removed.')}
   VIEWROW=row;
   SCREENS.forEach(s=>{const e=$('#s-'+s);if(e)e.hidden=true});const db=$('#demoBtn');if(db)db.hidden=true;
   const st=applyPage(def(),row.data);st.reviews=(row.reviews||[]).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true}));
@@ -1236,7 +1243,7 @@ async function start(){
   let me=null;try{me=await WFB.auth.session()}catch(e){}
   if(me&&S.ownerId&&S.ownerId!==me.id){const ui=S.ui;S=def();S.ui=ui}
   if(PROTECTED.includes(PAGE)){
-    if(!me){S.authMode='signup';save();location.replace(ROOT+'signup.html');return}
+    if(!me){S.authMode='signup';save();location.replace(ROOT+'signup');return}
     S.uid=me.id;S.ownerId=me.id;if(!has(S.user.email))S.user.email=me.email;
     if(PAGE==='dash'||PAGE==='live'||(PAGE==='wizard'&&!S.biz.name)){
       try{const pg=await WFB.pages.mine();if(pg){applyPage(S,pg.data);S.pageId=pg.id;S.published=!!pg.published}}catch(e){}
@@ -1245,7 +1252,7 @@ async function start(){
   }
   if(PAGE==='signup'&&me){return afterLogin({user:me})}
   if(SCREENS.includes(PAGE)){
-    if((PAGE==='live'||PAGE==='dash')&&!S.published){location.replace(ROOT+(S.biz.name?'builder.html':'welcome.html'));return}
+    if((PAGE==='live'||PAGE==='dash')&&!S.published){location.replace(ROOT+(S.biz.name?'builder':'welcome'));return}
     if(PAGE==='wizard'&&!S.cat)S.cat='shop';
     S.screen=PAGE;
   }else S.screen='static';

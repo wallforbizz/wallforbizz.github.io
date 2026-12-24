@@ -469,3 +469,68 @@ dialog { padding: 26px; }
 .header-cta { display: flex; gap: 10px; align-items: center; }
 @media (max-width: 760px) { .header-cta { gap: 8px; } .header-cta .button.small { min-height: 40px; padding: 8px 14px; font-size: .85rem; } }
 @media (max-width: 360px) { .header-cta .ghost { display: none; } }
+
+/* =====================================================================
+   Light / dark switch — light is the default; the moon button turns dark on.
+   Shares the choice with the app (localStorage "wfb-v4" → ui).
+   ===================================================================== */
+.theme-btn { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 12px; border: 1px solid #ffffff26; background: #ffffff0a; color: var(--cream); cursor: pointer; transition: background .2s, transform .2s; }
+.theme-btn:hover { transform: translateY(-1px); background: #ffffff16; }
+.theme-btn svg { width: 19px; height: 19px; }
+.theme-btn .sun { display: none; }
+:root[data-ui="dark"] .theme-btn .moon { display: none; }
+:root[data-ui="dark"] .theme-btn .sun { display: block; }
+html.theme-anim, html.theme-anim * { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }
+
+:root[data-ui="light"] {
+  color-scheme: light;
+  --bg: #f7f6f8; --bg-2: #efedf1; --surface: #ffffff; --surface-2: #f4f2f6;
+  --cream: #15131a; --muted: #5d5866; --border: #e6e2e9;
+  --butter: #ffd3d2; --gold: #ff8a89;
+  --accent-text: #d6303f;
+}
+:root[data-ui="light"] body { background:
+  radial-gradient(ellipse 900px 620px at 85% 120px, #fc5d5c1c 0%, transparent 70%),
+  radial-gradient(ellipse 700px 500px at 0% 900px, #ffb3b81f 0%, transparent 70%), var(--bg); }
+:root[data-ui="light"] .header { background: #f7f6f8d9; border-bottom-color: #15131a12; }
+:root[data-ui="light"] .header.scrolled { background: #ffffffeb; box-shadow: 0 10px 30px #15131a12; }
+:root[data-ui="light"] .theme-btn, :root[data-ui="light"] .ghost { background: #ffffff; border-color: #15131a1f; color: var(--cream); }
+:root[data-ui="light"] .theme-btn:hover, :root[data-ui="light"] .ghost:hover { background: #f1eef3; border-color: #15131a33; }
+:root[data-ui="light"] .eyebrow { background: #ffffff; border-color: #15131a14; color: var(--accent-text); box-shadow: 0 6px 18px -12px #15131a40; }
+:root[data-ui="light"] h1 em, :root[data-ui="light"] h2 em, :root[data-ui="light"] .client-copy h3 em, :root[data-ui="light"] .demo-top h2 em, :root[data-ui="light"] .num { color: var(--accent-text); }
+:root[data-ui="light"] .lead strong, :root[data-ui="light"] .ticks li::before, :root[data-ui="light"] .kicker, :root[data-ui="light"] .done li::before,
+:root[data-ui="light"] .text-link, :root[data-ui="light"] #share-status:not(:empty), :root[data-ui="light"] .quick i { color: var(--accent-text); }
+:root[data-ui="light"] .float { background: #ffffff; color: #15131a; box-shadow: 0 14px 30px -10px #15131a40; }
+:root[data-ui="light"] .phone { box-shadow: 0 30px 60px -20px #15131a59, 0 0 0 1px #ffffff18 inset; }
+:root[data-ui="light"] .quick > * { background: #ffffff; box-shadow: 0 1px 2px #15131a0a, 0 16px 34px -26px #15131a55; }
+:root[data-ui="light"] .quick i { background: #fc5d5c14; }
+:root[data-ui="light"] .quick > :nth-child(1) i { background: var(--cherry-grad); color: #fff; }
+:root[data-ui="light"] .marquee { color: #15131a; border-block-color: var(--bg); }
+:root[data-ui="light"] .project { box-shadow: 0 1px 2px #15131a0a, 0 24px 50px -36px #15131a59; }
+:root[data-ui="light"] .tags span { background: #15131a08; border-color: #15131a12; }
+:root[data-ui="light"] .media::before { border-color: #ffffff80; }
+:root[data-ui="light"] .features { background: linear-gradient(140deg, #ffe4e5, #ffffff 70%); border-color: var(--border); box-shadow: 0 30px 60px -44px #15131a59; }
+:root[data-ui="light"] .feature-list li { background: #ffffffd9; border-color: #15131a10; }
+:root[data-ui="light"] .feature-list li:hover { background: #ffffff; border-color: #15131a22; }
+:root[data-ui="light"] .ic, :root[data-ui="light"] .cta h2, :root[data-ui="light"] .cta-phone, :root[data-ui="light"] .badge { color: #15131a; }
+:root[data-ui="light"] .steps li, :root[data-ui="light"] #contact-form { box-shadow: 0 1px 2px #15131a0a, 0 22px 44px -34px #15131a59; }
+:root[data-ui="light"] .dark { background: #15131a; color: #ffffff; }
+:root[data-ui="light"] .dark:hover { background: #2a2630; }
+:root[data-ui="light"] .client { background: radial-gradient(600px circle at var(--sx, 30%) var(--sy, 40%), #fc5d5c14, transparent 45%), linear-gradient(150deg, #ffffff, #f4f1f4); border-color: var(--border); }
+:root[data-ui="light"] .contact-list a:hover { border-color: #15131a33; }
+:root[data-ui="light"] input, :root[data-ui="light"] select, :root[data-ui="light"] textarea { background: #ffffff; border-color: #d8d3dc; }
+:root[data-ui="light"] .icon-button { background: #ffffff; }
+:root[data-ui="light"] .footer { border-top-color: #15131a14; }
+:root[data-ui="light"] .demo-dialog { background: linear-gradient(160deg, #ffffff, #f6f3f5); }
+:root[data-ui="light"] .feature-list li { box-shadow: 0 12px 28px -24px #15131a59; }
+.header-cta .button { white-space: nowrap; }
+@media (max-width: 520px) {
+  .header-in { gap: 10px; }
+  .brand { font-size: 1rem; gap: 8px; }
+  .brand img { width: 24px; height: auto; }
+  .header-cta { gap: 6px; }
+  .header-cta .button.small { min-height: 38px; padding: 7px 12px; font-size: .8rem; }
+  .theme-btn { width: 38px; height: 38px; border-radius: 11px; }
+  .theme-btn svg { width: 17px; height: 17px; }
+}
+@media (max-width: 370px) { .brand span, .brand { font-size: .92rem; } .header-cta .button.small { padding: 7px 10px; } }

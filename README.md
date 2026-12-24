@@ -14,26 +14,26 @@ Plain HTML/CSS/JS front end, Supabase database, Cloudflare Worker back end. No b
 | Payments | labelled test checkout, no money taken | Razorpay Subscriptions (UPI AutoPay, cards) via the Worker |
 | Emails / WhatsApp | written to the **Demo inbox** | Brevo/Resend + WhatsApp Cloud API from the Worker |
 | Trial reminders | Demo controls → time travel | Worker daily cron |
-| Share link | long `view.html#p=…` link (opens on any phone) | `wallforbizz.com/<slug>` with the shop’s own thumbnail |
+| Share link | long `view#p=…` link (opens on any phone) | `wallforbizz.com/<slug>` with the shop’s own thumbnail |
 
 Step-by-step go-live guide with every key: **[SETUP.md](SETUP.md)**.
 
 ## Run it
 ```powershell
 cd wallforbizz-app
-python -m http.server 8765
+python serve.py
 ```
 Open http://localhost:8765. Demo button (bottom right): Demo inbox, Admin panel, time travel, reset.
 
 ## What’s inside
 
 ```
-index.html, pricing.html, addons.html, contact.html      marketing site
-privacy.html, terms.html, refund.html                     policies (Razorpay needs them)
-signup.html      login + sign-up (Google, email OTP)       ?mode=login for returning users
-welcome.html → builder.html → published.html → dashboard.html
-view.html        public page: ?s=<slug>, #review opens the review form; the Worker serves it at /<slug>
-admin.html       users, pages, payments, MRR, add-on requests, messages (admins only in live)
+index.html, pricing, addons, contact      marketing site
+privacy, terms, refund                     policies (Razorpay needs them)
+signup      login + sign-up (Google, email OTP)       ?mode=login for returning users
+welcome → builder → published → dashboard
+view        public page: ?s=<slug>, #review opens the review form; the Worker serves it at /<slug>
+admin       users, pages, payments, MRR, add-on requests, messages (admins only in live)
 cupid/           The Cupid's showcase page
 assets/js/config.js    ← PASTE public keys here (never secrets)
 assets/js/backend.js   one API for the app: demo implementation + live (Supabase/Razorpay/Worker)

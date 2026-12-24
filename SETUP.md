@@ -34,7 +34,7 @@ to the real service. Do them in order; test after each one.
 
 ```powershell
 cd wallforbizz-app
-python -m http.server 8765
+python serve.py
 ```
 Open http://localhost:8765 → Start free → the OTP is shown on screen (demo).
 **Demo button** (bottom right) → Demo inbox (emails/WhatsApp that would be sent), Admin panel, time travel.
@@ -54,7 +54,7 @@ The first account you create in demo mode is the admin.
 2. **SQL Editor → New query** → paste all of `backend/supabase/schema.sql` → **Run**.
 3. Authentication → **URL Configuration**
    - Site URL: `https://wallforbizz.com`
-   - Redirect URLs: `https://wallforbizz.com/signup.html`, `http://localhost:8765/signup.html`
+   - Redirect URLs: `https://wallforbizz.com/signup`, `http://localhost:8765/signup`
 4. Authentication → **Providers → Email**: enable, *Confirm email* ON, **Email OTP length 6**, expiry 600 s.
 5. Authentication → **Email Templates → Magic Link**: make the body show the code: `Your WallForBizz code is {{ .Token }}`.
 6. Authentication → **SMTP Settings**: enable custom SMTP with Brevo (host `smtp-relay.brevo.com`, port 587, your Brevo SMTP login/key, sender `hello@wallforbizz.com`). The built-in mailer only sends a few emails per hour.
@@ -68,7 +68,7 @@ The first account you create in demo mode is the admin.
 
 1. console.cloud.google.com → new project “WallForBizz”.
 2. **OAuth consent screen**: External · app name, logo, support email · App domain = your domain ·
-   Privacy `https://wallforbizz.com/privacy.html` · Terms `https://wallforbizz.com/terms.html` ·
+   Privacy `https://wallforbizz.com/privacy` · Terms `https://wallforbizz.com/terms` ·
    Authorised domains: `wallforbizz.com`, `supabase.co` · Scopes: email, profile, openid → **Publish app**.
 3. **Credentials → Create OAuth client ID → Web application**
    - Authorised JavaScript origins: `https://wallforbizz.com`

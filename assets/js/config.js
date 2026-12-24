@@ -18,7 +18,7 @@ window.WFB_CONFIG = {
 
   /* Public page links look like PAGE_BASE + slug, e.g. https://wallforbizz.com/cupid
      This needs the Cloudflare Worker routed on your domain.
-     Leave empty to use  <site>/view.html?s=slug  instead (works on any static host). */
+     Leave empty to use  <site>/view?s=slug  instead (works on any static host). */
   PAGE_BASE: '',                                   // e.g. 'https://wallforbizz.com/'
 
   /* Cloudflare Worker (payments, webhooks, emails, WhatsApp, account delete). */
