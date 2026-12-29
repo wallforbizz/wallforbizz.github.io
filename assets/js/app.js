@@ -248,12 +248,19 @@ function renderWide(st,opt={}){
   const tiles=vis.filter(k=>k!=='phone').map(k=>L(k,'pgw-tile',`<span class="pgw-ti">${I(iconOf(k))}</span><span class="pgw-tt"><b>${esc(label(st,k))}</b><small>${esc(wideSub(st,k))}</small></span>`)).join('');
   const quote=rv.length?`<div class="pgw-tile pgw-q"><span class="pgw-tt"><b>“${esc(rv[0].text)}”</b><small>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</small></span></div>`:'';
   const link=opt.live?location.href.split('#review')[0]:'https://'+url(st);
-  const qr=`<div class="pgw-qr"><div class="pgw-qrc">${qrSvg(link)}</div><div><b>On your computer?</b><span>Scan with your phone camera to open and save this card.</span></div></div>`;
+  const qr=`<div class="pgw-qr"><div class="pgw-qrc">${link.length>1200?'<i class="qrwait"></i>':qrSvg(link)}</div><div><b>On your computer?</b><span>Scan with your phone camera to open and save this card.</span></div></div>`;
   const made=st.plan?'':opt.live?`<a class="pgw-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz</a>`:`<div class="pgw-made">${MARK}Made with WallForBizz</div>`;
   const intro=opt.intro&&P&&P.intro?introHTML(st):'';
   const right=tiles||quote?`<div class="pgw-r"><div class="pgw-grid">${tiles}${quote}</div></div>`:opt.edit?`<div class="pgw-r"><div class="pgw-grid"><div class="pgw-tile pgw-ghost">Your links show up here</div></div></div>`:'';
   return `<div class="pg pgw f-${st.look.font}${intro?' intro-on':''}${right?'':' solo'}" style="${V.css};background:${glow}">${bg}${ov}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}<div class="pgw-in"><div class="pgw-l"><div class="pgw-logo${st.logo?'':' ini'}">${logoIn}</div><h1 class="pgw-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</h1>${has(st.biz.tagline)?`<p class="pgw-tag">${esc(st.biz.tagline)}</p>`:''}${chips?`<div class="pgw-chips">${chips}</div>`:''}<div class="pgw-pills">${pills.join('')}</div>${qr}</div>${right}</div>${made}</div>`;
 }
+/* QR for the live page: the full link carries the logo and is too long for a QR, so use the short (no-logo) link */
+let LITE='';async function wideQR(box,st){const w=box.querySelector('.qrwait');if(!w)return;try{if(!LITE)LITE=WFB.live?location.href:ROOT_ABS()+'view#p='+await packPage(false,st,true);const c=w.parentNode;c.innerHTML=LITE.length>2300?qrFallback():qrSvg(LITE)}catch(e){}}
+const ROOT_ABS=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+/* keep the desktop page on one screen: shrink both columns together until it fits; only scroll if it would get too small */
+function fitWide(root){(root?[root]:$$('.pgw')).forEach(pg=>{const inn=pg.querySelector('.pgw-in');if(!inn)return;const cols=[...inn.children];cols.forEach(c=>c.style.zoom='');
+  const cs=getComputedStyle(inn),avail=inn.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=Math.max(...cols.map(c=>c.scrollHeight));
+  const z=need>avail?Math.max(.66,avail/need):1;if(z<1)cols.forEach(c=>c.style.zoom=z.toFixed(3));pg.classList.toggle('pgw-scroll',need*z>avail+2)})}
 const isWide=()=>innerWidth>=900&&innerWidth>innerHeight*0.9;
 /* Fit the page on one phone screen: hide the review quote, tighten, then turn the last big buttons into icons */
 let MEAS=null;
@@ -284,11 +291,13 @@ const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode
 const unb64u=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 let TINY={src:'',out:''};
 function tinyLogo(src){return new Promise(res=>{if(!src)return res('');if(TINY.src===src)return res(TINY.out);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,96,96);const k=Math.min(96/im.width,96/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(96-w)/2,(96-h)/2,w,h);let o=c.toDataURL('image/webp',.72);if(!o.startsWith('data:image/webp'))o=c.toDataURL('image/jpeg',.72);TINY={src,out:o};res(o)};im.onerror=()=>res('');im.src=src})}
-async function packPage(withLogo){
-  const L={};LKEYS.forEach(k=>{if(has(S.links[k]))L[k]=S.links[k].trim()});
-  const d={v:1,cat:S.cat,biz:S.biz,loc:{address:S.loc.address,link:S.loc.lat!=null?'':S.loc.link,lat:S.loc.lat,lng:S.loc.lng},colors:S.colors,links:L,labels:S.labels,hours:S.hours,look:{theme:S.look.theme,pat:S.look.pat,font:S.look.font},prem:{intro:S.prem.intro,trans:S.prem.trans,scene:S.prem.scene,domain:S.prem.domain,offer:S.prem.offer,shine:S.prem.shine},order:visKeys(S),size:S.size,sizedOnce:S.sizedOnce,plan:S.plan,tier:S.tier,reviews:withLogo?S.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
-  if(withLogo)d.logo=await tinyLogo(S.logo);
-  const json=JSON.stringify(d);
+async function packPage(withLogo,src=S,mini){
+  const L={};LKEYS.forEach(k=>{if(has(src.links[k]))L[k]=src.links[k].trim()});
+  const d={v:1,cat:src.cat,biz:src.biz,loc:{address:src.loc.address,link:src.loc.lat!=null?'':src.loc.link,lat:src.loc.lat,lng:src.loc.lng},colors:src.colors,links:L,labels:src.labels,hours:src.hours,look:{theme:src.look.theme,pat:src.look.pat,font:src.look.font},prem:{intro:src.prem.intro,trans:src.prem.trans,scene:src.prem.scene,domain:src.prem.domain,offer:src.prem.offer,shine:src.prem.shine},order:visKeys(src),size:src.size,sizedOnce:src.sizedOnce,plan:src.plan,tier:src.tier,reviews:withLogo?src.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
+  if(withLogo)d.logo=await tinyLogo(src.logo);
+  const prune=o=>{if(Array.isArray(o))return o.map(prune);if(o&&typeof o==='object'){const r={};for(const k in o){const v=prune(o[k]);if(v===''||v==null||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length)||(Array.isArray(v)&&!v.length))continue;r[k]=v}return r}return o};
+  if(mini){delete d.size;delete d.sizedOnce;delete d.order;['domain','scene'].forEach(k=>delete d.prem[k]);d.biz={name:d.biz.name,tagline:d.biz.tagline}}
+  const json=JSON.stringify(withLogo?d:prune(d));
   try{const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u(new Uint8Array(buf))}
   catch(e){return 'j'+b64u(new TextEncoder().encode(json))}
 }
@@ -318,7 +327,7 @@ async function openViewer(code){
   try{
     const st=await unpackPage(code);document.title=(st.biz.name||'WallForBizz')+' · WallForBizz';
     v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
-    const draw=intro=>{const w=isWide();box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,fit:fitFor(st,box.clientWidth,box.clientHeight)})};
+    const draw=intro=>{const w=isWide();box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,fit:fitFor(st,box.clientWidth,box.clientHeight)});if(w){fitWide(box.firstElementChild);wideQR(box,st)}};
     draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
     VIEW=st;
   }catch(e){v.innerHTML=`<div class="verr"><div style="width:44px">${MARK}</div><h2>This link didn’t open</h2><p style="color:#d3c0d9">It may have been cut off when it was copied. Ask for the link again.</p><a class="btn" href="${esc(baseURL())}">Make your own page</a></div>`}
@@ -333,7 +342,8 @@ const phoneHTML=(st,opt={})=>`<div class="scr">${renderPage(st,{...opt,fit:opt.p
 /* desktop preview: the real 1280×800 desktop view, scaled down to fit */
 const viewerBG=st=>`radial-gradient(ellipse 70% 60% at 30% 0%, ${mix(st.colors.accent||'#fc5d5c','#0b0a10',.42)} 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 85% 100%, ${mix(st.colors.accent||'#fc5d5c','#0b0a10',.22)} 0%, transparent 70%), #0b0a10`;
 const webHTML=(st,opt={})=>`<div class="bframe"><div class="bbar"><i></i><i></i><i></i><span>${I('lock')}${esc(url(st))}</span></div><div class="bview"><div class="bstage">${renderWide(st,opt)}</div></div></div>`;
-function fitWeb(){$$('.bview').forEach(v=>{const k=v.clientWidth/1280;const s=v.querySelector('.bstage');if(s)s.style.transform=`scale(${k})`;v.style.height=Math.round(800*k)+'px'})}
+function fitWeb(){$$('.bview').forEach(v=>{const k=v.clientWidth/1280;const s=v.querySelector('.bstage');if(s){s.style.transform=`scale(${k})`;fitWide(s.firstElementChild)}v.style.height=Math.round(800*k)+'px'})}
+document.fonts&&document.fonts.ready.then(()=>fitWide()).catch(()=>{});
 addEventListener('resize',()=>{clearTimeout(window.__fw);window.__fw=setTimeout(fitWeb,120)});
 const pvToggle=()=>`<div class="pvseg" role="radiogroup" aria-label="Preview size"><button class="${S.pv!=='web'?'on':''}" data-act="pv:phone" role="radio" aria-checked="${S.pv!=='web'}">${I('phone')}Phone</button><button class="${S.pv==='web'?'on':''}" data-act="pv:web" role="radio" aria-checked="${S.pv==='web'}">${I('laptop')}Desktop</button></div>`;
 
@@ -710,7 +720,8 @@ function tabHTML(){
   `<span class="tag ${st==='trial'?'pend':''}">${st==='trial'?'Free trial · all Premium features':st==='grace'?'Grace period':'Paused'}</span><h2 style="margin-top:10px;font-size:26px">${st==='trial'?`${l} of ${tot} days left`:st==='grace'?'Your trial has ended':'Your page is paused'}</h2><div class="days" style="grid-template-columns:repeat(${tot},minmax(0,1fr))">${Array.from({length:tot},(_,i)=>`<i class="${i<S.day?'u':i===S.day?'t':''}"></i>`).join('')}</div><p class="hint">Basic from ${money(p.basic.m,S.cur)}/month · Premium from ${money(p.premium.m,S.cur)}/month.</p><button class="btn wide" style="margin-top:16px" data-act="paywall">Choose a plan</button>`}</div>
   <div class="box"><h2>${I('crown')} Premium</h2><p class="hint" style="margin:6px 0 12px">${S.tier==='premium'&&S.plan?'You have every Premium feature.':'Make your page stand out.'}</p><ul class="flist">${TIERF.premium.slice(1).map(t=>`<li>${I('check')}${t}</li>`).join('')}</ul>${S.tier==='premium'&&S.plan?'':`<button class="btn gold wide" data-act="upgrade">${S.plan?'Upgrade to Premium':'Choose Premium'}</button>`}</div></div>`;
 }
-function qrSvg(t){try{if(!window.qrcode)throw 0;const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return `<div class="qrfb">QR code<br>${esc(t)}</div>`}}
+function qrSvg(t){try{if(!window.qrcode)throw 0;const q=qrcode(0,t.length>300?'L':'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return qrFallback()}}
+const qrFallback=()=>`<div class="qrfb">${I('phone')}<span>Open this page on your phone</span></div>`;
 
 /* ---------- modals content ---------- */
 function paywall(stage='plans'){
@@ -1285,7 +1296,7 @@ async function startViewer(){
   document.title=(st.biz.name||'WallForBizz')+' · WallForBizz';
   const v=document.createElement('div');v.id='viewer';document.body.appendChild(v);v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
   const paused=row.status==='paused';
-  const draw=intro=>{const w=isWide()&&!paused;box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,paused,fit:paused?null:fitFor(st,box.clientWidth,box.clientHeight)})};
+  const draw=intro=>{const w=isWide()&&!paused;box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,paused,fit:paused?null:fitFor(st,box.clientWidth,box.clientHeight)});if(w){fitWide(box.firstElementChild);wideQR(box,st)}};
   draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
   VIEW=st;
   if(!paused){WFB.events.track(row.id,'view');v.addEventListener('click',e=>{const a=e.target.closest('[data-tap]');if(a)WFB.events.track(row.id,'tap',a.dataset.tap)},true)}
