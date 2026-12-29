@@ -210,6 +210,51 @@ function renderPage(st,opt={}){
   const cls=`pg f-${st.look.font}${F.lvl>=2?' tight':''}${F.lvl>=3?' l3':''}${intro?' intro-on':''}`;
   return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
 }
+/* Desktop layout (laptop / big screens): info on the left, link tiles on the right, full-bleed background */
+const fmtMob=v=>{const d=mobDigits(v);return d.length===10?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
+const hostOf=v=>String(v||'').trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').split(/[/?#]/)[0];
+function wideSub(st,k){
+  const v=String(st.links[k]||'').trim();
+  switch(k){
+    case 'maps':return shortAddr(st.loc.address)||'Open in Google Maps';
+    case 'whatsapp':return 'Chat on WhatsApp';
+    case 'phone':return fmtMob(v);
+    case 'email':return v;
+    case 'instagram':return '@'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/.*$/,'');
+    case 'upi':return 'GPay · PhonePe';
+    case 'youtube':return 'Watch our videos';
+    default:return hostOf(v)||'Open';
+  }
+}
+function renderWide(st,opt={}){
+  if(opt.paused)return renderPage(st,opt);
+  const V=vars(st),P=premOn(st)?st.prem:null,a=st.colors.accent,pb=V.pb;
+  const photo=P&&P.bg==='photo'&&P.photo?P.photo:st.look.bg||'',vid=P&&P.bg==='video'&&P.video;
+  const glow=`radial-gradient(55% 75% at 8% 0%,${mix(a,pb,.42)} 0%,transparent 70%),radial-gradient(45% 60% at 100% 100%,${mix(a,pb,.28)} 0%,transparent 70%),${pb}`;
+  const bg=vid?`<video class="pgw-bgm" src="${P.video}" autoplay muted loop playsinline></video>`:photo?`<div class="pgw-bgm" style="background-image:url('${photo}')"></div>`:'';
+  const ov=bg?`<div class="pgw-ov" style="background:linear-gradient(90deg,${pb}f2 0%,${pb}c8 42%,${pb}a0 100%)"></div>`:'';
+  const logoIn=st.logo?`<img src="${st.logo}" alt="">`:esc(initials(st.biz.name||'Your business'));
+  const oi=openInfo(st.hours),area=shortAddr(st.loc.address),rv=(st.reviews||[]).filter(r=>r.ok),avg=rv.length?(rv.reduce((x,r)=>x+r.stars,0)/rv.length).toFixed(1):0;
+  const chips=[oi?`<span class="pg-chip${oi.open?'':' cl'}"><i></i>${oi.open?'Open now':'Closed'} · ${oi.txt}</span>`:'',area?`<span class="pg-chip">${I('pin')}${esc(area)}</span>`:'',rv.length?`<span class="pg-chip">★ ${avg} · ${rv.length} review${rv.length>1?'s':''}</span>`:''].join('');
+  const L=(k,cls,inner)=>opt.live?`<a class="${cls}" data-tap="${k}" href="${esc(hrefOf(st,k))}"${/^(tel|mailto|upi):/.test(hrefOf(st,k))?'':' target="_blank" rel="noopener"'}>${inner}</a>`:`<span class="${cls}">${inner}</span>`;
+  const A=(act,cls,inner,lbl)=>opt.live?`<button type="button" class="${cls}" data-act="${act}" aria-label="${lbl}">${inner}</button>`:`<span class="${cls}">${inner}</span>`;
+  const vis=visKeys(st),pill=(ic,t)=>`<b>${I(ic)}</b><span>${t}</span>`;
+  const pills=[];
+  if(has(st.links.phone))pills.push(L('phone','pgw-pill',pill('phone','Call')));
+  if(has(st.links.whatsapp))pills.push(L('whatsapp','pgw-pill',pill('wa','WhatsApp')));
+  if(has(st.links.phone)||has(st.links.whatsapp))pills.push(A('vcard','pgw-pill',pill('user','Save'),'Save contact'));
+  pills.push(A('wshare','pgw-pill',pill('share','Share'),'Share this page'));
+  if(pills.length)pills[0]=pills[0].replace('pgw-pill','pgw-pill on'+(P&&P.shine?' shine':''));
+  const tiles=vis.filter(k=>k!=='phone').map(k=>L(k,'pgw-tile',`<span class="pgw-ti">${I(iconOf(k))}</span><span class="pgw-tt"><b>${esc(label(st,k))}</b><small>${esc(wideSub(st,k))}</small></span>`)).join('');
+  const quote=rv.length?`<div class="pgw-tile pgw-q"><span class="pgw-tt"><b>“${esc(rv[0].text)}”</b><small>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</small></span></div>`:'';
+  const link=opt.live?location.href.split('#review')[0]:'https://'+url(st);
+  const qr=`<div class="pgw-qr"><div class="pgw-qrc">${qrSvg(link)}</div><div><b>On your computer?</b><span>Scan with your phone camera to open and save this card.</span></div></div>`;
+  const made=st.plan?'':opt.live?`<a class="pgw-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz</a>`:`<div class="pgw-made">${MARK}Made with WallForBizz</div>`;
+  const intro=opt.intro&&P&&P.intro?introHTML(st):'';
+  const right=tiles||quote?`<div class="pgw-r"><div class="pgw-grid">${tiles}${quote}</div></div>`:opt.edit?`<div class="pgw-r"><div class="pgw-grid"><div class="pgw-tile pgw-ghost">Your links show up here</div></div></div>`:'';
+  return `<div class="pg pgw f-${st.look.font}${intro?' intro-on':''}${right?'':' solo'}" style="${V.css};background:${glow}">${bg}${ov}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}<div class="pgw-in"><div class="pgw-l"><div class="pgw-logo${st.logo?'':' ini'}">${logoIn}</div><h1 class="pgw-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</h1>${has(st.biz.tagline)?`<p class="pgw-tag">${esc(st.biz.tagline)}</p>`:''}${chips?`<div class="pgw-chips">${chips}</div>`:''}<div class="pgw-pills">${pills.join('')}</div>${qr}</div>${right}</div>${made}</div>`;
+}
+const isWide=()=>innerWidth>=900&&innerWidth>innerHeight*0.9;
 /* Fit the page on one phone screen: hide the review quote, tighten, then turn the last big buttons into icons */
 let MEAS=null;
 function fitFor(st,w=280,h=613){
@@ -273,7 +318,7 @@ async function openViewer(code){
   try{
     const st=await unpackPage(code);document.title=(st.biz.name||'WallForBizz')+' · WallForBizz';
     v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
-    const draw=intro=>{box.innerHTML=renderPage(st,{live:true,intro,fit:fitFor(st,box.clientWidth,box.clientHeight)})};
+    const draw=intro=>{const w=isWide();box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,fit:fitFor(st,box.clientWidth,box.clientHeight)})};
     draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
     VIEW=st;
   }catch(e){v.innerHTML=`<div class="verr"><div style="width:44px">${MARK}</div><h2>This link didn’t open</h2><p style="color:#d3c0d9">It may have been cut off when it was copied. Ask for the link again.</p><a class="btn" href="${esc(baseURL())}">Make your own page</a></div>`}
@@ -285,6 +330,12 @@ function vcard(st){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/vcard'}));a.download=slugify(st.biz.name||'contact')+'.vcf';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Couldn’t save the contact','Long-press the Call button to save the number instead.','user')}
 }
 const phoneHTML=(st,opt={})=>`<div class="scr">${renderPage(st,{...opt,fit:opt.paused?null:fitFor(st)})}</div>`;
+/* desktop preview: the real 1280×800 desktop view, scaled down to fit */
+const viewerBG=st=>`radial-gradient(ellipse 70% 60% at 30% 0%, ${mix(st.colors.accent||'#fc5d5c','#0b0a10',.42)} 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 85% 100%, ${mix(st.colors.accent||'#fc5d5c','#0b0a10',.22)} 0%, transparent 70%), #0b0a10`;
+const webHTML=(st,opt={})=>`<div class="bframe"><div class="bbar"><i></i><i></i><i></i><span>${I('lock')}${esc(url(st))}</span></div><div class="bview"><div class="bstage">${renderWide(st,opt)}</div></div></div>`;
+function fitWeb(){$$('.bview').forEach(v=>{const k=v.clientWidth/1280;const s=v.querySelector('.bstage');if(s)s.style.transform=`scale(${k})`;v.style.height=Math.round(800*k)+'px'})}
+addEventListener('resize',()=>{clearTimeout(window.__fw);window.__fw=setTimeout(fitWeb,120)});
+const pvToggle=()=>`<div class="pvseg" role="radiogroup" aria-label="Preview size"><button class="${S.pv!=='web'?'on':''}" data-act="pv:phone" role="radio" aria-checked="${S.pv!=='web'}">${I('phone')}Phone</button><button class="${S.pv==='web'?'on':''}" data-act="pv:web" role="radio" aria-checked="${S.pv==='web'}">${I('laptop')}Desktop</button></div>`;
 
 /* ---------- modal / toast ---------- */
 function modal(html,cls=''){
@@ -327,16 +378,16 @@ const uiBtn=()=>`<button class="uib" data-act="ui" aria-label="Switch to ${S.ui=
 function applyUI(){document.documentElement.dataset.ui=S.ui;$$('.uislot').forEach(e=>e.innerHTML=uiBtn())}
 
 /* ---------- screens ---------- */
-const SCREENS=['landing','signup','welcome','wizard','live','dash'];
+const SCREENS=['landing','signup','welcome','wizard','live','dash','quick'];
 const PAGE=document.body.dataset.page||'static';
-const URLS={landing:'',signup:'signup',welcome:'welcome',wizard:'builder',live:'published',dash:'dashboard'};
+const URLS={quick:'quick',landing:'',signup:'signup',welcome:'welcome',wizard:'builder',live:'published',dash:'dashboard'};
 const ROOT=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');
 /* clean address bar: /builder.html -> /builder (GitHub Pages serves both) */
 if(/\.html$/.test(location.pathname)){try{history.replaceState(history.state,'',location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')+location.search+location.hash)}catch(e){}}
 function show(){
   SCREENS.forEach(s=>{const e=$('#s-'+s);if(e)e.hidden=S.screen!==s});
   if(S.screen!=='wizard'&&MAP){MAP.remove();MAP=null;MK=null}
-  const r={landing:rLanding,signup:rSignup,welcome:rWelcome,wizard:rWizard,live:rLive,dash:rDash}[S.screen];
+  const r={landing:rLanding,signup:rSignup,welcome:rWelcome,wizard:rWizard,live:rLive,dash:rDash,quick:rQuick}[S.screen];
   if(r&&$('#s-'+S.screen))r();
   {const m=$('#addonsMount');if(m)m.innerHTML=addonsHTML('page')}
   applyUI();
@@ -359,7 +410,7 @@ function rLanding(){
 function rSignup(){
   const c=$('#authCard'),L=S.authMode==='login',N=OTPN(),C=WFB.config;
   if(!S.otp){
-    c.innerHTML=`<div style="width:34px">${MARK}</div><h2>${L?'Welcome back':'Create your page'}</h2><p class="hint">${L?'Log in to manage your page.':'7 days free. No card needed.'}</p>
+    c.innerHTML=`<div style="width:34px">${MARK}</div><h2>${S.quickPending&&!L?'Last step: save your card':L?'Welcome back':'Create your page'}</h2><p class="hint">${S.quickPending&&!L?'Your card is ready. Sign in so you can edit it anytime. 7 days free, no card needed.':L?'Log in to manage your page.':'7 days free. No card needed.'}</p>
     ${C.GOOGLE_LOGIN!==false?`<div style="margin-top:22px"><button class="gbtn" data-act="google">${G}Continue with Google</button></div><div class="or">or use email</div>`:'<div style="height:18px"></div>'}
     <form id="emailForm" style="display:grid;gap:12px" novalidate>
       ${L?'':`<label class="f">Your name<input id="su-name" data-k="user.name" autocomplete="name" placeholder="e.g. Priya" value="${esc(S.user.name)}" maxlength="40"></label>${fe('su-name')}`}
@@ -395,6 +446,7 @@ function rWelcome(){
 /* wizard */
 const STEPIDS=[['f-name','f-mlink'],[],LKEYS.flatMap(k=>['l-'+k,'lb-'+k]).concat(['lb-maps']),[],['p-dom'],[]];
 function rWizard(){
+  if(S.screen==='dash')return designRefresh();
   if(MAP){MAP.remove();MAP=null;MK=null}
   if(S.step===3)initSizes();
   const h=$('#wzHead');
@@ -494,7 +546,9 @@ function slugMsg(){
   else{m.className='okc';m.textContent='✓ '+url()+' is available'}
 }
 function preview(intro){
+  const sg=$('#wzPvSeg');if(sg){sg.innerHTML=pvToggle();const web=S.pv==='web',ph=$('#wzPhone'),ww=$('#wzWeb');if(ph)ph.hidden=web;if(ww)ww.hidden=!web;$('.wzpv')?.classList.toggle('web',web);if(web){ph&&(ph.innerHTML='');ww.innerHTML=webHTML(S,{edit:true,intro});fitWeb();return}}
   const p=$('#wzPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true,intro});
+  const w=$('#wzWeb');if(w&&!w.hidden){w.innerHTML=webHTML(S,{edit:true,intro});fitWeb()}
   const b=$('#pvBtn');if(b)b.innerHTML=`<span class="pvthumb" style="background:${S.colors.accent};color:${onC(S.colors.accent)}">${S.logo?`<img src="${S.logo}" alt="" style="width:100%;height:100%;object-fit:contain;background:#fff">`:esc(initials(S.biz.name))}</span>Preview`;
 }
 function validStep(){
@@ -579,7 +633,7 @@ function rLive(){
 }
 
 /* dashboard */
-const NAV=[['home','Home','home'],['edit','Edit page','edit'],['stats','Stats','chart'],['reviews','Reviews','star'],['share','Share','share']];
+const NAV=[['home','Home','home'],['edit','Edit','edit'],['design','Design','palette'],['stats','Stats','chart'],['reviews','Reviews','star'],['share','Share','share']];
 function checks(){
   return [['page','Create your page',true,null],['logo','Add your logo',!!S.logo,'edit:1'],['links','Add 3 or more links',filled()>=3,'edit:2'],['loc','Add your location',hasLoc(S),'edit:0'],['insta','Put your link in your Instagram bio',S.check.insta,'insta'],['review','Get your first review',S.reviews.some(r=>r.ok),'tab:reviews'],['stats','Check your stats',S.check.stats,'tab:stats']];
 }
@@ -597,6 +651,7 @@ function rDash(){
   if(S.tab==='stats'&&!S.check.stats){S.check.stats=true;save()}
   if(!S.tourDone&&S.tab==='home'&&!$('#modal').innerHTML)setTimeout(tourIntro,650);
   dashRefresh();
+  setTimeout(fitWeb,0);
 }
 function banner(){
   const st=status();
@@ -608,7 +663,7 @@ function tabHTML(){
   const st=status(),u=url();
   if(S.tab==='home'){
     const ck=checks(),done=ck.filter(c=>c[2]).length,s=stats(),hr=new Date().getHours(),nm=S.user.name.trim().split(' ')[0];
-    const promo=S.tier==='premium'&&S.plan?'':`<div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="eic" style="width:48px;height:48px;border-radius:14px">${I('crown')}</span><div style="flex:1;min-width:180px"><b>${S.plan?'Get Premium':'You’re trying Premium'}</b><p class="note" style="font-size:14px">Video or photo background, cinematic intro, offer banner and a shiny button.</p></div><button class="btn sm ghost" data-act="${S.plan?'upgrade':'edit:4'}">${S.plan?'See Premium':'Customize'}</button></div>`;
+    const promo=S.tier==='premium'&&S.plan?'':`<div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="eic" style="width:48px;height:48px;border-radius:14px">${I('crown')}</span><div style="flex:1;min-width:180px"><b>${S.plan?'Get Premium':'You’re trying Premium'}</b><p class="note" style="font-size:14px">Video or photo background, cinematic intro, offer banner and a shiny button.</p></div><button class="btn sm ghost" data-act="${S.plan?'upgrade':'tab:design'}">${S.plan?'See Premium':'Open Design'}</button></div>`;
     return `${banner()}<h1>Good ${hr<12?'morning':hr<17?'afternoon':'evening'}${nm?', '+esc(nm):''}</h1>
     <div class="g2"><div style="display:grid;gap:18px;align-content:start">
       <div class="box"><div class="lkcard">${avHTML()}<div class="meta"><b>${esc(S.biz.name)}</b><span>${esc(u)}</span></div></div>
@@ -624,7 +679,7 @@ function tabHTML(){
   }
   if(S.tab==='edit'){
     const r=[['user','About and location',S.biz.name+(hasLoc(S)?' · '+(shortAddr(S.loc.address)||'pin on map'):''),0],['palette','Logo and colours',S.logo?'Logo uploaded':'Using initials',1],['menu','Links and hours',filled()+' links'+(S.hours.on?' · hours on':''),2],['sliders','Layout',(()=>{const vk=visKeys(S);return vk.filter(k=>sizeOf(S,k,vk)==='big').length+' big · '+vk.filter(k=>sizeOf(S,k,vk)!=='big').length+' icons'})(),3],['img','Look and Premium',THEMES.find(t=>t[0]===S.look.theme)[1]+' theme'+(S.prem.bg!=='none'?' · '+S.prem.bg+' background':''),4]];
-    return `${banner()}<h1>Edit your page</h1><div class="g2"><div class="box"><div class="rows">${r.map(([i,t,s,n])=>`<button data-act="edit:${n}"><span class="ri">${I(i)}</span><span><b>${t}</b><small>${esc(s)}</small></span><span class="go">${I('arrow')}</span></button>`).join('')}</div><p class="note" style="margin:10px 10px 0">Changes go live as soon as you save.</p></div>
+    return `${banner()}<h1>Edit your page</h1><div class="g2"><div class="box"><div class="rows">${r.map(([i,t,s,n])=>`<button data-act="${n===4?'tab:design':'edit:'+n}"><span class="ri">${I(i)}</span><span><b>${t}</b><small>${esc(s)}</small></span><span class="go">${I('arrow')}</span></button>`).join('')}</div><p class="note" style="margin:10px 10px 0">Changes go live as soon as you save.</p></div>
     <div style="display:grid;place-items:center"><div class="phone">${phoneHTML(S,{paused:st==='paused'})}</div></div></div>`;
   }
   if(S.tab==='stats'){
@@ -646,6 +701,7 @@ function tabHTML(){
     return `<h1>Share your page</h1><div class="g2"><div class="box"><div class="poster" style="background:${a};color:${onC(a)}"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+u)}</div><p>Scan to ${cat().id==='cafe'?'see our menu and order':'contact us'}</p><b style="font-size:14px">${esc(u)}</b></div><p class="note" style="text-align:center;margin-top:12px">Print this for your counter or table.</p></div>
     <div class="box"><h2>Your link</h2><div class="urlbox" style="margin:12px 0"><b data-live-text>${esc(u)}</b><button class="btn sm" data-act="copy">${I('copy')}Copy</button></div><div class="rows"><a href="https://wa.me/?text=${encodeURIComponent('Check out '+S.biz.name+': https://'+u)}" target="_blank" rel="noopener" data-wa-share><span class="ri">${I('wa')}</span><span><b>Share on WhatsApp</b><small>Send to contacts or post on your status</small></span></a><button data-act="insta"><span class="ri">${I('ig')}</span><span><b>Add to Instagram bio</b><small>Step-by-step guide</small></span><span class="go">${I('arrow')}</span></button><button data-act="view"><span class="ri">${I('eye')}</span><span><b>View your page</b><small>See it the way customers do</small></span><span class="go">${I('arrow')}</span></button></div></div></div>`;
   }
+  if(S.tab==='design')return designHTML();
   if(S.tab==='account')return accountHTML();
   if(S.tab==='addons')return `<h1>Add-ons</h1><p class="hint" style="margin-top:-8px">Pick what you need and send it to us on WhatsApp. We’ll reply with a price.</p>${addonsHTML('dash')}`;
   /* plan */
@@ -781,11 +837,19 @@ function act(a,el){
   const [k,v]=a.split(/:(.*)/s);
   switch(k){
     case 'ui':S.ui=S.ui==='dark'?'light':'dark';applyUI();$$('.uib:not(.bell)').forEach(b=>{b.outerHTML=uiBtn()});save();break;
-    case 'go':if(v==='login'){S.authMode='login';S.otp=false;save();location.href=ROOT+'signup?mode=login';break}if(v==='signup'){S.authMode='signup';if(S.published&&S.uid){go('dash');break}}go(v);break;
+    case 'go':if(v==='login'){S.authMode='login';S.otp=false;save();location.href=ROOT+'signup?mode=login';break}if(v==='signup'){S.authMode='signup';if(S.published&&S.uid){go('dash');break}v='quick'}go(v);break;
     case 'dj':if(v==='dash'||v==='live'||v==='wizard'||v==='welcome'){demoEnsure(v==='dash'||v==='live').then(()=>go(v));break}go(v);break;
     case 'close':closeModal();if(S.screen==='dash'&&!S.tourDone)setTimeout(tourIntro,300);break;
     case 'sampleview':modal(`<div class="phone">${phoneHTML(SAMPLE,{intro:true})}</div><p class="note" style="text-align:center;margin-top:12px;color:#fff4e3">Our own WallForBizz page</p>`,'phonewrap');break;
     case 'google':googleLogin();break;
+    case 'ds-save':dsSave(el);break;
+    case 'ds-undo':dsUndo();break;
+    case 'lang':S.lang=v;save();rQuick();break;
+    case 'qk':S.qstep=+v;save();rQuick();scrollTo(0,0);break;
+    case 'qkcat':qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
+    case 'qkloc':qkLocate(el);break;
+    case 'qkpub':qkPublish(el);break;
+    case 'qkadv':S.step=0;S.maxStep=Math.max(S.maxStep||0,1);go(S.uid?'wizard':'signup');break;
     case 'authmode':S.authMode=v;S.otp=false;rSignup();break;
     case 'resend':sendCode(true);break;
     case 'outbox':outboxModal();break;
@@ -830,7 +894,9 @@ function act(a,el){
     case 'skipintro':{const pg=el.closest('.pg');el.classList.add('go');if(pg)pg.classList.add('intro-skip');setTimeout(()=>el.remove(),700);break}
     case 'trans':S.prem.trans=v;rWizard();preview(true);break;
     case 'ptog':S.prem[v]=!S.prem[v];rWizard();if(v==='intro'&&S.prem.intro)preview(true);break;
-    case 'replay':preview(true);if(innerWidth<960)modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:true})}</div>`,'phonewrap');break;
+    case 'replay':preview(true);if(innerWidth<960&&S.pv!=='web'&&!$('#wzPhone'))modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:true})}</div>`,'phonewrap');break;
+    case 'wshare':{const u=location.href.split('#review')[0],t=(VIEW&&VIEW.biz.name)||document.title;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>toast('Link copied','Paste it anywhere to share.','check'),()=>{});break}
+    case 'pv':S.pv=v;save();if(S.screen==='quick')rQuick();else if(S.screen==='dash'){const m=$('#dmain');if(m){m.innerHTML=tabHTML();fitWeb()}}else preview();break;
     case 'preview':modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
     case 'copy':(S.published?shareLink(true):Promise.resolve('https://'+url())).then(copy);break;
     case 'vcard':if(VIEW)vcard(VIEW);break;
@@ -904,11 +970,16 @@ document.addEventListener('input',e=>{
   if(k==='colors.accent')$$('.swb').forEach(b=>b.classList.remove('on'));
   if(t.id&&S.touched[t.id])showErr(t.id);
   if(S.screen==='wizard'){preview();if(k.startsWith('biz.')||k.startsWith('loc.'))slugMsg()}
+  if(S.screen==='quick')qkInput(k);
+  if(S.screen==='dash'&&S.tab==='design'){preview();dsDirty()}
   save();
 });
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='qkMore'){S.qmore=e.target.open;save()}},true);
 document.addEventListener('change',async e=>{
   const t=e.target;
   try{
+    if(t.id==='q-logo'&&t.files[0]){const {url:u,c}=await readImg(t.files[0],320,'image/png');S.logo=u;S.palette=extract(c);if(S.palette.length){const best=S.palette.find(h=>{const [r,g,b]=hex2(h);return Math.max(r,g,b)-Math.min(r,g,b)>60})||S.palette[0];S.colors.accent=best}save();rQuick()}
+    if(t.id==='q-call'){S.qcall=t.checked;S.links.phone=t.checked?S.links.whatsapp:'';save();qkPreview()}
     if(t.id==='f-logo'&&t.files[0]){const {url:u,c}=await readImg(t.files[0],320,'image/png');S.logo=u;S.palette=extract(c);if(S.palette.length){const best=S.palette.find(h=>{const [r,g,b]=hex2(h);return Math.max(r,g,b)-Math.min(r,g,b)>60})||S.palette[0];S.colors.accent=best}rWizard();toast('Logo added','We matched your page colours to it.','palette')}
     if(t.id==='f-bg'&&t.files[0]){const {url:u}=await readImg(t.files[0],900,'image/jpeg',.8);S.look.bg=u;rWizard()}
     if(t.id==='p-photo'&&t.files[0]){const {url:u}=await readImg(t.files[0],1080,'image/jpeg',.78);S.prem.photo=u;rWizard()}
@@ -923,6 +994,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='emailForm'){if(!validateAll(S.authMode==='login'?['su-email']:['su-name','su-email']))return;sendCode(false,f)}
   if(f.id==='otpForm'){const N=OTPN(),code=Array.from({length:N},(_,i)=>$('#otp'+i).value).join('');if(!new RegExp('^\\d{'+N+'}$').test(code)){$('#otp-err').textContent=`Enter all ${N} digits.`;return}verifyCode(code,f)}
   if(f.id==='gDemo'){googleDemo(f)}
+  if(f.id==='qkForm0'){qkNext0(f)}
   if(f.id==='profForm'){saveProfile(f)}
   if(f.id==='custRev'){custReviewSubmit(f)}
   if(f.id==='revForm'){const tx=$('#rv-text').value.trim(),nm=$('#rv-name').value.trim()||'A customer';if(tx.length<5){$('#fe-rv-text').textContent='Write at least a few words.';return}WFB.reviews.add(S.biz.slug,{stars:S.rs||5,text:tx,name:nm}).then(r=>{S.reviews.unshift({id:r.id,stars:r.stars,text:r.text,name:r.name,ok:false});closeModal();toast('New review waiting','Approve it to show it on your wall.','star');S.tab='reviews';if(S.screen==='dash')rDash();save()}).catch(e=>toast('Couldn’t post the review',e.message,'x'))}
@@ -1011,9 +1083,11 @@ async function afterLogin(res){
   await syncAccount();
   if(S.profile&&has(S.profile.name)&&!has(S.user.name))S.user.name=S.profile.name;
   S.otp=false;S.demoCode='';S.askName=!has(S.user.name);save();
+  if(S.quickPending&&!pg&&has(S.biz.name)){S.quickPending=false;save();return publish(null)}
+  S.quickPending=false;
   if(S.published){S.tab='home';go('dash',{t:`Welcome back${S.user.name?', '+S.user.name.split(' ')[0]:''}`,b:'You’re logged in.',i:'check'})}
   else if(pg||(S.biz.name&&S.cat)){S.step=S.step||0;go('wizard')}
-  else go('welcome');
+  else go('quick');
 }
 async function syncAccount(){
   try{
@@ -1211,7 +1285,7 @@ async function startViewer(){
   document.title=(st.biz.name||'WallForBizz')+' · WallForBizz';
   const v=document.createElement('div');v.id='viewer';document.body.appendChild(v);v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
   const paused=row.status==='paused';
-  const draw=intro=>{box.innerHTML=renderPage(st,{live:true,intro,paused,fit:paused?null:fitFor(st,box.clientWidth,box.clientHeight)})};
+  const draw=intro=>{const w=isWide()&&!paused;box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,paused,fit:paused?null:fitFor(st,box.clientWidth,box.clientHeight)})};
   draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
   VIEW=st;
   if(!paused){WFB.events.track(row.id,'view');v.addEventListener('click',e=>{const a=e.target.closest('[data-tap]');if(a)WFB.events.track(row.id,'tap',a.dataset.tap)},true)}
@@ -1229,6 +1303,155 @@ async function custReviewSubmit(f){
   const tx=$('#cr-text').value.trim();if(tx.length<5){$('#fe-cr-text').textContent='Write at least a few words.';return}
   const done=busy(f.querySelector('button'),'Posting…');
   try{await WFB.reviews.add(VIEWROW.slug,{stars:S.rs||5,text:tx,name:$('#cr-name').value.trim()||'A customer'});closeModal();history.replaceState(null,'',location.pathname+location.search);toast('Thank you!','Your review was sent to the owner.','star')}catch(e){done();$('#fe-cr-text').textContent=errMsg(e)}
+}
+
+/* =====================================================================
+   QUICK CARD — 3 screens, about a minute. The full builder stays as "Advanced".
+   1) name + WhatsApp  2) what you do  3) logo · location · Instagram (all optional)
+   ===================================================================== */
+const QL={
+ en:{step:'Step',live:'Live preview',back:'Back',next:'Next',
+  t0:'Let’s make your card',s0:'Just 2 things to start. It takes a minute.',name:'Shop or business name',namePh:'e.g. Sri Murugan Stores',wa:'WhatsApp number',call:'Customers can call this number too',link:'Your link:',
+  dfyT:'Too busy?',dfyB:'Send your details on WhatsApp. We’ll make the card for you.',
+  t1:'What do you do?',s1:'Tap one. We’ll set the right buttons for you.',
+  cats:{cafe:'Restaurant or café',salon:'Salon or spa',shop:'Shop or store',service:'Service',freelancer:'Freelancer',creator:'Creator'},
+  t2:'Make it yours',s2:'All optional. Skip anything you don’t have.',logo:'Add your logo',logoChange:'Change logo',logoH:'We’ll match your card colours to it',
+  loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Publish my card',
+  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',
+  ln:{phone:'Call number',email:'Email',upi:'UPI ID (for payments)',website:'Website',youtube:'YouTube'},
+  menuL:{Menu:'Menu link',"Price list":'Price list link',Catalogue:'Catalogue link',Services:'Services link',Portfolio:'Portfolio link','Latest video':'Latest video link'},
+  errName:'Enter your shop name.',errWa:'Enter a 10-digit WhatsApp number.',locErr:'Couldn’t get your location. You can add it later in the full builder.'},
+ ta:{step:'படி',live:'நேரடி முன்னோட்டம்',back:'பின்செல்',next:'அடுத்து',
+  t0:'உங்கள் கார்டை உருவாக்குவோம்',s0:'தொடங்க 2 விவரங்கள் போதும். ஒரு நிமிடம் தான்.',name:'கடை / தொழில் பெயர்',namePh:'எ.கா. ஸ்ரீ முருகன் ஸ்டோர்ஸ்',wa:'வாட்ஸ்அப் எண்',call:'இதே எண்ணில் வாடிக்கையாளர்கள் அழைக்கலாம்',link:'உங்கள் லிங்க்:',
+  dfyT:'நேரமில்லையா?',dfyB:'விவரங்களை வாட்ஸ்அப்பில் அனுப்புங்கள். நாங்களே கார்டு செய்து தருகிறோம்.',
+  t1:'நீங்கள் என்ன செய்கிறீர்கள்?',s1:'ஒன்றைத் தட்டுங்கள். சரியான பட்டன்களை நாங்களே அமைப்போம்.',
+  cats:{cafe:'உணவகம் / கஃபே',salon:'சலூன் / ஸ்பா',shop:'கடை / ஸ்டோர்',service:'சேவை',freelancer:'ஃப்ரீலான்சர்',creator:'கிரியேட்டர்'},
+  t2:'உங்கள் ஸ்டைல்',s2:'எல்லாம் விருப்பம் தான். இல்லாததை விட்டுவிடுங்கள்.',logo:'லோகோ சேர்க்க',logoChange:'லோகோ மாற்ற',logoH:'அதற்கு ஏற்ற நிறம் தானாக வரும்',
+  loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'கார்டை வெளியிடு',
+  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',
+  ln:{phone:'அழைப்பு எண்',email:'மின்னஞ்சல்',upi:'UPI ஐடி (பணம் பெற)',website:'இணையதளம்',youtube:'யூடியூப்'},
+  menuL:{Menu:'மெனு லிங்க்',"Price list":'விலைப்பட்டியல் லிங்க்',Catalogue:'கேட்டலாக் லிங்க்',Services:'சேவைகள் லிங்க்',Portfolio:'போர்ட்ஃபோலியோ லிங்க்','Latest video':'சமீபத்திய வீடியோ லிங்க்'},
+  errName:'கடை பெயரை உள்ளிடவும்.',errWa:'10 இலக்க வாட்ஸ்அப் எண்ணை உள்ளிடவும்.',locErr:'இருப்பிடம் கிடைக்கவில்லை. பின்னர் முழு பில்டரில் சேர்க்கலாம்.'}
+};
+const qL=()=>QL[S.lang==='ta'?'ta':'en'];
+function rQuick(){
+  const L=qL(),st=S.qstep||0,locOK=hasLoc(S);
+  const head=`<header class="qkh"><a class="brand" href="./" aria-label="WallForBizz home">${MARK}<span>WallForBizz</span></a><div class="rt"><div class="seg lang" role="radiogroup" aria-label="Language"><button class="${S.lang!=='ta'?'on':''}" data-act="lang:en">EN</button><button class="${S.lang==='ta'?'on':''}" data-act="lang:ta">தமிழ்</button></div>${uiBtn()}</div></header>`;
+  const dots=`<div class="qkdots" aria-label="${L.step} ${st+1} / 3">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}<span>${L.step} ${st+1} / 3</span></div>`;
+  const back=n=>`<button class="link qkback" data-act="qk:${n}">${I('back')} ${L.back}</button>`;
+  let body='';
+  if(st===0)body=`<h1>${L.t0}</h1><p class="hint">${L.s0}</p>
+    <form id="qkForm0" class="qkf" novalidate>
+      <label class="f">${L.name}<input id="q-name" data-k="biz.name" value="${esc(S.biz.name)}" placeholder="${esc(L.namePh)}" maxlength="40" autocomplete="organization"></label><div class="fe" id="fe-q-name"></div>
+      <label class="f">${L.wa}<div class="phf"><span>+91</span><input id="q-wa" data-k="links.whatsapp" type="tel" inputmode="numeric" maxlength="11" value="${esc(S.links.whatsapp)}" placeholder="98765 43210" autocomplete="tel-national"></div></label><div class="fe" id="fe-q-wa"></div>
+      <label class="sw"><input type="checkbox" id="q-call" ${S.qcall!==false?'checked':''}><span></span>${L.call}</label>
+      <p class="qklink">${L.link} <b id="qkUrl">${esc(url())}</b></p>
+      <button class="btn wide qkbig" type="submit">${L.next} ${I('arrow')}</button>
+    </form>
+    <a class="qkdfy" href="https://wa.me/${esc(WFB.config.WHATSAPP_NUMBER||'916369252024')}?text=${encodeURIComponent('Hi WallForBizz, please make my digital card.\nShop name: '+(S.biz.name||'')+'\nWhatsApp: '+(S.links.whatsapp||'')+'\n(I will send my logo here)')}" target="_blank" rel="noopener"><span class="qti">${I('wa')}</span><span><b>${L.dfyT}</b> ${L.dfyB}</span></a>`;
+  if(st===1)body=`${back(0)}<h1>${L.t1}</h1><p class="hint">${L.s1}</p>
+    <div class="qktiles" role="radiogroup">${CATS.map(c=>`<button class="qktile${S.cat===c.id?' on':''}" data-act="qkcat:${c.id}" role="radio" aria-checked="${S.cat===c.id}"><span class="qti">${I(c.i)}</span><b>${esc(L.cats[c.id]||c.n)}</b></button>`).join('')}</div>`;
+  if(st===2)body=`${back(1)}<h1>${L.t2}</h1><p class="hint">${L.s2}</p>
+    <div class="qkopts">
+      <label class="qkopt${S.logo?' done':''}" for="q-logo"><span class="qti">${S.logo?`<img src="${S.logo}" alt="">`:I('img')}</span><span><b>${S.logo?L.logoChange:L.logo}</b><small>${L.logoH}</small></span>${S.logo?I('check'):I('plus')}<input type="file" id="q-logo" accept="image/*" hidden></label>
+      <button class="qkopt${locOK?' done':''}" data-act="qkloc" id="qkLoc"><span class="qti">${I('pin')}</span><span><b>${locOK?L.locDone:L.loc}</b><small>${locOK?esc(shortAddr(S.loc.address)||L.locDone):L.locH}</small></span>${locOK?I('check'):I('plus')}</button>
+      <label class="f">${L.ig} <span class="opt"></span><input id="q-ig" data-k="links.instagram" value="${esc(S.links.instagram)}" placeholder="@yourshop" autocapitalize="off"></label><div class="fe" id="fe-q-ig"></div>
+      ${qkMoreHTML(L)}
+    </div>
+    <button class="btn wide qkbig" data-act="qkpub">${L.pub} ${I('arrow')}</button>
+    <p class="note qkadv">${L.adv} <button class="link" data-act="qkadv">${L.advB}</button></p>`;
+  $('#qkBody').innerHTML=head+`<div class="qkgrid"><section class="qkform">${dots}${body}</section><aside class="qkprev${S.pv==='web'?' web':''}" aria-label="${L.live}"><p class="qkpl"><span class="qkdot"></span>${L.live}</p>${pvToggle()}${S.pv==='web'?`<div class="webwrap" id="qkWeb"></div>`:`<div class="phone" id="qkPhone"></div>`}</aside></div>`;
+  qkPreview();
+  if(st===0)setTimeout(()=>{const n=$('#q-name');if(n&&!n.value&&matchMedia('(min-width:900px)').matches)n.focus()},60);
+}
+
+function qkMoreKeys(){const c=cat();return c.links.filter(k=>!['whatsapp','instagram'].includes(k)&&!(k==='phone'&&S.qcall!==false))}
+function qkMoreLabel(k,L){const c=cat();if(k==='menu')return (L.menuL&&L.menuL[c.menu])||c.menu;return (L.ln&&L.ln[k])||LINKS[k].n}
+function qkMoreHTML(L){
+  const ks=qkMoreKeys(),filledN=ks.filter(k=>has(S.links[k])).length;
+  return `<details class="qkmore"${S.qmore||filledN?' open':''} id="qkMore"><summary><span class="qti">${I('plus')}</span><span><b>${L.more}</b><small>${ks.map(k=>esc(qkMoreLabel(k,L).replace(/ (link|லிங்க்)$/,''))).join(' · ')}</small></span>${filledN?`<em>${filledN}</em>`:''}</summary>
+  <div class="qkmorebody">${ks.map(k=>{const D=LINKS[k],mob=D.v==='mob';return `<label class="f qkl"><span><i>${I(D.i)}</i>${esc(qkMoreLabel(k,L))}</span>${mob?`<div class="phf"><span>+91</span><input id="q-l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="11" value="${esc(S.links[k])}" placeholder="${D.ph}"></div>`:`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" value="${esc(S.links[k])}" placeholder="${esc(D.ph)}">`}</label><div class="fe" id="fe-q-l-${k}"></div>`}).join('')}</div></details>`;
+}
+function qkValidMore(){
+  let first=null;
+  const chk=(id,k,v)=>{const e=$('#fe-'+id);const msg=has(v)?VAL[LINKS[k].v](v):'';if(e)e.textContent=msg;if(msg&&!first)first=id};
+  chk('q-ig','instagram',S.links.instagram||'');
+  qkMoreKeys().forEach(k=>chk('q-l-'+k,k,S.links[k]||''));
+  if(first){const d=$('#qkMore');if(d&&first!=='q-ig')d.open=true;const el=$('#'+first);if(el){el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}return false}
+  return true;
+}
+function qkPreview(){const p=$('#qkPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true});const w=$('#qkWeb');if(w){w.innerHTML=webHTML(S,{edit:true});fitWeb()}const u=$('#qkUrl');if(u)u.textContent=url()}
+function qkInput(k){
+  {const id=k==='biz.name'?'q-name':k==='links.whatsapp'?'q-wa':k==='links.instagram'?'q-ig':k.startsWith('links.')?'q-l-'+k.slice(6):'';const e=id&&$('#fe-'+id);if(e)e.textContent=''}
+  if(k==='links.whatsapp'&&S.qcall!==false)S.links.phone=S.links.whatsapp;
+  if(k==='biz.name'&&!S.slugTouched)S.biz.slug=slugify(S.biz.name);
+  qkPreview();
+}
+function qkApplyCat(id){
+  const c=CATS.find(x=>x.id===id)||CATS[0];S.cat=c.id;
+  if(!has(S.biz.tagline)||S.qtagAuto)S.biz.tagline=c.ai[0],S.qtagAuto=true;
+}
+async function qkNext0(f){
+  const L=qL(),nm=S.biz.name.trim(),wa=mobDigits(S.links.whatsapp||'');let bad=false;
+  $('#fe-q-name').textContent=nm?'':L.errName;$('#fe-q-wa').textContent=wa.length===10?'':L.errWa;
+  if(!nm){bad=true;$('#q-name').focus()}else if(wa.length!==10){bad=true;$('#q-wa').focus()}
+  if(bad)return;
+  S.qcall=$('#q-call').checked;S.links.phone=S.qcall?S.links.whatsapp:(S.links.phone===S.links.whatsapp?'':S.links.phone);
+  const done=busy(f.querySelector('button[type=submit]'),'…');
+  // pick a free link automatically: name, name2, name3…
+  let base=slugify(nm)||'myshop';if(base.length<3)base=(base+'shop').slice(0,30);let sl=base;
+  try{for(let i=2;i<12;i++){if(!TAKEN.includes(sl)&&await WFB.pages.slugFree(sl))break;sl=(base.slice(0,28)+i)}}catch(e){}
+  done();S.biz.slug=sl;S.slugTouched=true;
+  if(!S.cat)S.cat='shop';
+  S.qstep=1;save();rQuick();scrollTo(0,0);
+}
+function qkLocate(btn){
+  const L=qL();if(!navigator.geolocation){toast(L.locErr,'','pin');return}
+  const b=btn.querySelector('b');if(b)b.textContent=L.locBusy;
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const lat=+p.coords.latitude.toFixed(6),lng=+p.coords.longitude.toFixed(6);
+    S.loc.mode='map';S.loc.lat=lat;S.loc.lng=lng;S.loc.link='';
+    try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=16`,{headers:{'Accept-Language':'en'}});const j=await r.json();const a=j.address||{};S.loc.address=[a.road||a.neighbourhood,a.suburb||a.village||a.town,a.city||a.county,a.state].filter(Boolean).slice(0,3).join(', ')||j.display_name||''}catch(e){S.loc.address=S.loc.address||''}
+    if(!has(S.loc.address))S.loc.address=`${lat}, ${lng}`;
+    save();rQuick();
+  },()=>{toast(L.locErr,'','pin');rQuick()},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+async function qkPublish(el){
+  if(!qkValidMore())return;
+  let me=null;try{me=await WFB.auth.session()}catch(e){}
+  S.order=[];S.size={};S.sizedOnce=false;S.step=0;S.maxStep=5;
+  if(!me){S.quickPending=true;S.authMode='signup';save();location.href=ROOT+'signup';return}
+  S.uid=me.id;S.ownerId=me.id;if(!has(S.user.email))S.user.email=me.email;
+  return publish(el);
+}
+
+
+/* ----- Dashboard → Design: background, intro animation, transitions, colours ----- */
+function designHTML(){
+  const st0=S.step;S.step=4;const look=stepHTML();S.step=st0;
+  const sw=[...new Set([...(S.palette||[]),...SWATCH])].slice(0,10);
+  return `${banner()}<div class="dshead"><h1>Design</h1><p class="hint">Background, intro animation, transition and colours. Try anything here; it shows in the preview. Tap <b>Save</b> to make it live.</p></div>
+  <div class="dsg"><div class="dsform">
+    <div class="box"><h2>Main colour</h2><p class="hint" style="margin:6px 0 14px">${S.logo?'The first colours come from your logo.':'Add your logo in Edit to get matching colours.'}</p><div class="sws">${sw.map(h=>`<button class="swb${S.colors.accent===h?' on':''}" style="background:${h}" data-act="sw:${h}" aria-label="Colour ${h}"></button>`).join('')}<label class="swb swc" style="background:${S.colors.accent}" aria-label="Pick any colour"><input type="color" data-k="colors.accent" value="${esc(S.colors.accent)}"></label></div></div>
+    <div class="box dslook">${look}</div>
+  </div>
+  <aside class="dsprev${S.pv==='web'?' web':''}">${pvToggle()}${S.pv==='web'?`<div class="webwrap" id="wzWeb">${webHTML(S,{edit:true})}</div>`:`<div class="phone" id="wzPhone">${phoneHTML(S,{edit:true})}</div>`}${S.prem.intro?`<button class="btn sm soft" data-act="replay">${I('refresh')}Play intro</button>`:''}</aside></div>
+  <div class="dsbar${S.designDirty?' on':''}" role="status"><span>${I('edit')}Unsaved design changes</span><button class="btn sm ghost" data-act="ds-undo">Discard</button><button class="btn sm" data-act="ds-save">${I('check')}Save changes</button></div>`;
+}
+function dsDirty(){S.designDirty=true;const b=$('.dsbar');if(b)b.classList.add('on');save()}
+function designRefresh(){
+  if(S.tab!=='design')return;const m=$('#dmain');if(!m)return;const y=scrollY;
+  m.innerHTML=tabHTML();preview();dsDirty();scrollTo(0,y);
+}
+async function dsSave(el){
+  const done=busy(el,'Saving…');
+  try{const og=await makeOG(S).catch(()=>'');const pg=await WFB.pages.save(pageData(),{og,video:VIDEO_FILE});if(WFB.live&&pg.data)applyPage(S,pg.data);S.designDirty=false;save();done();const b=$('.dsbar');if(b)b.classList.remove('on');toast('Design saved','Your page is updated for everyone.','check')}
+  catch(e){done();toast('Couldn’t save',errMsg(e),'x')}
+}
+async function dsUndo(){
+  try{const pg=await WFB.pages.mine();if(pg)applyPage(S,pg.data)}catch(e){}
+  S.designDirty=false;save();const m=$('#dmain');if(m){m.innerHTML=tabHTML();preview()}
+  toast('Changes discarded','Your page is back to the saved version.','refresh');
 }
 
 /* ---------- boot ---------- */
