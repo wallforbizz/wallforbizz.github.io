@@ -91,10 +91,10 @@ const TAKEN=['cafe','shop','salon','thecupid',...(window.WFB?WFB.reserved:[])];
 const PRICE={INR:{s:'₹',basic:{m:99,y:999},premium:{m:199,y:1999}},USD:{s:'$',basic:{m:3,y:29},premium:{m:5,y:49}}};
 const TIERF={basic:['Your page with all links','Review wall','Visits and tap stats','QR code','No WallForBizz badge'],premium:['Everything in Basic','Photo or video page background','Cinematic full-screen intro','Offer banner','Shiny animated button','Priority WhatsApp support']};
 const VIS=[0,14,22,18,31,36,27,42,39,48,51,44,57,61];
-const SAMPLE={cat:'service',biz:{name:'WallForBizz',slug:'wallforbizz',tagline:'Digital House for Business'},loc:{mode:'type',address:'Coimbatore, Tamil Nadu',link:'',lat:null,lng:null},logo:'data:image/png;base64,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',colors:{accent:'#e23d4b'},links:{whatsapp:'63692 52024',phone:'63692 52024',email:'wallforbizz@gmail.com',instagram:'@wallforbizz',upi:'',menu:'wallforbizz.github.io/pricing',website:'wallforbizz.github.io',youtube:''},labels:{whatsapp:'Chat on WhatsApp',menu:'See plans and demo',website:'Website'},hours:{on:true,open:'10:00',close:'19:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:['whatsapp','menu','phone','instagram','email','website','maps'],size:{whatsapp:'big',menu:'big',phone:'icon',instagram:'icon',email:'icon',website:'icon',maps:'icon'},sizedOnce:true,prem:{bg:'none',photo:'',video:'',intro:true,trans:'reveal',scene:'',domain:'wallforbizz.com',offer:'7 days free · no card needed',shine:true},reviews:[],plan:'yearly',tier:'premium'};
+const SAMPLE={cat:'service',biz:{name:'WallForBizz',slug:'wallforbizz',tagline:'Digital House for Business'},loc:{mode:'type',address:'Coimbatore, Tamil Nadu',link:'',lat:null,lng:null},logo:'data:image/png;base64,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',colors:{accent:'#e23d4b'},links:{whatsapp:'63692 52024',phone:'63692 52024',email:'wallforbizz@gmail.com',instagram:'@wallforbizz',upi:'',menu:'wallforbizz.github.io/pricing',website:'wallforbizz.github.io',youtube:''},labels:{whatsapp:'Chat on WhatsApp',menu:'See plans and demo',website:'Website'},hours:{on:true,open:'10:00',close:'19:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:['whatsapp','menu','phone','instagram','email','website','maps'],size:{whatsapp:'big',menu:'big',phone:'icon',instagram:'icon',email:'icon',website:'icon',maps:'icon'},sizedOnce:true,prem:{bg:'none',photo:'',video:'',intro:true,trans:'fade',scene:'',domain:'wallforbizz.com',offer:'7 days free · no card needed',shine:true},reviews:[],plan:'yearly',tier:'premium'};
 
 const sysUI=()=>{const t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return 'light'};
-const def=()=>({screen:'landing',ui:sysUI(),step:0,maxStep:0,editing:false,user:{name:'',email:''},otp:false,askName:false,cat:'',goal:'',biz:{name:'',slug:'',tagline:''},slugTouched:false,loc:{mode:'type',address:'',link:'',lat:null,lng:null},logo:'',palette:[],colors:{accent:'#e23d4b'},links:{whatsapp:'',phone:'',email:'',instagram:'',upi:'',menu:'',website:'',youtube:''},labels:{},hours:{on:true,open:'10:00',close:'22:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:[],size:{},sizedOnce:false,prem:{bg:'none',photo:'',video:'',intro:true,trans:'reveal',scene:'',domain:'',offer:'',shine:true},published:false,day:0,bonus:false,plan:'',tier:'',pickTier:'premium',billing:'yearly',cur:'INR',tourDone:false,check:{insta:false,stats:false},reviews:[],tab:'home',touched:{},addons:[]});
+const def=()=>({screen:'landing',ui:sysUI(),step:0,maxStep:0,editing:false,user:{name:'',email:''},otp:false,askName:false,cat:'',goal:'',biz:{name:'',slug:'',tagline:''},slugTouched:false,loc:{mode:'type',address:'',link:'',lat:null,lng:null},logo:'',palette:[],colors:{accent:'#e23d4b'},links:{whatsapp:'',phone:'',email:'',instagram:'',upi:'',menu:'',website:'',youtube:''},labels:{},hours:{on:true,open:'10:00',close:'22:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:[],size:{},sizedOnce:false,prem:{bg:'none',photo:'',video:'',intro:true,trans:'fade',scene:'',domain:'',offer:'',shine:true},published:false,day:0,bonus:false,plan:'',tier:'',pickTier:'premium',billing:'yearly',cur:'INR',tourDone:false,check:{insta:false,stats:false},reviews:[],tab:'home',touched:{},addons:[]});
 let S=def();
 
 /* ---------- helpers ---------- */
@@ -182,20 +182,24 @@ const SCENES={
  creator:{n:'Creator',i:'video',m:['video','spark','star','heart'],p:['M36 142 H204','M62 60 H178 Q190 60 190 72 V124 Q190 136 178 136 H62 Q50 136 50 124 V72 Q50 60 62 60 Z','M88 60 L98 44 H142 L152 60','M146 98 a26 26 0 1 1 -52 0 a26 26 0 1 1 52 0','M132 98 a12 12 0 1 1 -24 0 a12 12 0 1 1 24 0','M174 76 a4 4 0 1 1 -8 0 a4 4 0 1 1 8 0']}
 };
 const FLOATS=[[7,11,26,.5,-12],[80,8,22,.7,10],[88,30,30,.6,-8],[4,38,20,.9,14],[12,68,28,.8,-6],[83,60,24,1,8],[62,86,20,1.1,-10],[28,88,22,.9,12],[46,5,18,.8,6],[71,44,16,1.2,-14],[20,24,16,1.1,8],[91,82,18,1.3,-4],[2,86,16,1,10],[52,74,14,1.4,-8]];
-const TRANS=[['reveal','Soft fade'],['slide','Slide up'],['circle','Circle open'],['split','Split open'],['zoom','Zoom through'],['iris','Classic iris']];
+const TRANS=[['fade','Fade'],['dark','Fade through black'],['light','Fade through white'],['slide','Slide up']];
+const transOf=t=>TRANS.some(x=>x[0]===t)?t:'fade';
+const IDUR=[['short','Short','2 sec',1.3],['normal','Normal','3 sec',2.3],['long','Long','4 sec',3.3]];
+const idurOf=st=>(IDUR.find(x=>x[0]===(st.prem&&st.prem.idur))||IDUR[0])[3];
 function introHTML(st){
   const a=st.colors.accent,P=st.prem||{},sc=SCENES[P.scene]||SCENES[st.cat]||SCENES[st.cat==="other"?"service":"cafe"]||SCENES.cafe,nm=(st.biz.name||'Your business').trim();
-  const len=nm.replace(/\s/g,'').length||1,step=Math.min(45,560/len)*.45;let k=0;
+  const len=nm.replace(/\s/g,'').length||1,step=Math.min(45,560/len)*.45,ks=+(idurOf(st)/1.3).toFixed(3);let k=0;
   const name=nm.split(/\s+/).map(w=>`<span class="w">${[...w].map(ch=>`<span class="c" style="--k:${k++}">${esc(ch)}</span>`).join('')}</span>`).join(' ');
   const logo=st.logo?`<img src="${st.logo}" alt="">`:esc(initials(st.biz.name));
   const dom=has(P.domain)?P.domain.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,''):url(st);
-  const fl=FLOATS.map((f,i)=>`<span class="cin-fl" style="--l:${f[0]}%;--t:${f[1]}%;--s:${f[2]}px;--d:${(f[3]*.45).toFixed(2)}s;--r:${f[4]}deg">${I(sc.m[i%sc.m.length])}</span>`).join('');
-  const tr=TRANS.some(t=>t[0]===P.trans)?P.trans:'reveal';
-  return `<div class="pg-intro t-${tr}" data-act="skipintro" role="button" aria-label="Skip intro" style="--i1:${mix(a,'#ffffff',.72)};--i2:${mix(a,'#000000',.55)};--ic:${onC(a)};--st:${step}ms"><span class="cin-bar t"></span><span class="cin-bar b"></span><span class="cin-sweep"></span>${fl}<div class="cin-logo">${logo}</div><div class="cin-name">${name}</div><span class="cin-line"></span>${has(st.biz.tagline)?`<div class="cin-sub">${esc(st.biz.tagline)}</div>`:''}<svg class="cin-scene" viewBox="0 0 240 150" aria-hidden="true">${sc.p.map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${((.2+i*.13)*.45).toFixed(2)}s"/>`).join('')}</svg><span class="cin-dom">${esc(dom)}</span><span class="cin-skip">Tap to skip</span></div>`;
+  const fl=FLOATS.map((f,i)=>`<span class="cin-fl" style="--l:${f[0]}%;--t:${f[1]}%;--s:${f[2]}px;--d:${(f[3]*.45*ks).toFixed(2)}s;--r:${f[4]}deg">${I(sc.m[i%sc.m.length])}</span>`).join('');
+  const tr=transOf(P.trans);
+  return `<div class="pg-intro t-${tr}" data-act="skipintro" role="button" aria-label="Skip intro" style="--i1:${mix(a,'#ffffff',.72)};--i2:${mix(a,'#000000',.55)};--ic:${onC(a)};--st:${(step*ks).toFixed(1)}ms;--is:${ks}"><span class="cin-sweep"></span>${fl}<div class="cin-logo">${logo}</div><div class="cin-name">${name}</div><span class="cin-line"></span>${has(st.biz.tagline)?`<div class="cin-sub">${esc(st.biz.tagline)}</div>`:''}<svg class="cin-scene" viewBox="0 0 240 150" aria-hidden="true">${sc.p.map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${((.2+i*.13)*.45*ks).toFixed(2)}s"/>`).join('')}</svg><span class="cin-dom">${esc(dom)}</span><span class="cin-skip">Tap to skip</span></div>`;
 }
 function orderOf(st){const c=catOf(st),d=['whatsapp','phone','maps',...c.links.filter(k=>k!=='whatsapp'&&k!=='phone')];const o=(st.order&&st.order.length?st.order:d).filter(k=>k==='maps'||LINKS[k]);d.forEach(k=>{if(!o.includes(k))o.push(k)});LKEYS.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
 const visKeys=st=>orderOf(st).filter(k=>k==='maps'?hasLoc(st):has(st.links[k]));
-function sizeOf(st,k,vis){const z=st.size&&st.size[k];if(z)return z;if(st.sizedOnce)return 'icon';const v=(vis||visKeys(st)).filter(x=>!(st.size&&st.size[x]));const i=v.indexOf(k);return i>-1&&i<3?'big':'icon'}
+const DEFBIG=['whatsapp','phone'];
+function sizeOf(st,k,vis){const z=st.sizeCustom&&st.size&&st.size[k];if(z)return z;return DEFBIG.includes(k)?'big':'icon'}
 function renderPage(st,opt={}){
   if(opt.paused)return `<div class="paused"><div class="pl">${I('lock')}</div><h3>This page is resting</h3><p>${esc(st.biz.name||'This business')} will be back soon.</p><div class="pgm">Create your own page on WallForBizz</div></div>`;
   const oi=openInfo(st.hours),V=vars(st),P=premOn(st)?st.prem:null,F=opt.fit||{lvl:0,n:0};
@@ -215,7 +219,7 @@ function renderPage(st,opt={}){
   const chips=[oi?`<span class="pg-chip${oi.open?'':' cl'}"><i></i>${oi.open?'Open now':'Closed'} · ${oi.txt}</span>`:'',area?`<span class="pg-chip">${I('pin')}${esc(area)}</span>`:'',rv.length?`<span class="pg-chip">★ ${avg} · ${rv.length} review${rv.length>1?'s':''}</span>`:''].join('');
   const intro=opt.intro&&P&&P.intro?introHTML(st):'';
   const cls=`pg f-${st.look.font}${F.lvl>=2?' tight':''}${F.lvl>=3?' l3':''}${intro?' intro-on':''}`;
-  return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}<div class="pg-acts">${actH}</div>${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
+  return `<div class="${cls}" style="${style}${intro?`;--ie:${idurOf(st)}s`:''}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}<div class="pg-acts">${actH}</div>${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
 }
 /* Desktop layout (laptop / big screens): info on the left, link tiles on the right, full-bleed background */
 const fmtMob=v=>{const d=mobDigits(v);return d.length===10?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
@@ -263,7 +267,7 @@ function renderWide(st,opt={}){
   const hasHrs=st.hours&&st.hours.on;
   const info=(area||hasHrs)&&(vis.length<=4||!upi)?`<div class="pgw-info">${hasHrs&&oi?`<div><span class="pgw-ti">${I('clock')}</span><span class="pgw-tt"><b>${oi.open?'Open now':'Closed now'}</b><small>Today ${esc(oi.txt)}</small></span></div>`:''}${area?`<div><span class="pgw-ti">${I('pin')}</span><span class="pgw-tt"><b>${esc(area)}</b><small>${esc(st.loc.address||'')}</small></span></div>`:''}</div>`:'';
   const right=tiles||quote||upi||info?`<div class="pgw-r"><div class="pgw-grid">${tiles}${quote}</div>${upi}${info}</div>`:opt.edit?`<div class="pgw-r"><div class="pgw-grid"><div class="pgw-tile pgw-ghost">Your links show up here</div></div></div>`:'';
-  return `<div class="pg pgw f-${st.look.font}${intro?' intro-on':''}${right?'':' solo'}" style="${V.css};background:${glow}">${bg}${ov}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}<div class="pgw-in"><div class="pgw-l"><div class="pgw-logo${st.logo?'':' ini'}">${logoIn}</div><h1 class="pgw-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</h1>${has(st.biz.tagline)?`<p class="pgw-tag">${esc(st.biz.tagline)}</p>`:''}${chips?`<div class="pgw-chips">${chips}</div>`:''}<div class="pgw-pills">${pills.join('')}</div>${qr}</div>${right}</div>${made}</div>`;
+  return `<div class="pg pgw f-${st.look.font}${intro?' intro-on':''}${right?'':' solo'}" style="${V.css};background:${glow}${intro?`;--ie:${idurOf(st)}s`:''}">${bg}${ov}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}<div class="pgw-in"><div class="pgw-l"><div class="pgw-logo${st.logo?'':' ini'}">${logoIn}</div><h1 class="pgw-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</h1>${has(st.biz.tagline)?`<p class="pgw-tag">${esc(st.biz.tagline)}</p>`:''}${chips?`<div class="pgw-chips">${chips}</div>`:''}<div class="pgw-pills">${pills.join('')}</div>${qr}</div>${right}</div>${made}</div>`;
 }
 /* QR for the live page: the full link carries the logo and is too long for a QR, so use the short (no-logo) link */
 let LITE='';async function wideQR(box,st){const w=box.querySelector('.qrwait');if(!w)return;try{if(!LITE)LITE=WFB.live?location.href:ROOT_ABS()+'view#p='+await packPage(false,st,true);const c=w.parentNode;c.innerHTML=LITE.length>2300?qrFallback():qrSvg(LITE)}catch(e){}}
@@ -306,10 +310,10 @@ let TINY={src:'',out:''};
 function tinyLogo(src){return new Promise(res=>{if(!src)return res('');if(TINY.src===src)return res(TINY.out);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,96,96);const k=Math.min(96/im.width,96/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(96-w)/2,(96-h)/2,w,h);let o=c.toDataURL('image/webp',.72);if(!o.startsWith('data:image/webp'))o=c.toDataURL('image/jpeg',.72);TINY={src,out:o};res(o)};im.onerror=()=>res('');im.src=src})}
 async function packPage(withLogo,src=S,mini){
   const L={};LKEYS.forEach(k=>{if(has(src.links[k]))L[k]=src.links[k].trim()});
-  const d={v:1,cat:src.cat,biz:src.biz,loc:{address:src.loc.address,link:src.loc.lat!=null?'':src.loc.link,lat:src.loc.lat,lng:src.loc.lng},colors:src.colors,links:L,labels:src.labels,hours:src.hours,look:{theme:src.look.theme,pat:src.look.pat,font:src.look.font},prem:{intro:src.prem.intro,trans:src.prem.trans,scene:src.prem.scene,domain:src.prem.domain,offer:src.prem.offer,shine:src.prem.shine},order:visKeys(src),size:src.size,sizedOnce:src.sizedOnce,plan:src.plan,tier:src.tier,reviews:withLogo?src.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
+  const d={v:1,cat:src.cat,biz:src.biz,loc:{address:src.loc.address,link:src.loc.lat!=null?'':src.loc.link,lat:src.loc.lat,lng:src.loc.lng},colors:src.colors,links:L,labels:src.labels,hours:src.hours,look:{theme:src.look.theme,pat:src.look.pat,font:src.look.font},prem:{intro:src.prem.intro,trans:src.prem.trans,idur:src.prem.idur,scene:src.prem.scene,domain:src.prem.domain,offer:src.prem.offer,shine:src.prem.shine},order:visKeys(src),size:src.size,sizedOnce:src.sizedOnce,sizeCustom:!!src.sizeCustom,plan:src.plan,tier:src.tier,reviews:withLogo?src.reviews.filter(r=>r.ok).slice(0,3).map(r=>({stars:r.stars,text:r.text,name:r.name,ok:true})):[]};
   if(withLogo)d.logo=await tinyLogo(src.logo);
   const prune=o=>{if(Array.isArray(o))return o.map(prune);if(o&&typeof o==='object'){const r={};for(const k in o){const v=prune(o[k]);if(v===''||v==null||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length)||(Array.isArray(v)&&!v.length))continue;r[k]=v}return r}return o};
-  if(mini){delete d.size;delete d.sizedOnce;delete d.order;['domain','scene'].forEach(k=>delete d.prem[k]);d.biz={name:d.biz.name,tagline:d.biz.tagline}}
+  if(mini){delete d.size;delete d.sizedOnce;delete d.sizeCustom;delete d.order;['domain','scene'].forEach(k=>delete d.prem[k]);d.biz={name:d.biz.name,tagline:d.biz.tagline}}
   const json=JSON.stringify(withLogo?d:prune(d));
   try{const buf=await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();return 'z'+b64u(new Uint8Array(buf))}
   catch(e){return 'j'+b64u(new TextEncoder().encode(json))}
@@ -523,7 +527,6 @@ const STEPIDS=[['f-name','f-mlink'],[],LKEYS.flatMap(k=>['l-'+k,'lb-'+k]).concat
 function rWizard(){
   if(S.screen==='dash')return designRefresh();
   if(MAP){MAP.remove();MAP=null;MK=null}
-  if(S.step===3)initSizes();
   const h=$('#wzHead');
   h.innerHTML=`<div class="row"><button class="brand" data-act="${S.editing?'dash':'go:landing'}" aria-label="Exit">${MARK}<span class="stepnum">${S.editing?'Editing your page':'Step '+(S.step+1)+' of 6 · '+STEPS[S.step]}</span></button><div class="rt">${uiBtn()}${S.editing?`<button class="btn sm soft" data-act="save-edit">Done</button>`:`<button class="link" data-act="sample">Use a sample</button>`}</div></div>
   <div class="prog">${STEPS.map((s,i)=>{const can=S.editing||i<=S.maxStep;return `<button class="${i<S.step?'done':i===S.step?'cur':''}${can?' can':''}" ${can?`data-act="step:${i}"`:'tabindex="-1"'} aria-label="Step ${i+1}: ${s}"><i></i><span>${s}</span></button>`}).join('')}</div>`;
@@ -600,7 +603,8 @@ function stepHTML(){
       <div class="tog"><span>Cinematic intro<small>A full-screen movie-style intro with your logo, name and drawings for your business. Plays when someone opens your page.</small></span><button class="sw2" role="switch" aria-checked="${P.intro}" data-act="ptog:intro" aria-label="Cinematic intro"></button></div>
       ${P.intro?`<div class="f"><span>Intro drawing</span><div class="scn">${Object.entries(SCENES).map(([id,v])=>`<button class="${(P.scene||S.cat||'cafe')===id?'on':''}" data-act="scene:${id}">${I(v.i)}${v.n}</button>`).join('')}</div></div>
       <label class="f"><span>Your domain <span class="opt">optional · shown in the intro</span></span><input id="p-dom" data-k="prem.domain" value="${esc(P.domain)}" placeholder="${esc(url())}" autocapitalize="off" spellcheck="false" maxlength="60"></label>${fe('p-dom')}
-      <div class="f"><span>Transition into your page</span><div class="scn">${TRANS.map(([id,n])=>`<button class="${(P.trans||'reveal')===id?'on':''}" data-act="trans:${id}">${n}</button>`).join('')}</div></div>
+      <div class="f"><span>Transition into your page</span><div class="scn">${TRANS.map(([id,n])=>`<button class="${transOf(P.trans)===id?'on':''}" data-act="trans:${id}">${n}</button>`).join('')}</div></div>
+      <div class="f"><span>Intro length</span><div class="scn">${IDUR.map(([id,n,t])=>`<button class="${((P.idur||'short')===id)?'on':''}" data-act="idur:${id}">${n} <small style="opacity:.7">· ${t}</small></button>`).join('')}</div></div>
       <button class="btn sm soft" data-act="replay" style="justify-self:start">${I('refresh')}Play intro in preview</button>`:''}
       <label class="f">Offer banner <input id="p-offer" data-k="prem.offer" value="${esc(P.offer)}" placeholder="Today’s special: Ghee roast dosa ₹90" maxlength="60"></label>
       <div class="tog"><span>Shiny main button<small>A soft shine moves across your WhatsApp button</small></span><button class="sw2" role="switch" aria-checked="${P.shine}" data-act="ptog:shine" aria-label="Shiny main button"></button></div>
@@ -965,7 +969,7 @@ function act(a,el){
     case 'mv':{const [key,dir]=v.split(':'),vis=visKeys(S),i=vis.indexOf(key),j=i+(dir==='up'?-1:1);if(i<0||j<0||j>=vis.length)break;const o=orderOf(S),x=o.indexOf(vis[i]),y=o.indexOf(vis[j]);[o[x],o[y]]=[o[y],o[x]];S.order=o;rWizard();const b=$(`[data-act="mv:${key}:${dir}"]`);(b&&!b.disabled?b:$(`[data-act="mv:${key}:${dir==='up'?'down':'up'}"]`))?.focus();break}
     case 'sz':{const [key,z]=v.split(':');initSizes();S.size[key]=z;rWizard();break}
     case 'autoicon':{const f=fitFor(S);initSizes();const vis=visKeys(S),bigs=vis.filter(k=>S.size[k]==='big');bigs.slice(bigs.length-Math.min(f.n,bigs.length-1)).forEach(k=>S.size[k]='icon');rWizard();toast('Done','Everything now fits on one screen.','check');break}
-    case 'ord-reset':S.order=[];S.size={};S.sizedOnce=false;initSizes();rWizard();break;
+    case 'ord-reset':S.order=[];S.size={};S.sizedOnce=false;S.sizeCustom=false;rWizard();break;
     case 'sw':S.colors.accent=v;rWizard();break;
     case 'logo-rm':S.logo='';S.palette=[];rWizard();break;
     case 'bg-rm':S.look.bg='';rWizard();break;
@@ -976,6 +980,7 @@ function act(a,el){
     case 'scene':S.prem.scene=v;rWizard();preview(true);break;
     case 'skipintro':{const pg=el.closest('.pg');el.classList.add('go');if(pg)pg.classList.add('intro-skip');setTimeout(()=>el.remove(),700);break}
     case 'trans':S.prem.trans=v;rWizard();preview(true);break;
+    case 'idur':S.prem.idur=v;rWizard();preview(true);break;
     case 'ptog':S.prem[v]=!S.prem[v];rWizard();if(v==='intro'&&S.prem.intro)preview(true);break;
     case 'replay':preview(true);if(innerWidth<900)fullPreview(S,true);break;
     case 'wshare':{const u=location.href.split('#review')[0],t=(VIEW&&VIEW.biz.name)||document.title;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>toast('Link copied','Paste it anywhere to share.','check'),()=>{});break}
@@ -1026,7 +1031,7 @@ function act(a,el){
     case 'tour-skip':endTour(true);break;
   }
 }
-function initSizes(){if(S.sizedOnce)return;const vis=visKeys(S);S.size=S.size||{};const snap=vis.map(k=>[k,sizeOf(S,k,vis)]);snap.forEach(([k,z])=>{S.size[k]=z});S.sizedOnce=true}
+function initSizes(){if(S.sizeCustom)return;const vis=visKeys(S);S.size={};vis.forEach(k=>{S.size[k]=sizeOf(S,k,vis)});S.sizedOnce=true;S.sizeCustom=true}
 function fillSample(){
   const s=JSON.parse(JSON.stringify(SAMPLE));
   Object.assign(S,{cat:S.cat||s.cat,biz:s.biz,loc:s.loc,logo:s.logo,palette:[],colors:s.colors,links:s.links,labels:{...s.labels},hours:s.hours,look:s.look,prem:s.prem,order:s.order,size:s.size,sizedOnce:true,slugTouched:true});
@@ -1112,7 +1117,7 @@ const errMsg=e=>(e&&e.message)||'Please try again.';
 /* ----- page data <-> app state (what is stored in the database) ----- */
 function pageData(){
   const L={};LKEYS.forEach(k=>{if(has(S.links[k]))L[k]=S.links[k].trim()});
-  return {v:2,cat:S.cat,goal:S.goal,biz:{...S.biz},loc:{...S.loc},logo:S.logo,palette:S.palette,colors:{...S.colors},links:L,labels:{...S.labels},hours:{...S.hours},look:{...S.look},prem:{...S.prem},order:[...(S.order||[])],size:{...S.size},sizedOnce:S.sizedOnce};
+  return {v:2,cat:S.cat,goal:S.goal,biz:{...S.biz},loc:{...S.loc},logo:S.logo,palette:S.palette,colors:{...S.colors},links:L,labels:{...S.labels},hours:{...S.hours},look:{...S.look},prem:{...S.prem},order:[...(S.order||[])],size:{...S.size},sizedOnce:S.sizedOnce,sizeCustom:!!S.sizeCustom};
 }
 /* Data from the database is untrusted: only allow safe image URLs, colours and known options */
 const SAFE_MEDIA=/^(data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+|https:\/\/[^\s"'()<>\\]+|blob:[^\s"'()<>\\]+)$/;
@@ -1128,7 +1133,7 @@ function cleanPage(d){
   d.look.pat=Math.max(0,Math.min(9,+d.look.pat||0));
   if(!CATS.some(c=>c.id===d.cat))d.cat='shop';
   if(!['none','photo','video'].includes(d.prem.bg))d.prem.bg='none';
-  if(!TRANS.some(t=>t[0]===d.prem.trans))d.prem.trans='reveal';
+  d.prem.trans=transOf(d.prem.trans);if(!IDUR.some(x=>x[0]===d.prem.idur))d.prem.idur='short';
   d.palette=(d.palette||[]).filter(h=>/^#[0-9a-f]{6}$/i.test(h));
   d.order=(d.order||[]).filter(k=>LKEYS.includes(k)||k==='maps');
   return d;
@@ -1138,7 +1143,7 @@ function applyPage(st,raw){
   st.cat=d.cat||st.cat;st.goal=d.goal||st.goal;
   ['biz','loc','colors','labels','hours','look','prem'].forEach(k=>st[k]=Object.assign(D[k],d[k]||{}));
   st.links=Object.assign(D.links,d.links||{});st.logo=d.logo||'';st.palette=d.palette||[];
-  st.order=d.order||[];st.size=d.size||{};st.sizedOnce=!!d.sizedOnce;st.slugTouched=true;
+  st.order=d.order||[];st.size=d.size||{};st.sizedOnce=!!d.sizedOnce;st.sizeCustom=!!d.sizeCustom;st.slugTouched=true;
   return st;
 }
 
@@ -1555,7 +1560,7 @@ function qkLocate(btn){
 async function qkPublish(el){
   if(!qkValidMore())return;
   let me=null;try{me=await WFB.auth.session()}catch(e){}
-  S.order=[];S.size={};S.sizedOnce=false;S.step=0;S.maxStep=5;
+  S.order=[];S.size={};S.sizedOnce=false;S.sizeCustom=false;S.step=0;S.maxStep=5;
   if(!me){S.quickPending=true;S.authMode='signup';save();location.href=ROOT+'signup';return}
   S.uid=me.id;S.ownerId=me.id;if(!has(S.user.email))S.user.email=me.email;
   return publish(el);
