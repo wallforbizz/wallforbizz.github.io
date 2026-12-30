@@ -128,9 +128,20 @@ const save=()=>{try{const c=JSON.parse(JSON.stringify(S));if(c.prem.video&&c.pre
 function setPath(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=v}
 
 /* ---------- validation ---------- */
+/* Phone numbers work worldwide: a number is stored as national digits for India (+91, the original format)
+   or as "+<country code> <number>" for any other country. */
+const CC=[['91','🇮🇳','India'],['1','🇺🇸','USA / Canada'],['44','🇬🇧','United Kingdom'],['971','🇦🇪','UAE'],['966','🇸🇦','Saudi Arabia'],['974','🇶🇦','Qatar'],['965','🇰🇼','Kuwait'],['968','🇴🇲','Oman'],['973','🇧🇭','Bahrain'],['65','🇸🇬','Singapore'],['60','🇲🇾','Malaysia'],['94','🇱🇰','Sri Lanka'],['977','🇳🇵','Nepal'],['880','🇧🇩','Bangladesh'],['92','🇵🇰','Pakistan'],['960','🇲🇻','Maldives'],['230','🇲🇺','Mauritius'],['61','🇦🇺','Australia'],['64','🇳🇿','New Zealand'],['49','🇩🇪','Germany'],['33','🇫🇷','France'],['39','🇮🇹','Italy'],['34','🇪🇸','Spain'],['31','🇳🇱','Netherlands'],['32','🇧🇪','Belgium'],['353','🇮🇪','Ireland'],['41','🇨🇭','Switzerland'],['46','🇸🇪','Sweden'],['47','🇳🇴','Norway'],['45','🇩🇰','Denmark'],['48','🇵🇱','Poland'],['351','🇵🇹','Portugal'],['7','🇷🇺','Russia'],['90','🇹🇷','Turkey'],['27','🇿🇦','South Africa'],['234','🇳🇬','Nigeria'],['254','🇰🇪','Kenya'],['20','🇪🇬','Egypt'],['86','🇨🇳','China'],['852','🇭🇰','Hong Kong'],['81','🇯🇵','Japan'],['82','🇰🇷','South Korea'],['62','🇮🇩','Indonesia'],['63','🇵🇭','Philippines'],['66','🇹🇭','Thailand'],['84','🇻🇳','Vietnam'],['55','🇧🇷','Brazil'],['52','🇲🇽','Mexico'],['54','🇦🇷','Argentina'],['57','🇨🇴','Colombia']];
+const ccGuess=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',m={'Asia/Kolkata':'91','Asia/Calcutta':'91','Asia/Dubai':'971','Asia/Riyadh':'966','Asia/Qatar':'974','Asia/Kuwait':'965','Asia/Muscat':'968','Asia/Bahrain':'973','Asia/Singapore':'65','Asia/Kuala_Lumpur':'60','Asia/Colombo':'94','Asia/Kathmandu':'977','Asia/Dhaka':'880','Asia/Karachi':'92','Europe/London':'44','Europe/Dublin':'353','Europe/Berlin':'49','Europe/Paris':'33','Africa/Johannesburg':'27','Asia/Tokyo':'81','Asia/Shanghai':'86'};if(m[z])return m[z];if(z.startsWith('America/'))return '1';if(z.startsWith('Australia/'))return '61';}catch(e){}return '91'};
+const splitPhone=v=>{v=String(v||'').trim();if(v.startsWith('+')){const d=v.replace(/\D/g,'');const c=CC.map(x=>x[0]).sort((a,b)=>b.length-a.length).find(c=>d.startsWith(c))||d.slice(0,Math.min(3,d.length));return [c,d.slice(c.length)]}return ['91',String(v).replace(/\D/g,'')]};
+const joinPhone=(cc,nat)=>{const d=String(nat||'').replace(/\D/g,'');if(!d)return '';return cc==='91'?nat:'+'+cc+' '+d};
+const intlDigits=v=>{const [c,n]=splitPhone(v);return c==='91'?'91'+mobDigits(n):c+n};
+function ccSelect(k,cc){return `<select class="cc" data-cc="${k}" aria-label="Country code">${CC.map(([c,f,n])=>`<option value="${c}"${c===cc?' selected':''}>${f} +${c} · ${n}</option>`).join('')}</select>`}
+function phoneField(id,k,val,ph,extra=''){const [c0,n]=String(val||'').trim()?splitPhone(val):[S.ccDef||ccGuess(),''];const cc=c0||'91';const nat=cc==='91'?(()=>{const d=mobDigits(n).slice(0,10);return d.length>5?d.slice(0,5)+' '+d.slice(5):d})():n;
+  const fl=(CC.find(x=>x[0]===cc)||['','🌐'])[1];
+  return `<div class="phf"><span class="ccw"><span class="ccv" aria-hidden="true">${fl} +${cc}</span>${I('down')}${ccSelect(k,cc)}</span><input id="${id}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="${cc==='91'?11:15}" value="${esc(nat)}" placeholder="${cc==='91'?esc(ph):'Phone number'}" autocomplete="tel-national" ${extra}></div>`}
 const mobDigits=v=>{let d=String(v).replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
 const VAL={
- mob:v=>/^[6-9]\d{9}$/.test(mobDigits(v))?'':'Enter a valid 10-digit mobile number',
+ mob:v=>{const s=String(v||'').trim();if(s.startsWith('+')){const [c,n]=splitPhone(s);return c==='91'?(/^[6-9]\d{9}$/.test(n)?'':'Enter a valid 10-digit mobile number'):(n.length>=6&&n.length<=14?'':'Enter a valid phone number')}return /^[6-9]\d{9}$/.test(mobDigits(s))?'':'Enter a valid 10-digit mobile number'},
  email:v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim())?'':'Enter a valid email, like name@gmail.com',
  ig:v=>/^@?[A-Za-z0-9._]{1,30}$/.test(v.trim())||/instagram\.com\/[A-Za-z0-9._]+/i.test(v)?'':'Enter your Instagram handle, like @yourshop',
  upi:v=>/^[\w.\-]{2,256}@[A-Za-z]{2,64}$/.test(v.trim())?'':'Enter a valid UPI ID, like name@okaxis',
@@ -222,7 +233,7 @@ function renderPage(st,opt={}){
   return `<div class="${cls}" style="${style}${intro?`;--ie:${idurOf(st)}s`:''}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}<div class="pg-acts">${actH}</div>${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
 }
 /* Desktop layout (laptop / big screens): info on the left, link tiles on the right, full-bleed background */
-const fmtMob=v=>{const d=mobDigits(v);return d.length===10?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
+const fmtMob=v=>{const [c,n]=splitPhone(v);if(c!=='91')return '+'+c+' '+n;const d=mobDigits(n);return d.length===10?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
 const hostOf=v=>String(v||'').trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').split(/[/?#]/)[0];
 function wideSub(st,k){
   const v=String(st.links[k]||'').trim();
@@ -295,8 +306,8 @@ const absURL=v=>/^https?:\/\//i.test(v)?v:'https://'+v;
 function hrefOf(st,k){
   const v=String(k==='maps'?'':st.links[k]||'').trim();
   switch(k){
-    case 'whatsapp':return 'https://wa.me/91'+mobDigits(v)+'?text='+encodeURIComponent('Hi '+(st.biz.name||'')+', I found you on WallForBizz.');
-    case 'phone':return 'tel:+91'+mobDigits(v);
+    case 'whatsapp':return 'https://wa.me/'+intlDigits(v)+'?text='+encodeURIComponent('Hi '+(st.biz.name||'')+', I found you on WallForBizz.');
+    case 'phone':return 'tel:+'+intlDigits(v);
     case 'email':return 'mailto:'+v;
     case 'instagram':return 'https://instagram.com/'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/.*$/,'');
     case 'upi':return 'upi://pay?pa='+encodeURIComponent(v)+'&pn='+encodeURIComponent(st.biz.name||'')+'&cu=INR';
@@ -401,8 +412,8 @@ async function openViewer(code){
 }
 let VIEW=null;
 function vcard(st){
-  const ph=mobDigits(st.links.phone||st.links.whatsapp||'');
-  const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+(st.biz.name||''),'ORG:'+(st.biz.name||''),ph?'TEL;TYPE=CELL:+91'+ph:'',has(st.links.email)?'EMAIL:'+st.links.email.trim():'',has(st.loc.address)?'ADR:;;'+st.loc.address.replace(/[;,]/g,' ')+';;;;':'','URL:'+location.href,'END:VCARD'].filter(Boolean);
+  const ph0=st.links.phone||st.links.whatsapp||'',ph=has(ph0)?intlDigits(ph0):'';
+  const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+(st.biz.name||''),'ORG:'+(st.biz.name||''),ph?'TEL;TYPE=CELL:+'+ph:'',has(st.links.email)?'EMAIL:'+st.links.email.trim():'',has(st.loc.address)?'ADR:;;'+st.loc.address.replace(/[;,]/g,' ')+';;;;':'','URL:'+location.href,'END:VCARD'].filter(Boolean);
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/vcard'}));a.download=slugify(st.biz.name||'contact')+'.vcf';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Couldn’t save the contact','Long-press the Call button to save the number instead.','user')}
 }
 const phoneHTML=(st,opt={})=>`<div class="scr">${renderPage(st,{...opt,fit:opt.paused?null:fitFor(st)})}</div>`;
@@ -566,12 +577,14 @@ function stepHTML(){
     const row=k=>{const L=LINKS[k],v=S.links[k],mob=L.v==='mob';
       return `<div class="lr${has(v)?' fill':''}" id="row-${k}"><span class="li">${I(L.i)}</span>
       <div class="lab">${I('pen')}<input id="lb-${k}" data-k="labels.${k}" value="${esc(label(S,k))}" placeholder="${esc(defLabel(S,k))}" maxlength="30" aria-label="Button name for ${esc(L.n||c.menu)}"></div>
-      <div class="val">${mob?`<div class="phf"><span>+91</span><input id="l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" value="${esc(v)}" placeholder="${L.ph}" maxlength="11" autocomplete="tel-national" aria-label="${L.n} number"></div>`:`<input id="l-${k}" data-k="links.${k}" type="${L.v==='email'?'email':'text'}" inputmode="${L.v==='email'?'email':L.v==='url'?'url':'text'}" value="${esc(v)}" placeholder="${esc(L.ph)}" autocapitalize="off" spellcheck="false" aria-label="${esc(L.n||c.menu)}">`}</div>
+      <div class="val">${mob?phoneField('l-'+k,k,v,L.ph,`aria-label="${esc(L.n)} number"`):`<input id="l-${k}" data-k="links.${k}" type="${L.v==='email'?'email':'text'}" inputmode="${L.v==='email'?'email':L.v==='url'?'url':'text'}" value="${esc(v)}" placeholder="${esc(L.ph)}" autocapitalize="off" spellcheck="false" aria-label="${esc(L.n||c.menu)}">`}</div>
       ${fe('l-'+k)}${fe('lb-'+k)}</div>`};
     const locRow=`<div class="lr${hasLoc(S)?' fill':''}"><span class="li">${I('pin')}</span><div class="lab">${I('pen')}<input id="lb-maps" data-k="labels.maps" value="${esc(label(S,'maps'))}" placeholder="Directions" maxlength="30" aria-label="Button name for directions"></div><div class="val"><div class="ro"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${hasLoc(S)?esc(S.loc.address||'Pin on map'):'No location yet'}</span><button class="btn sm soft" data-act="step:0">${hasLoc(S)?'Change':'Add'}</button></div></div>${fe('lb-maps')}</div>`;
-    return `<div><h2>Add your links</h2><p class="hint" style="margin-top:8px">Each one becomes a button. Tap a button name to rename it, like “Email” to “Gmail”.</p></div>
+    const card=k=>{const on=has(S.links[k]),nm=has(S.labels&&S.labels[k])?S.labels[k]:(k==='whatsapp'?'WhatsApp':k==='phone'?'Call':k==='menu'?c.menu:(LINKS[k].n||k));return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}" id="row-${k}"><i>${I(LINKS[k].i)}</i><b>${esc(nm)}</b>${on?`<span class="qkok" aria-label="Added">${I('check')}</span>`:''}</button>`};
+    const mapCard=`<button type="button" class="qkln${hasLoc(S)?' on':''}" data-act="step:0"><i>${I('pin')}</i><b>${esc(label(S,'maps'))}</b>${hasLoc(S)?`<span class="qkok" aria-label="Added">${I('check')}</span>`:''}</button>`;
+    return `<div><h2>Add your links</h2><p class="hint" style="margin-top:8px">Tap a card to add a link. You can rename any button, like “Email” to “Gmail”.</p></div>
     <div><div class="count" id="lcount"><span>${n} of ${keys.length} added</span><span>${n>=3?'Looking great':'Add at least 3'}</span></div><div class="meter"><i style="width:${Math.min(100,n/keys.length*100)}%"></i></div></div>
-    <div class="lgrid">${keys.map(row).join('')}${locRow}</div><div class="err" id="links-err"></div>
+    <div class="qklinks bld">${['whatsapp','phone',...keys.filter(k=>k!=='whatsapp'&&k!=='phone')].map(card).join('')}${mapCard}</div><div class="err" id="links-err"></div>
     <div class="tog"><span>Show opening hours</span><button class="sw2" role="switch" aria-checked="${S.hours.on}" data-act="hours" aria-label="Show opening hours"></button></div>
     ${S.hours.on?`<div class="hrs"><label class="f">Opens<input id="h-open" type="time" data-k="hours.open" value="${S.hours.open}"></label><label class="f">Closes<input id="h-close" type="time" data-k="hours.close" value="${S.hours.close}"></label></div>`:''}
     <div class="tip">${I('spark')}<span>${esc(c.tip)}</span></div>`;
@@ -633,7 +646,8 @@ function preview(intro){
 function validStep(){
   if(S.step===0){const ok=validateAll(['f-name',...(S.loc.mode==='type'?['f-mlink']:[])]);S.touched['f-slug']=1;slugMsg();const s=S.biz.slug;const sok=s.length>=3&&!TAKEN.includes(s);if(ok&&!sok)$('#f-slug').focus();return ok&&sok}
   if(S.step===2){
-    const ok=validateAll(STEPIDS[2]);const e=$('#links-err');
+    const bad=LKEYS.find(k=>has(S.links[k])&&VAL[LINKS[k].v](S.links[k]));if(bad){qkLnOpen(bad);setTimeout(()=>{const x=$('#fe-q-l-'+bad);if(x)x.textContent=VAL[LINKS[bad].v](S.links[bad])},90);return false}
+    const ok=true;const e=$('#links-err');
     const any=['whatsapp','phone','email','instagram'].some(k=>has(S.links[k]));
     if(e)e.textContent=any?'':'Add at least one way to reach you: WhatsApp, phone, email or Instagram.';
     if(ok&&!any)e.scrollIntoView({block:'center',behavior:'smooth'});
@@ -1061,7 +1075,7 @@ document.addEventListener('input',e=>{
   if(!k)return;
   let v=t.value;
   if(k==='biz.slug'){v=slugify(v);t.value=v;S.slugTouched=true}
-  if(k==='links.whatsapp'||k==='links.phone'){const d=mobDigits(v).slice(0,10);v=d.length>5?d.slice(0,5)+' '+d.slice(5):d;if(t.value!==v)t.value=v}
+  if(k==='links.whatsapp'||k==='links.phone'){const sel=t.closest('.phf')&&t.closest('.phf').querySelector('select.cc'),cc=sel?sel.value:'91';if(cc==='91'){const d=mobDigits(v).slice(0,10);v=d.length>5?d.slice(0,5)+' '+d.slice(5):d}else{v=v.replace(/\D/g,'').slice(0,14)}if(t.value!==v)t.value=v;v=joinPhone(cc,v)}
   setPath(S,k,v);
   if(k==='loc.link'&&has(v)){S.loc.lat=null;S.loc.lng=null}
   if(k==='biz.name'&&!S.slugTouched){S.biz.slug=slugify(v);const sl=$('#f-slug');if(sl)sl.value=S.biz.slug}
@@ -1074,6 +1088,7 @@ document.addEventListener('input',e=>{
   save();
 });
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='qkMore'){S.qmore=e.target.open;save()}},true);
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('select.cc'))return;const box=t.closest('.phf'),inp=box&&box.querySelector('input'),cv=box&&box.querySelector('.ccv');if(cv)cv.textContent=((CC.find(x=>x[0]===t.value)||['','🌐'])[1])+' +'+t.value;S.ccDef=t.value;if(inp){inp.maxLength=t.value==='91'?11:15;inp.placeholder=t.value==='91'?'98765 43210':'Phone number';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()}save()});
 document.addEventListener('change',async e=>{
   const t=e.target;
   try{
@@ -1449,7 +1464,7 @@ function rQuick(){
   if(st===0)body=`<h1>${L.t0}</h1><p class="hint">${L.s0}</p>
     <form id="qkForm0" class="qkf" novalidate>
       <label class="f">${L.name}<input id="q-name" data-k="biz.name" value="${esc(S.biz.name)}" placeholder="${esc(L.namePh)}" maxlength="40" autocomplete="organization"></label><div class="fe" id="fe-q-name"></div>
-      <label class="f">${L.wa}<div class="phf"><span>+91</span><input id="q-wa" data-k="links.whatsapp" type="tel" inputmode="numeric" maxlength="11" value="${esc(S.links.whatsapp)}" placeholder="98765 43210" autocomplete="tel-national"></div></label><div class="fe" id="fe-q-wa"></div>
+      <label class="f">${L.wa}${phoneField('q-wa','whatsapp',S.links.whatsapp,'98765 43210')}</label><div class="fe" id="fe-q-wa"></div>
       <label class="sw"><input type="checkbox" id="q-call" ${S.qcall!==false?'checked':''}><span></span>${L.call}</label>
       <p class="qklink">${L.link} <b id="qkUrl">${esc(url())}</b></p>
       <button class="btn wide qkbig" type="submit">${L.next} ${I('arrow')}</button>
@@ -1475,24 +1490,24 @@ function rQuick(){
 function qkMoreKeys(){const c=cat();return c.links.filter(k=>!['whatsapp','instagram'].includes(k)&&!(k==='phone'&&S.qcall!==false))}
 function qkMoreLabel(k,L){const c=cat();if(k==='menu')return (L.menuL&&L.menuL[c.menu])||c.menu;return (L.ln&&L.ln[k])||LINKS[k].n}
 const qkLnKeys=()=>{const k=['instagram',...qkMoreKeys()];if(!k.includes('other'))k.push('other');return k};
-const qkLnLabel=(k,L)=>k==='instagram'?L.ig:qkMoreLabel(k,L).replace(/ (link|லிங்க்)$/,'');
+const qkLnLabel=(k,L)=>k==='instagram'?L.ig:k==='whatsapp'?(L.wa||'WhatsApp'):k==='phone'?((L.lnS&&L.lnS.phone)||'Call'):qkMoreLabel(k,L).replace(/ (link|லிங்க்)$/,'');
 const qkLnShortLabel=(k,L)=>(L.lnS&&L.lnS[k])||qkLnLabel(k,L);
 function qkLnShort(k){const v=String(S.links[k]||'').trim();if(!v)return '';if(k==='instagram')return '@'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'');if(LINKS[k].v==='mob')return mobDigits(v);return v.replace(/^https?:\/\//i,'').replace(/^www\./i,'')}
 function qkLinksHTML(L){
   const ks=qkLnKeys();
-  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map(k=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(has(S.labels&&S.labels[k])?S.labels[k]:qkLnShortLabel(k,L))}</b><small>${on?esc(qkLnShort(k)):`${I('plus')}${L.add}`}</small></button>`}).join('')}</div>`;
+  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map(k=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(has(S.labels&&S.labels[k])?S.labels[k]:qkLnShortLabel(k,L))}</b>${on?`<span class="qkok" aria-label="Added">${I('check')}</span>`:''}</button>`}).join('')}</div>`;
 }
 function qkLnOpen(k){
   const L=qL(),D=LINKS[k],mob=D.v==='mob',orig=S.links[k]||'',on=has(orig),origL=S.labels?S.labels[k]:undefined;
   S.labels=S.labels||{};
   const lv=has(S.labels[k])?S.labels[k]:'',dl=defLabel(S,k);
   modal(`<form id="qkLnForm" class="qklnf" data-key="${k}" novalidate><div class="qklnh"><i>${I(D.i)}</i><h3>${esc(qkLnLabel(k,L))}</h3></div>
-    <label class="f">${L.lnk}${mob?`<div class="phf"><span>+91</span><input id="q-l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="11" value="${esc(orig)}" placeholder="${esc(D.ph)}"></div>`:`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" autocomplete="off" value="${esc(orig)}" placeholder="${esc(k==='instagram'?'@yourshop':D.ph)}">`}</label>
+    <label class="f">${L.lnk}${mob?phoneField('q-l-'+k,k,orig,D.ph):`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" autocomplete="off" value="${esc(orig)}" placeholder="${esc(k==='instagram'?'@yourshop':D.ph)}">`}</label>
     <div class="fe" id="fe-q-l-${k}"></div>
     <label class="f">${L.lbl} <span class="opt">${L.lblH}</span><input id="q-lb-${k}" data-k="labels.${k}" value="${esc(lv)}" placeholder="${esc(k==='other'?L.othPh:dl)}" maxlength="30" autocomplete="off"></label>
     <div class="qklnb">${on?`<button type="button" class="btn soft" data-act="qklnrm:${k}">${L.rm}</button>`:''}<button class="btn" type="submit">${L.save}</button></div></form>`,'qksheet');
   window.__onClose=()=>{const v=String(S.links[k]||'');if(has(v)&&VAL[D.v](v)){S.links[k]=orig;if(origL===undefined)delete S.labels[k];else S.labels[k]=origL}
-    if(!has(S.labels[k])||S.labels[k].trim()===defLabel(S,k))delete S.labels[k];save();if(S.screen==='quick')rQuick()};
+    if(!has(S.labels[k])||S.labels[k].trim()===defLabel(S,k))delete S.labels[k];if(k==='whatsapp'&&S.qcall!==false&&S.screen==='quick')S.links.phone=S.links.whatsapp;save();if(S.screen==='quick')rQuick();else if(S.screen==='wizard'){rWizard();preview()}};
   setTimeout(()=>{const e=$('#q-l-'+k);if(e){e.focus();const n=e.value.length;try{e.setSelectionRange(n,n)}catch(_){}}},80);
 }
 function qkTagOpen(){
@@ -1533,9 +1548,9 @@ function qkApplyCat(id){
   if(S.qtagAuto){S.biz.tagline='';S.qtagAuto=false}
 }
 async function qkNext0(f){
-  const L=qL(),nm=S.biz.name.trim(),wa=mobDigits(S.links.whatsapp||'');let bad=false;
-  $('#fe-q-name').textContent=nm?'':L.errName;$('#fe-q-wa').textContent=wa.length===10?'':L.errWa;
-  if(!nm){bad=true;$('#q-name').focus()}else if(wa.length!==10){bad=true;$('#q-wa').focus()}
+  const L=qL(),nm=S.biz.name.trim(),waBad=!has(S.links.whatsapp)||!!VAL.mob(S.links.whatsapp),intl=String(S.links.whatsapp||'').trim().startsWith('+');let bad=false;
+  $('#fe-q-name').textContent=nm?'':L.errName;$('#fe-q-wa').textContent=waBad?(intl?VAL.mob(S.links.whatsapp):L.errWa):'';
+  if(!nm){bad=true;$('#q-name').focus()}else if(waBad){bad=true;$('#q-wa').focus()}
   if(bad)return;
   S.qcall=$('#q-call').checked;S.links.phone=S.qcall?S.links.whatsapp:(S.links.phone===S.links.whatsapp?'':S.links.phone);
   const done=busy(f.querySelector('button[type=submit]'),'…');

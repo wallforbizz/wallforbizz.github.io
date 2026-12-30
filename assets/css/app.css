@@ -1119,3 +1119,24 @@ html.fpv-on,html.fpv-on body{overflow:hidden}
 /* phone preview pop-up: fits the screen, no scrollbar */
 .md.phonewrap{max-height:100%;overflow:hidden;padding-top:64px!important;padding-bottom:12px}
 .phonewrap .phone{width:min(300px,78vw,calc((100dvh - 120px) * 9 / 19))}
+
+/* country code picker inside phone fields */
+.phf .ccw{position:relative;flex:none;display:inline-flex;align-items:center;gap:4px;align-self:stretch;padding:0 10px 0 14px;border-right:1px solid var(--ln);margin-right:4px;color:var(--mut);font-weight:600;white-space:nowrap;cursor:pointer}
+.phf .ccw .ccv{padding:0;border:0;margin:0}
+.phf .ccw>.i{width:13px;height:13px;opacity:.7}
+.phf .ccw select.cc{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;font-size:16px}
+.phf .ccw:focus-within{color:var(--ink)}
+/* link cards: icon and name only */
+.qkln{position:relative}
+.qkok{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1f9d55;color:#fff}
+.qkok .i{width:11px;height:11px}
+.qkln{min-height:76px;gap:6px}
+/* Save contact + Share never overlap in narrow previews */
+.pg-acts{flex-wrap:wrap;gap:6px}
+.pg-ab{flex:0 1 auto;min-width:0;padding:0 11px}
+.phone .pg-ab{font-size:11.5px;padding:0 9px;gap:5px;min-height:30px}
+
+/* builder links step uses the same cards */
+.qklinks.bld{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.qklinks.bld .qkln{min-height:92px}
+@media(max-width:600px){.qklinks.bld{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qklinks.bld .qkln{min-height:80px}}
