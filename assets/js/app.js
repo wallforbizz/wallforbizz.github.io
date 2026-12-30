@@ -354,7 +354,7 @@ const pvToggle=()=>`<div class="pvseg" role="radiogroup" aria-label="Preview siz
 function modal(html,cls=''){
   $('#modal').innerHTML=`<div class="mb" data-act="bgclose"><div class="md ${cls}" role="dialog" aria-modal="true">${cls.includes('phonewrap')?'':'<div class="grab"></div>'}<button class="x" data-act="close" aria-label="Close">${I('x')}</button>${html}</div></div>`;
 }
-const closeModal=()=>{$('#modal').innerHTML=''};
+const closeModal=()=>{$('#modal').innerHTML='';const f=window.__onClose;window.__onClose=null;if(f)f()};
 function toast(title,body,ic='bell',small=''){
   const t=document.createElement('div');t.className='toast';
   t.innerHTML=`<span class="ti">${I(ic)}</span><div>${small?`<small>${esc(small)}</small>`:''}<b>${esc(title)}</b>${body?`<p>${esc(body)}</p>`:''}</div>`;
@@ -863,6 +863,8 @@ function act(a,el){
     case 'qk':S.qstep=+v;save();rQuick();scrollTo(0,0);break;
     case 'qkcat':if(v==='other'){S.cat='other';S.qother=true;save();rQuick();setTimeout(()=>{const o=$('#q-other');if(o){o.focus();o.scrollIntoView({block:'center',behavior:'smooth'})}},60);break}
       S.qother=false;qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
+    case 'qkln':qkLnOpen(v);break;
+    case 'qklnrm':S.links[v]='';closeModal();break;
     case 'qkprev':modal(`<div class="phone">${phoneHTML(S,{edit:true})}</div>`,'phonewrap');break;
     case 'qkloc':qkLocate(el);break;
     case 'qkpub':qkPublish(el);break;
@@ -1012,6 +1014,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='otpForm'){const N=OTPN(),code=Array.from({length:N},(_,i)=>$('#otp'+i).value).join('');if(!new RegExp('^\\d{'+N+'}$').test(code)){$('#otp-err').textContent=`Enter all ${N} digits.`;return}verifyCode(code,f)}
   if(f.id==='gDemo'){googleDemo(f)}
   if(f.id==='qkForm0'){qkNext0(f)}
+  if(f.id==='qkLnForm'){qkLnSave(f)}
   if(f.id==='qkFormO'){const L=qL(),v=($('#q-other').value||'').trim();if(v.length<3){$('#fe-q-other').textContent=L.oErr;$('#q-other').focus();return}S.catOther=v;S.qtagAuto=S.qtagAuto||!has(S.biz.tagline);qkApplyCat('other');S.qother=false;S.qstep=2;save();rQuick();scrollTo(0,0)}
   if(f.id==='profForm'){saveProfile(f)}
   if(f.id==='custRev'){custReviewSubmit(f)}
@@ -1336,7 +1339,7 @@ const QL={
   oT:'What do you do? In one line',oPh:'e.g. Wedding photographer, Tuition classes',oErr:'Tell us what you do in one line.',prev:'Preview',
   t2:'Make it yours',s2:'All optional. Skip anything you don’t have.',logo:'Add your logo',logoChange:'Change logo',logoH:'We’ll match your card colours to it',
   loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Publish my card',
-  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',
+  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',ltH:'Tap a card to add',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram'},add:'Add',save:'Save',rm:'Remove',
   ln:{phone:'Call number',email:'Email',upi:'UPI ID (for payments)',website:'Website',youtube:'YouTube'},
   menuL:{Menu:'Menu link',"Price list":'Price list link',Catalogue:'Catalogue link',Services:'Services link',Portfolio:'Portfolio link','Latest video':'Latest video link'},
   errName:'Enter your shop name.',errWa:'Enter a 10-digit WhatsApp number.',locErr:'Couldn’t get your location. You can add it later in the full builder.'},
@@ -1348,7 +1351,7 @@ const QL={
   oT:'நீங்கள் என்ன செய்கிறீர்கள்? ஒரு வரியில்',oPh:'எ.கா. திருமண புகைப்படக்காரர், டியூஷன் வகுப்புகள்',oErr:'நீங்கள் செய்வதை ஒரு வரியில் சொல்லுங்கள்.',prev:'முன்னோட்டம்',
   t2:'உங்கள் ஸ்டைல்',s2:'எல்லாம் விருப்பம் தான். இல்லாததை விட்டுவிடுங்கள்.',logo:'லோகோ சேர்க்க',logoChange:'லோகோ மாற்ற',logoH:'அதற்கு ஏற்ற நிறம் தானாக வரும்',
   loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'கார்டை வெளியிடு',
-  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',
+  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா'},add:'சேர்',save:'சேமி',rm:'நீக்கு',
   ln:{phone:'அழைப்பு எண்',email:'மின்னஞ்சல்',upi:'UPI ஐடி (பணம் பெற)',website:'இணையதளம்',youtube:'யூடியூப்'},
   menuL:{Menu:'மெனு லிங்க்',"Price list":'விலைப்பட்டியல் லிங்க்',Catalogue:'கேட்டலாக் லிங்க்',Services:'சேவைகள் லிங்க்',Portfolio:'போர்ட்ஃபோலியோ லிங்க்','Latest video':'சமீபத்திய வீடியோ லிங்க்'},
   errName:'கடை பெயரை உள்ளிடவும்.',errWa:'10 இலக்க வாட்ஸ்அப் எண்ணை உள்ளிடவும்.',locErr:'இருப்பிடம் கிடைக்கவில்லை. பின்னர் முழு பில்டரில் சேர்க்கலாம்.'}
@@ -1357,7 +1360,7 @@ const qL=()=>QL[S.lang==='ta'?'ta':'en'];
 function rQuick(){
   const L=qL(),st=S.qstep||0,locOK=hasLoc(S);
   const head=`<header class="qkh"><a class="brand" href="./" aria-label="WallForBizz home">${MARK}<span>WallForBizz</span></a><div class="rt"><div class="seg lang" role="radiogroup" aria-label="Language"><button class="${S.lang!=='ta'?'on':''}" data-act="lang:en">EN</button><button class="${S.lang==='ta'?'on':''}" data-act="lang:ta">தமிழ்</button></div>${uiBtn()}</div></header>`;
-  const dots=`<div class="qkdots" aria-label="${L.step} ${st+1} / 3">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}<span>${L.step} ${st+1} / 3</span><button type="button" class="qkpvb" data-act="qkprev">${I('eye')}${L.prev}</button></div>`;
+  const dots=`<div class="qkdots" aria-label="${L.step} ${st+1} / 3">${st>0?`<button type="button" class="qkbk" data-act="qk:${st-1}" aria-label="${L.back}">${I('back')}</button>`:''}${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}<span>${L.step} ${st+1} / 3</span><button type="button" class="qkpvb" data-act="qkprev">${I('eye')}${L.prev}</button></div>`;
   const back=n=>`<button class="link qkback" data-act="qk:${n}">${I('back')} ${L.back}</button>`;
   let body='';
   if(st===0)body=`<h1>${L.t0}</h1><p class="hint">${L.s0}</p>
@@ -1369,16 +1372,15 @@ function rQuick(){
       <button class="btn wide qkbig" type="submit">${L.next} ${I('arrow')}</button>
     </form>
     <a class="qkdfy" href="https://wa.me/${esc(WFB.config.WHATSAPP_NUMBER||'916369252024')}?text=${encodeURIComponent('Hi WallForBizz, please make my digital card.\nShop name: '+(S.biz.name||'')+'\nWhatsApp: '+(S.links.whatsapp||'')+'\n(I will send my logo here)')}" target="_blank" rel="noopener"><span class="qti">${I('wa')}</span><span><b>${L.dfyT}</b> ${L.dfyB}</span></a>`;
-  if(st===1)body=`${back(0)}<h1>${L.t1}</h1><p class="hint">${L.s1}</p>
+  if(st===1)body=`<h1>${L.t1}</h1><p class="hint">${L.s1}</p>
     <div class="qktiles" role="radiogroup">${CATS.map(c=>`<button class="qktile${S.cat===c.id?' on':''}${c.id==='other'?' oth':''}" data-act="qkcat:${c.id}" role="radio" aria-checked="${S.cat===c.id}"><span class="qti">${I(c.i)}</span><b>${esc(L.cats[c.id]||c.n)}</b></button>`).join('')}</div>
     ${S.cat==='other'&&S.qother?`<form id="qkFormO" class="qkother" novalidate><label class="f">${L.oT}<input id="q-other" data-k="catOther" value="${esc(S.catOther||'')}" placeholder="${esc(L.oPh)}" maxlength="60" autocomplete="off"></label><div class="fe" id="fe-q-other"></div><button class="btn wide qkbig" type="submit">${L.next} ${I('arrow')}</button></form>`:''}`;
-  if(st===2)body=`${back(1)}<h1>${L.t2}</h1><p class="hint">${L.s2}</p>
+  if(st===2)body=`<h1>${L.t2}</h1><p class="hint">${L.s2}</p>
     <div class="qkopts">
       <label class="qkopt${S.logo?' done':''}" for="q-logo"><span class="qti">${S.logo?`<img src="${S.logo}" alt="">`:I('img')}</span><span><b>${S.logo?L.logoChange:L.logo}</b><small>${L.logoH}</small></span>${S.logo?I('check'):I('plus')}<input type="file" id="q-logo" accept="image/*" hidden></label>
       <button class="qkopt${locOK?' done':''}" data-act="qkloc" id="qkLoc"><span class="qti">${I('pin')}</span><span><b>${locOK?L.locDone:L.loc}</b><small>${locOK?esc(shortAddr(S.loc.address)||L.locDone):L.locH}</small></span>${locOK?I('check'):I('plus')}</button>
-      <label class="f">${L.ig} <span class="opt"></span><input id="q-ig" data-k="links.instagram" value="${esc(S.links.instagram)}" placeholder="@yourshop" autocapitalize="off"></label><div class="fe" id="fe-q-ig"></div>
-      ${qkMoreHTML(L)}
     </div>
+    ${qkLinksHTML(L)}
     <button class="btn wide qkbig" data-act="qkpub">${L.pub} ${I('arrow')}</button>
     <p class="note qkadv">${L.adv} <button class="link" data-act="qkadv">${L.advB}</button></p>`;
   $('#qkBody').innerHTML=head+`<div class="qkgrid"><section class="qkform">${dots}${body}</section><aside class="qkprev${S.pv==='web'?' web':''}" aria-label="${L.live}"><p class="qkpl"><span class="qkdot"></span>${L.live}</p>${pvToggle()}${S.pv==='web'?`<div class="webwrap" id="qkWeb"></div>`:`<div class="phone" id="qkPhone"></div>`}</aside></div>`;
@@ -1388,22 +1390,32 @@ function rQuick(){
 
 function qkMoreKeys(){const c=cat();return c.links.filter(k=>!['whatsapp','instagram'].includes(k)&&!(k==='phone'&&S.qcall!==false))}
 function qkMoreLabel(k,L){const c=cat();if(k==='menu')return (L.menuL&&L.menuL[c.menu])||c.menu;return (L.ln&&L.ln[k])||LINKS[k].n}
-function qkMoreHTML(L){
-  const ks=qkMoreKeys(),filledN=ks.filter(k=>has(S.links[k])).length;
-  return `<details class="qkmore"${S.qmore||filledN?' open':''} id="qkMore"><summary><span class="qti">${I('plus')}</span><span><b>${L.more}</b><small>${ks.map(k=>esc(qkMoreLabel(k,L).replace(/ (link|லிங்க்)$/,''))).join(' · ')}</small></span>${filledN?`<em>${filledN}</em>`:''}</summary>
-  <div class="qkmorebody">${ks.map(k=>{const D=LINKS[k],mob=D.v==='mob';return `<label class="f qkl"><span><i>${I(D.i)}</i>${esc(qkMoreLabel(k,L))}</span>${mob?`<div class="phf"><span>+91</span><input id="q-l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="11" value="${esc(S.links[k])}" placeholder="${D.ph}"></div>`:`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" value="${esc(S.links[k])}" placeholder="${esc(D.ph)}">`}</label><div class="fe" id="fe-q-l-${k}"></div>`}).join('')}</div></details>`;
+const qkLnKeys=()=>['instagram',...qkMoreKeys()];
+const qkLnLabel=(k,L)=>k==='instagram'?L.ig:qkMoreLabel(k,L).replace(/ (link|லிங்க்)$/,'');
+const qkLnShortLabel=(k,L)=>(L.lnS&&L.lnS[k])||qkLnLabel(k,L);
+function qkLnShort(k){const v=String(S.links[k]||'').trim();if(!v)return '';if(k==='instagram')return '@'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'');if(LINKS[k].v==='mob')return mobDigits(v);return v.replace(/^https?:\/\//i,'').replace(/^www\./i,'')}
+function qkLinksHTML(L){
+  const ks=qkLnKeys();
+  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map(k=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(qkLnShortLabel(k,L))}</b><small>${on?esc(qkLnShort(k)):`${I('plus')}${L.add}`}</small></button>`}).join('')}</div>`;
 }
+function qkLnOpen(k){
+  const L=qL(),D=LINKS[k],mob=D.v==='mob',orig=S.links[k]||'',on=has(orig);
+  modal(`<form id="qkLnForm" class="qklnf" data-key="${k}" novalidate><div class="qklnh"><i>${I(D.i)}</i><h3>${esc(qkLnLabel(k,L))}</h3></div>
+    ${mob?`<div class="phf"><span>+91</span><input id="q-l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="11" value="${esc(orig)}" placeholder="${esc(D.ph)}"></div>`:`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" autocomplete="off" value="${esc(orig)}" placeholder="${esc(k==='instagram'?'@yourshop':D.ph)}">`}
+    <div class="fe" id="fe-q-l-${k}"></div>
+    <div class="qklnb">${on?`<button type="button" class="btn soft" data-act="qklnrm:${k}">${L.rm}</button>`:''}<button class="btn" type="submit">${L.save}</button></div></form>`,'qksheet');
+  window.__onClose=()=>{const v=String(S.links[k]||'');if(has(v)&&VAL[D.v](v))S.links[k]=orig;save();if(S.screen==='quick')rQuick()};
+  setTimeout(()=>{const e=$('#q-l-'+k);if(e){e.focus();const n=e.value.length;try{e.setSelectionRange(n,n)}catch(_){}}},80);
+}
+function qkLnSave(f){const k=f.dataset.key,v=String(S.links[k]||'').trim(),msg=has(v)?VAL[LINKS[k].v](v):'';const e=$('#fe-q-l-'+k);if(msg){if(e)e.textContent=msg;$('#q-l-'+k).focus();return}S.links[k]=v;closeModal()}
 function qkValidMore(){
-  let first=null;
-  const chk=(id,k,v)=>{const e=$('#fe-'+id);const msg=has(v)?VAL[LINKS[k].v](v):'';if(e)e.textContent=msg;if(msg&&!first)first=id};
-  chk('q-ig','instagram',S.links.instagram||'');
-  qkMoreKeys().forEach(k=>chk('q-l-'+k,k,S.links[k]||''));
-  if(first){const d=$('#qkMore');if(d&&first!=='q-ig')d.open=true;const el=$('#'+first);if(el){el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}return false}
+  const bad=qkLnKeys().find(k=>has(S.links[k])&&VAL[LINKS[k].v](S.links[k]));
+  if(bad){qkLnOpen(bad);setTimeout(()=>{const e=$('#fe-q-l-'+bad);if(e)e.textContent=VAL[LINKS[bad].v](S.links[bad])},90);return false}
   return true;
 }
 function qkPreview(){const p=$('#qkPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true});const w=$('#qkWeb');if(w){w.innerHTML=webHTML(S,{edit:true});fitWeb()}const u=$('#qkUrl');if(u)u.textContent=url()}
 function qkInput(k){
-  {const id=k==='catOther'?'q-other':k==='biz.name'?'q-name':k==='links.whatsapp'?'q-wa':k==='links.instagram'?'q-ig':k.startsWith('links.')?'q-l-'+k.slice(6):'';const e=id&&$('#fe-'+id);if(e)e.textContent=''}
+  {const id=k==='catOther'?'q-other':k==='biz.name'?'q-name':k==='links.whatsapp'?'q-wa':k.startsWith('links.')?'q-l-'+k.slice(6):'';const e=id&&$('#fe-'+id);if(e)e.textContent=''}
   if(k==='catOther'&&(S.qtagAuto||!has(S.biz.tagline))){S.biz.tagline=String(S.catOther||'').trim();S.qtagAuto=true}
   if(k==='links.whatsapp'&&S.qcall!==false)S.links.phone=S.links.whatsapp;
   if(k==='biz.name'&&!S.slugTouched)S.biz.slug=slugify(S.biz.name);
