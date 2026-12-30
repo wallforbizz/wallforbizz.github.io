@@ -8,7 +8,7 @@ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12
 ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 upi:'<rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/>',
 menu:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.5c-.8-.9-.8-1.8 0-2.5.8.7.8 1.6 0 2.5"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+grip:'<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.5c-.8-.9-.8-1.8 0-2.5.8.7.8 1.6 0 2.5"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
 star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.5l-5.6 2.9 1.1-6.3L3 9.7l6.2-.9z"/>',
@@ -91,10 +91,10 @@ const TAKEN=['cafe','shop','salon','thecupid',...(window.WFB?WFB.reserved:[])];
 const PRICE={INR:{s:'₹',basic:{m:99,y:999},premium:{m:199,y:1999}},USD:{s:'$',basic:{m:3,y:29},premium:{m:5,y:49}}};
 const TIERF={basic:['Your page with all links','Review wall','Visits and tap stats','QR code','No WallForBizz badge'],premium:['Everything in Basic','Photo or video page background','Cinematic full-screen intro','Offer banner','Shiny animated button','Priority WhatsApp support']};
 const VIS=[0,14,22,18,31,36,27,42,39,48,51,44,57,61];
-const SAMPLE={cat:'service',biz:{name:'WallForBizz',slug:'wallforbizz',tagline:'Digital House for Business'},loc:{mode:'type',address:'Coimbatore, Tamil Nadu',link:'',lat:null,lng:null},logo:'data:image/png;base64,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',colors:{accent:'#e23d4b'},links:{whatsapp:'63692 52024',phone:'63692 52024',email:'wallforbizz@gmail.com',instagram:'@wallforbizz',upi:'',menu:'wallforbizz.github.io/pricing',website:'wallforbizz.github.io',youtube:''},labels:{whatsapp:'Chat on WhatsApp',menu:'See plans and demo',website:'Website'},hours:{on:true,open:'10:00',close:'19:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:['whatsapp','menu','phone','instagram','email','website','maps'],size:{whatsapp:'big',menu:'big',phone:'icon',instagram:'icon',email:'icon',website:'icon',maps:'icon'},sizedOnce:true,prem:{bg:'none',photo:'',video:'',intro:true,trans:'fade',scene:'',domain:'wallforbizz.com',offer:'7 days free · no card needed',shine:true},reviews:[],plan:'yearly',tier:'premium'};
+const SAMPLE={cat:'service',biz:{name:'WallForBizz',slug:'wallforbizz',tagline:'Digital House for Business'},loc:{mode:'type',address:'Coimbatore, Tamil Nadu',link:'',lat:null,lng:null},logo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGHklEQVR42u3dTWwUZRjA8ed5d0khBC1B1ODFRAmVJhw9glKIJgQOLZIG2iOFAz2pBxMTQyAxES+UhCzbeLEtIbR4MDEaEGw5Eb1BiJ89ocZ2UyFBQmVn5vEgsUWg9GN35t15/78b9LDd6fuf952PnRUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkAVN40Wq3V0dTmQNm7uxJCJTM/+yG8XYxvX06SkCWKCou+u8iGxjSOWDmV0V1TERuVyMk9FGjoIAUJMgnOpJFyfnGi0Gx58PS96Lqm4ykVJccJVqd9dx279/JQEg1IPK3nj67u1qd9dx27t3DQEg3BD+nRE6CAAhhzAcdXed93U2IACkYVvk9GK1e9+rBIBgD5RV9IpvSyICQOpLIp8iIAAEHQEBIMMIsj8mIABkGIFeyfrsEAEgU5HTi1lGQADI/OxQUnAdBIBgmUgpq+MBAoAvxwNHCQAh25bFLEAACHoWIAAEPQsQAHybB/YRAIL+HEGanygjAHgnmr77JgEgZJsJABLwYya2EADCfspESvcHEQD8PA4ouNcIAMFK61GaBADx9LmkrQQAEAACvSD2CgEABAAQAEAAkJA+Jvk9ASDkPfN1AoDw/WQEgAAV42SUABDsd46l9V1jBADx8HbQMc4CIeQ5YCi1pRYbG74tf4qDQ98xAyBITvWkihgBIMwAlq8Y4kowQr0D9KD2998hAAS59k97708A8OnU55G09/4EAF9ufDuxbGDwXBavzWlQZH/a89ff3uZ2aIQ5+JvubdXR0YgAEN7gT6xNPxn+U/hADIIc/Cnd8EYA8MnXvgx+DoIhaV/ocgOD/Wne6sAMAC/2+oVCvLEwMFj2afAzA6Dua31RPZLVOX4CQGYXtkRsaNng0Le+/64EgFrt6cdE5HJx+YqvsrilwesATOx9ET3FUMnVsL9RjG3cl7M5AAAAACDzuzgHPHRWR+NK/0ZT2aCi68xs/SO+yfFnE/tdTX4sPttznQDm2qBnd60WF6/J5WhJClNy8/m/9EC52tCDfqLUHDm3VU07RWX3Ik71jZjamWKSXNLnDt4igFni4Z0XRKQtgJ3nRVEZN5FLhUQv6J7Pb/r+C0eT5VYT6VHV3hrOICdUpNwIMwMB1HOvqnJVRE4VEj3jWwzRZLlVRD9Y1N5+AbOCiB32OQQCSG9Ll50kH+vuL37JNMrxUlO0yn1Uyz3+fGaE4trmd1X33CMATjuUXaLvZTEjRJPlVlMdVpGWDO4P+kHN3vJtNuB26PRHQk+iNhWN7NyT5stWK+V2Ub2WxeC/v6dtEdVr1Uq5nQAganImHt55wc7uWl33PX+l/5CKjvgxAepIVOk/RAAQEWmLnX1jIzterufgF5E+z953ny8REED2M8GmxNxP9Yjg/nKjz9O33ufDcogAPFHrCKqVcrsvy545l0OT5VYCQE0jsOqxJt8H/8y1Eh22iVIzAUBERGJxI0s9MI5vNg800K0ILZG6wwSAmWMCtbNLO91Zx6u7dXkwtPZmdTxAAH5qW8x1AhsvNYno0QZN/6hVjzURAP67TrDQpVD8VGF/Vhe6arIUuvX0DgLAzEGxsw8XcuAr/p7y9HYWIADx+7aJ+Z4VymLvmYdZgAB8nwXEvTO/JZN25mPpl+77IIBGmAWecCxgE6XmRjvzM8c0sDvN6wIE0ABiZ51z/7zQlaf3Gzm3lQAw24EnzBKbczbrbSEAPHBxbM5lUF6WPzNXxrYTAP6/DNr+2PV//p7V02J/fLqSADB7UDxyXRyreyGfwU+/SACYvS5+6THLhddz+kSNDQSA2QNibVgznq4jADx4IPzlG82PeOTIerYOAYThdpMG9HzS9QSAB63629gIBBCuO8Vn2AgEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAQAEABAAQAAAAYAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAA8U03gRU/lMRcbZ3EuUFKYe+j+VMTPL33tVGeMPDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOTXPzYzB5rJAi23AAAAAElFTkSuQmCC',colors:{accent:'#e23d4b'},links:{whatsapp:'63692 52024',phone:'63692 52024',email:'wallforbizz@gmail.com',instagram:'@wallforbizz',upi:'',menu:'wallforbizz.github.io/pricing',website:'wallforbizz.github.io',youtube:''},labels:{whatsapp:'Chat on WhatsApp',menu:'See plans and demo',website:'Website'},hours:{on:false,open:'10:00',close:'19:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:['whatsapp','menu','phone','instagram','email','website','maps'],size:{whatsapp:'big',menu:'big',phone:'icon',instagram:'icon',email:'icon',website:'icon',maps:'icon'},sizedOnce:true,prem:{bg:'none',photo:'',video:'',intro:true,trans:'fade',scene:'',domain:'wallforbizz.com',offer:'7 days free · no card needed',shine:true},reviews:[],plan:'yearly',tier:'premium'};
 
 const sysUI=()=>{const t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return 'light'};
-const def=()=>({screen:'landing',ui:sysUI(),step:0,maxStep:0,editing:false,user:{name:'',email:''},otp:false,askName:false,cat:'',goal:'',biz:{name:'',slug:'',tagline:''},slugTouched:false,loc:{mode:'type',address:'',link:'',lat:null,lng:null},logo:'',palette:[],colors:{accent:'#e23d4b'},links:{whatsapp:'',phone:'',email:'',instagram:'',upi:'',menu:'',website:'',youtube:''},labels:{},hours:{on:true,open:'10:00',close:'22:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:[],size:{},sizedOnce:false,prem:{bg:'none',photo:'',video:'',intro:true,trans:'fade',scene:'',domain:'',offer:'',shine:true},published:false,day:0,bonus:false,plan:'',tier:'',pickTier:'premium',billing:'yearly',cur:'INR',tourDone:false,check:{insta:false,stats:false},reviews:[],tab:'home',touched:{},addons:[]});
+const def=()=>({screen:'landing',ui:sysUI(),step:0,maxStep:0,editing:false,user:{name:'',email:''},otp:false,askName:false,cat:'',goal:'',biz:{name:'',slug:'',tagline:''},slugTouched:false,loc:{mode:'type',address:'',link:'',lat:null,lng:null},logo:'',palette:[],colors:{accent:'#e23d4b'},links:{whatsapp:'',phone:'',email:'',instagram:'',upi:'',menu:'',website:'',youtube:''},labels:{},hours:{on:false,open:'10:00',close:'22:00'},look:{theme:'night',bg:'',pat:0,font:'jakarta'},order:[],size:{},sizedOnce:false,prem:{bg:'none',photo:'',video:'',intro:true,trans:'fade',scene:'',domain:'',offer:'',shine:true},published:false,day:0,bonus:false,plan:'',tier:'',pickTier:'premium',billing:'yearly',cur:'INR',tourDone:false,check:{insta:false,stats:false},reviews:[],tab:'home',touched:{},addons:[]});
 let S=def();
 
 /* ---------- helpers ---------- */
@@ -295,10 +295,10 @@ let MEAS=null;
 function fitFor(st,w=280,h=613){
   if(!MEAS){MEAS=document.createElement('div');MEAS.setAttribute('aria-hidden','true');document.body.appendChild(MEAS)}
   MEAS.style.cssText=`position:fixed;left:-10000px;top:0;width:${w}px;height:${h}px;visibility:hidden;pointer-events:none`;
-  const vis=visKeys(st),nb=vis.filter(k=>sizeOf(st,k,vis)==='big').length,tries=[{lvl:0,n:0},{lvl:1,n:0},{lvl:2,n:0}];
-  for(let i=1;i<nb;i++)tries.push({lvl:2,n:i});tries.push({lvl:3,n:Math.max(0,nb-1)});
+  /* same buttons everywhere: tighten spacing first, then shrink the whole card to fit (never hide or demote buttons) */
+  const tries=[{lvl:0,n:0},{lvl:1,n:0},{lvl:2,n:0},{lvl:3,n:0}];
   for(const f of tries){MEAS.innerHTML=renderPage(st,{fit:f,live:w!==280});const b=MEAS.querySelector('.pg-b');if(!b||b.scrollHeight<=b.clientHeight+1){MEAS.innerHTML='';return f}}
-  MEAS.innerHTML='';return tries[tries.length-1];
+  MEAS.innerHTML='';return {lvl:3,n:0};
 }
 /* ---------- demo share links: the link carries the whole page (no database) ---------- */
 const baseURL=()=>ROOT;
@@ -451,6 +451,26 @@ function confetti(){
 }
 
 /* ---------- images ---------- */
+/* Logo editor: drag to move, slider to zoom, or fit the whole logo. Returns {url,c} like readImg, or null if cancelled. */
+function cropLogo(file){return new Promise(res=>{const r=new FileReader();r.onerror=()=>res(null);r.onload=()=>{const im=new Image();im.onerror=()=>{toast('Couldn’t open that image','Try a PNG or JPG file.','x');res(null)};im.onload=()=>{
+  const B=280,cover=Math.max(B/im.width,B/im.height),fit=Math.min(B/im.width,B/im.height);let z=1,ox=0,oy=0,done=false;
+  modal(`<h2>Adjust your logo</h2><p class="hint">Drag to move it. Zoom in or out so it sits nicely in the frame.</p>
+    <div class="crop"><canvas id="cropC" width="560" height="560" aria-label="Logo preview"></canvas><span class="cropring" aria-hidden="true"></span></div>
+    <div class="cropz"><button type="button" class="uib" data-act="cz:-" aria-label="Zoom out">−</button><input id="cropZ" type="range" min="${(fit/cover*.8).toFixed(3)}" max="4" step="0.01" value="1" aria-label="Zoom"><button type="button" class="uib" data-act="cz:+" aria-label="Zoom in">+</button></div>
+    <div class="acts" style="margin-top:14px"><button class="btn soft" data-act="cropfit">Fit whole logo</button><button class="btn" data-act="cropok">Use this logo</button></div>`,'cropbox');
+  const cv=$('#cropC'),x=cv.getContext('2d'),zi=$('#cropZ');
+  const draw=(ctx,S2)=>{const k=S2/B,s2=cover*z*k,w=im.width*s2,h=im.height*s2;ctx.clearRect(0,0,S2,S2);ctx.drawImage(im,(S2-w)/2+ox*k,(S2-h)/2+oy*k,w,h)};
+  const paint=()=>{x.fillStyle='#fff';x.fillRect(0,0,560,560);draw(x,560)};
+  const clamp=()=>{const s2=cover*z,w=im.width*s2,h=im.height*s2,mx=Math.max(0,(w-B)/2)+B*.35,my=Math.max(0,(h-B)/2)+B*.35;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy))};
+  paint();let drag=null;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox,oy};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const sc=B/cv.getBoundingClientRect().width;ox=drag.ox+(e.clientX-drag.x)*sc;oy=drag.oy+(e.clientY-drag.y)*sc;clamp();paint()});
+  cv.addEventListener('pointerup',()=>{drag=null});cv.addEventListener('pointercancel',()=>{drag=null});
+  cv.addEventListener('wheel',e=>{e.preventDefault();z=Math.max(+zi.min,Math.min(4,z*(e.deltaY<0?1.08:.93)));zi.value=z;clamp();paint()},{passive:false});
+  zi.addEventListener('input',()=>{z=+zi.value;clamp();paint()});
+  window.__crop={zoom:d=>{z=Math.max(+zi.min,Math.min(4,z*(d>0?1.15:.87)));zi.value=z;clamp();paint()},fit:()=>{z=fit/cover;ox=oy=0;zi.value=z;paint()},ok:()=>{const o=document.createElement('canvas');o.width=o.height=320;draw(o.getContext('2d'),320);done=true;window.__crop=null;closeModal();res({url:o.toDataURL('image/png'),c:o})}};
+  window.__onClose=()=>{window.__crop=null;if(!done)res(null)};
+ };im.src=r.result};r.readAsDataURL(file)})}
 function readImg(file,max,type,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({url:c.toDataURL(type,q),c})};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 function extract(src){
   const t=document.createElement('canvas');t.width=t.height=48;const x=t.getContext('2d');x.drawImage(src,0,0,48,48);
@@ -591,12 +611,12 @@ function stepHTML(){
   }
   if(S.step===3){
     const vis=visKeys(S),f=fitFor(S),bigs=vis.filter(k=>sizeOf(S,k,vis)==='big'),dn=Math.min(f.n,Math.max(0,bigs.length-1)),dem=bigs.slice(bigs.length-dn);
-    const nBig=bigs.length-dn,nIc=vis.length-nBig;
-    const status=!vis.length?'':dn?`<div class="fit warn">${I('bell')}<span>${dn} big button${dn>1?'s don’t':' doesn’t'} fit on one screen, so ${dn>1?'they show':'it shows'} as ${dn>1?'icons':'an icon'}: <b>${dem.map(k=>esc(label(S,k))).join(', ')}</b>.</span><button class="btn sm" data-act="autoicon">Make ${dn>1?'them icons':'it an icon'}</button></div>`:`<div class="fit ok">${I('check')}<span>Everything fits on one screen · ${nBig} big button${nBig===1?'':'s'}, ${nIc} icon${nIc===1?'':'s'}</span></div>`;
-    const row=(k,i)=>{const big=sizeOf(S,k,vis)==='big';return `<div class="arow${big?' big':''}"><div class="mv"><button data-act="mv:${k}:up" aria-label="Move ${esc(label(S,k))} up" ${i===0?'disabled':''}>${I('up')}</button><button data-act="mv:${k}:down" aria-label="Move ${esc(label(S,k))} down" ${i===vis.length-1?'disabled':''}>${I('down')}</button></div><span class="li">${I(iconOf(k))}</span><span class="nm"><b>${esc(label(S,k))}</b><small>${big?(bigs[0]===k?'Main button':'Big button'):'Small icon'}</small></span><div class="seg" role="radiogroup" aria-label="Size for ${esc(label(S,k))}"><button class="${big?'on':''}" data-act="sz:${k}:big" role="radio" aria-checked="${big}">Big</button><button class="${big?'':'on'}" data-act="sz:${k}:icon" role="radio" aria-checked="${!big}">Icon</button></div></div>`};
-    return `<div><h2>Arrange your page</h2><p class="hint" style="margin-top:8px">Your page fits on one phone screen with no scrolling. Choose which buttons are big and which are small icons, and put them in order. The first big button is your main one.</p></div>
-    ${status}
-    ${vis.length?`<div class="ar">${vis.map(row).join('')}</div><button class="link" data-act="ord-reset" style="justify-self:start">Reset to suggested</button>`:`<div class="box empty"><span class="eic">${I('menu')}</span><h3>No buttons yet</h3><p>Add your links first, then arrange them here.</p><button class="btn sm" data-act="step:2">Add links</button></div>`}
+    const card=(k,big)=>`<div class="dcard${big?' big':''}" data-key="${k}" tabindex="0" role="listitem" aria-label="${esc(label(S,k))}, ${big?'big button':'icon'}. Drag to move."><span class="grip" aria-hidden="true">${I('grip')}</span><span class="li">${I(iconOf(k))}</span><b>${esc(label(S,k))}</b><button type="button" class="dsz" data-act="sz:${k}:${big?'icon':'big'}" aria-label="${big?'Make '+esc(label(S,k))+' an icon':'Make '+esc(label(S,k))+' a big button'}">${big?I('down'):I('up')}<span>${big?'Make icon':'Make big'}</span></button></div>`;
+    const bk=vis.filter(k=>sizeOf(S,k,vis)==='big'),ik=vis.filter(k=>sizeOf(S,k,vis)!=='big');
+    return `<div><h2>Arrange your page</h2><p class="hint" style="margin-top:8px">Drag cards to change the order, or drag a card between <b>Big buttons</b> and <b>Icons</b>. The first big button is your main one.</p></div>
+    ${vis.length?`<div class="dzone" data-zone="big" role="list" aria-label="Big buttons"><p class="dzt">Big buttons</p>${bk.map(k=>card(k,true)).join('')||'<p class="dze">Drag a card here to make it a big button</p>'}</div>
+    <div class="dzone ic" data-zone="icon" role="list" aria-label="Icons"><p class="dzt">Icons</p>${ik.map(k=>card(k,false)).join('')||'<p class="dze">Drag a card here to make it an icon</p>'}</div>
+    <button class="link" data-act="ord-reset" style="justify-self:start">Reset to suggested</button>`:`<div class="box empty"><span class="eic">${I('menu')}</span><h3>No buttons yet</h3><p>Add your links first, then arrange them here.</p><button class="btn sm" data-act="step:2">Add links</button></div>`}
     <div class="tip">${I('spark')}<span>Make your top 2 or 3 actions big, like ${esc(cat().wa)} and Directions. Icons work well for Instagram, YouTube, email and UPI.</span></div>`;
   }
   if(S.step===4){
@@ -942,6 +962,9 @@ function act(a,el){
     case 'qkcat':if(v==='other'){S.cat='other';S.qother=true;save();rQuick();setTimeout(()=>{const o=$('#q-other');if(o){o.focus();o.scrollIntoView({block:'center',behavior:'smooth'})}},60);break}
       S.qother=false;qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
     case 'qkln':qkLnOpen(v);break;
+    case 'cz':window.__crop&&window.__crop.zoom(v==='+'?1:-1);break;
+    case 'cropfit':window.__crop&&window.__crop.fit();break;
+    case 'cropok':window.__crop&&window.__crop.ok();break;
     case 'qktag':qkTagOpen();break;
     case 'qktagrm':S.biz.tagline='';closeModal();break;
     case 'qktagp':{const i=$('#q-tag');if(i){i.value=el.textContent;S.biz.tagline=el.textContent;S.qtagAuto=false;qkPreview()}break}
@@ -1045,6 +1068,28 @@ function act(a,el){
     case 'tour-skip':endTour(true);break;
   }
 }
+/* drag and drop for the Layout step (mouse and touch) */
+(function(){let d=null;
+  const commit=()=>{const big=[...document.querySelectorAll('.dzone[data-zone="big"] .dcard')].map(e=>e.dataset.key),ic=[...document.querySelectorAll('.dzone[data-zone="icon"] .dcard')].map(e=>e.dataset.key);
+    const o=orderOf(S),seq=[...big,...ic];S.order=[...seq,...o.filter(k=>!seq.includes(k))];initSizes();big.forEach(k=>S.size[k]='big');ic.forEach(k=>S.size[k]='icon');S.sizeCustom=true;save();rWizard();preview()};
+  document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.dcard');if(!c||e.target.closest('button'))return;d={c,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
+  document.addEventListener('pointermove',e=>{if(!d)return;if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.on=true;const r=d.c.getBoundingClientRect();d.dx=e.clientX-r.left;d.dy=e.clientY-r.top;d.ph=document.createElement('div');d.ph.className='dph'+(d.c.classList.contains('big')?' big':'');d.ph.style.height=r.height+'px';d.ph.style.width=r.width+'px';d.c.after(d.ph);d.c.classList.add('drag');d.c.style.width=r.width+'px';document.body.classList.add('dragging')}
+    e.preventDefault();d.c.style.left=(e.clientX-d.dx)+'px';d.c.style.top=(e.clientY-d.dy)+'px';
+    d.c.style.visibility='hidden';const el=document.elementFromPoint(e.clientX,e.clientY);d.c.style.visibility='';const z=el&&el.closest('.dzone');if(!z)return;
+    const cards=[...z.querySelectorAll('.dcard:not(.drag)')];let best=null,bd=1e9;cards.forEach(c=>{const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dd=Math.hypot(e.clientX-cx,e.clientY-cy);if(dd<bd){bd=dd;best={c,after:z.classList.contains('ic')?e.clientX>cx:e.clientY>cy}}});
+    const emp=z.querySelector('.dze');if(emp)emp.remove();d.ph.className='dph'+(z.dataset.zone==='big'?' big':'');
+    if(best){best.after?best.c.after(d.ph):best.c.before(d.ph)}else z.appendChild(d.ph)},{passive:false});
+  const end=()=>{if(!d)return;const was=d.on;if(was){d.ph.replaceWith(d.c);d.c.classList.remove('drag');d.c.style.cssText='';document.body.classList.remove('dragging');commit()}d=null};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.dcard');if(!c||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const z=c.parentElement,sib=(e.key==='ArrowUp'||e.key==='ArrowLeft')?c.previousElementSibling:c.nextElementSibling;if(sib&&sib.classList.contains('dcard')){(e.key==='ArrowUp'||e.key==='ArrowLeft')?sib.before(c):sib.after(c);const k=c.dataset.key;commit();setTimeout(()=>{const n=document.querySelector(`.dcard[data-key="${k}"]`);n&&n.focus()},30)}});
+})();
+/* Final safety net: every phone card on screen shows ALL its buttons. If they don't fit, the card body shrinks a little instead of hiding anything. */
+function fitPg(pg){const b=pg&&pg.querySelector(':scope > .pg-b');if(!b||!b.clientHeight)return;b.style.zoom='';if(b.scrollHeight<=b.clientHeight+1)return;
+  let z=b.clientHeight/b.scrollHeight;for(let i=0;i<6;i++){b.style.zoom=Math.max(.45,z);if(b.scrollHeight<=b.clientHeight+1||z<=.45)break;z*=.96}}
+const fitAllPg=()=>document.querySelectorAll('.pg:not(.pgw)').forEach(fitPg);
+(function(){let t=0;const q=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fitAllPg)};
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.classList.contains('pg')||n.querySelector&&n.querySelector('.pg'))){q();return}}).observe(document.documentElement,{childList:true,subtree:true});
+  addEventListener('resize',q);document.fonts&&document.fonts.ready.then(q);addEventListener('load',q);document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.pg'))q()},true)})();
 function initSizes(){if(S.sizeCustom)return;const vis=visKeys(S);S.size={};vis.forEach(k=>{S.size[k]=sizeOf(S,k,vis)});S.sizedOnce=true;S.sizeCustom=true}
 function fillSample(){
   const s=JSON.parse(JSON.stringify(SAMPLE));
@@ -1092,9 +1137,9 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matche
 document.addEventListener('change',async e=>{
   const t=e.target;
   try{
-    if(t.id==='q-logo'&&t.files[0]){const {url:u,c}=await readImg(t.files[0],320,'image/png');S.logo=u;S.palette=extract(c);if(S.palette.length){const best=S.palette.find(h=>{const [r,g,b]=hex2(h);return Math.max(r,g,b)-Math.min(r,g,b)>60})||S.palette[0];S.colors.accent=best}save();rQuick()}
+    if(t.id==='q-logo'&&t.files[0]){const cr=await cropLogo(t.files[0]);t.value='';if(!cr)return;const {url:u,c}=cr;S.logo=u;S.palette=extract(c);if(S.palette.length){const best=S.palette.find(h=>{const [r,g,b]=hex2(h);return Math.max(r,g,b)-Math.min(r,g,b)>60})||S.palette[0];S.colors.accent=best}save();rQuick()}
     if(t.id==='q-call'){S.qcall=t.checked;S.links.phone=t.checked?S.links.whatsapp:'';save();qkPreview()}
-    if(t.id==='f-logo'&&t.files[0]){const {url:u,c}=await readImg(t.files[0],320,'image/png');S.logo=u;S.palette=extract(c);if(S.palette.length){const best=S.palette.find(h=>{const [r,g,b]=hex2(h);return Math.max(r,g,b)-Math.min(r,g,b)>60})||S.palette[0];S.colors.accent=best}rWizard();toast('Logo added','We matched your page colours to it.','palette')}
+    if(t.id==='f-logo'&&t.files[0]){const cr=await cropLogo(t.files[0]);t.value='';if(!cr)return;const {url:u,c}=cr;S.logo=u;S.palette=extract(c);if(S.palette.length){const best=S.palette.find(h=>{const [r,g,b]=hex2(h);return Math.max(r,g,b)-Math.min(r,g,b)>60})||S.palette[0];S.colors.accent=best}rWizard();toast('Logo added','We matched your page colours to it.','palette')}
     if(t.id==='f-bg'&&t.files[0]){const {url:u}=await readImg(t.files[0],900,'image/jpeg',.8);S.look.bg=u;rWizard()}
     if(t.id==='p-photo'&&t.files[0]){const {url:u}=await readImg(t.files[0],1080,'image/jpeg',.78);S.prem.photo=u;rWizard()}
     if(t.id==='p-video'&&t.files[0]){const f=t.files[0];if(f.size>20*1024*1024){toast('That video is too big','Please use an MP4 or WebM under 20 MB.','video');return}if(S.prem.video&&S.prem.video.startsWith('blob:'))URL.revokeObjectURL(S.prem.video);S.prem.video=URL.createObjectURL(f);VIDEO_FILE=f;rWizard()}
