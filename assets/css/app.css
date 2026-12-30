@@ -1179,3 +1179,40 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .dzone.ic .dcard .dsz span{display:none}
 .dcard.drag{position:fixed;z-index:999;pointer-events:none;box-shadow:0 18px 40px #0003;transform:rotate(1.5deg)}
 .dph{border-radius:14px;border:2px dashed var(--co);background:color-mix(in srgb,var(--co) 7%,transparent);min-height:50px}
+
+/* v11: My card – preview starts at the top and always fits the screen */
+@media(min-width:960px){
+  .dsg.mc{grid-template-rows:auto 1fr}
+  .dsg.mc>.dshead{grid-column:1;grid-row:1}
+  .dsg.mc>.dsform{grid-column:1;grid-row:2}
+  .dsg.mc>.dsprev{grid-column:2;grid-row:1/span 2;top:88px;max-height:calc(100vh - 100px)}
+  .dsg.mc>.dsprev .phone{width:min(300px,calc((100vh - 190px) * 9 / 19))}
+}
+@media(max-width:959px){.dsg.mc>.dshead{order:-2}}
+
+/* v11: softer intro → page, and everything glides in one by one (Cupid style) */
+.pg-intro.t-fade{animation:tFade 1.1s cubic-bezier(.4,0,.2,1) var(--ie) forwards}
+.pg-intro.t-dark,.pg-intro.t-light{animation:tFade .9s cubic-bezier(.4,0,.2,1) calc(var(--ie) + .7s) forwards}
+.pg-intro.t-dark::after,.pg-intro.t-light::after{animation:tVeil .7s cubic-bezier(.4,0,.2,1) var(--ie) forwards}
+.pg-intro.t-slide{animation:tUp 1.1s cubic-bezier(.65,0,.25,1) var(--ie) forwards}
+.pg-intro.go{animation:tGo .9s cubic-bezier(.4,0,.2,1) forwards!important}
+.pg.intro-on .pg-hero{animation:pgHero 1.4s cubic-bezier(.2,.8,.2,1) calc(var(--ie) + .1s) backwards}
+.pg.intro-on .pg-logo{animation:pgLogo 1s cubic-bezier(.2,1.3,.3,1) calc(var(--ie) + .35s) backwards}
+.pg.intro-on .pg-offer{animation:pgDown .9s cubic-bezier(.2,.8,.2,1) calc(var(--ie) + .3s) backwards}
+.pg.intro-on .pg-b>*,.pg.intro-on .pg-made{animation:pgSoft .9s cubic-bezier(.2,.8,.2,1) calc(var(--ie) + .55s + var(--n,0) * 130ms) backwards}
+.pg.intro-on .pg-big>*,.pg.intro-on .pg-icons>*,.pg.intro-on .pg-acts>*{animation:pgSoft .8s cubic-bezier(.2,.8,.2,1) calc(var(--ie) + .75s + var(--n,0) * 130ms + var(--m,0) * 90ms) backwards}
+.pg-big>:nth-child(2),.pg-icons>:nth-child(2),.pg-acts>:nth-child(2){--m:1}
+.pg-big>:nth-child(3),.pg-icons>:nth-child(3){--m:2}
+.pg-big>:nth-child(4),.pg-icons>:nth-child(4){--m:3}
+.pg-big>:nth-child(5),.pg-icons>:nth-child(5){--m:4}
+.pg-big>:nth-child(n+6),.pg-icons>:nth-child(n+6){--m:5}
+.pg.intro-on .pg-b>:nth-child(n+7){--n:6}
+.pg.intro-on .pg-made{--n:8}
+@keyframes pgSoft{from{opacity:0;transform:translateY(22px);filter:blur(4px)}}
+@keyframes pgHero{from{opacity:0;transform:scale(1.08)}}
+.pg.intro-skip .pg-hero{animation:pgHero 1s cubic-bezier(.2,.8,.2,1) 0s backwards}
+.pg.intro-skip .pg-b>*,.pg.intro-skip .pg-made{animation:pgSoft .8s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--n,0) * 100ms) backwards}
+.pg.intro-skip .pg-big>*,.pg.intro-skip .pg-icons>*,.pg.intro-skip .pg-acts>*{animation:pgSoft .7s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--n,0) * 100ms + var(--m,0) * 80ms) backwards}
+.pgw.intro-on .pgw-l>*,.pgw.intro-on .pgw-tile,.pgw.intro-on .pgw-made,.pgw.intro-on .pgw-upi,.pgw.intro-on .pgw-info{animation:pgSoft .9s cubic-bezier(.2,.8,.2,1) calc(var(--ie) + .5s + var(--n,0) * 110ms) backwards}
+.pgw.intro-on .pgw-upi{--n:8}.pgw.intro-on .pgw-info{--n:9}
+@media (prefers-reduced-motion:reduce){.pg.intro-on *,.pg.intro-skip *,.pgw.intro-on *{animation-duration:.01s!important;animation-delay:0s!important}}

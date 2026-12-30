@@ -1084,8 +1084,14 @@ function act(a,el){
   document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.dcard');if(!c||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const z=c.parentElement,sib=(e.key==='ArrowUp'||e.key==='ArrowLeft')?c.previousElementSibling:c.nextElementSibling;if(sib&&sib.classList.contains('dcard')){(e.key==='ArrowUp'||e.key==='ArrowLeft')?sib.before(c):sib.after(c);const k=c.dataset.key;commit();setTimeout(()=>{const n=document.querySelector(`.dcard[data-key="${k}"]`);n&&n.focus()},30)}});
 })();
 /* Final safety net: every phone card on screen shows ALL its buttons. If they don't fit, the card body shrinks a little instead of hiding anything. */
-function fitPg(pg){const b=pg&&pg.querySelector(':scope > .pg-b');if(!b||!b.clientHeight)return;b.style.zoom='';if(b.scrollHeight<=b.clientHeight+1)return;
-  let z=b.clientHeight/b.scrollHeight;for(let i=0;i<6;i++){b.style.zoom=Math.max(.45,z);if(b.scrollHeight<=b.clientHeight+1||z<=.45)break;z*=.96}}
+function fitPg(pg){const b=pg&&pg.querySelector(':scope > .pg-b');if(!b||!b.clientHeight)return;
+  /* measure layout sizes (offsetHeight ignores entrance animations), then shrink only what is needed and keep the logo gap the same */
+  b.style.zoom='';b.style.paddingTop='';b.style.paddingBottom='';
+  const cs=getComputedStyle(b),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,gap=parseFloat(cs.rowGap||cs.gap)||0;
+  const kids=[...b.children].filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e).position!=='absolute');
+  const C=kids.reduce((a,e)=>a+e.offsetHeight+(parseFloat(getComputedStyle(e).marginTop)||0)+(parseFloat(getComputedStyle(e).marginBottom)||0),0)+gap*Math.max(0,kids.length-1);
+  const A=b.clientHeight-pt-pb;if(C<=A+1)return;
+  const z=Math.max(.5,(A/C)*.99);b.style.zoom=z;b.style.paddingTop=(pt/z)+'px';b.style.paddingBottom=(pb/z)+'px'}
 const fitAllPg=()=>document.querySelectorAll('.pg:not(.pgw)').forEach(fitPg);
 (function(){let t=0;const q=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fitAllPg)};
   new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.classList.contains('pg')||n.querySelector&&n.querySelector('.pg'))){q();return}}).observe(document.documentElement,{childList:true,subtree:true});
@@ -1633,8 +1639,7 @@ function designHTML(){
   const sw=[...new Set([...(S.palette||[]),...SWATCH])].slice(0,10);
   const st=status(),vk=visKeys(S);
   const rows=[['user','Name, about and location',(S.biz.name||'')+(hasLoc(S)?' · '+(shortAddr(S.loc.address)||'pin on map'):''),0],['img','Logo',S.logo?'Logo uploaded':'Using initials',1],['menu','Links and hours',filled()+' links'+(S.hours.on?' · hours on':''),2],['sliders','Button layout',vk.filter(k=>sizeOf(S,k,vk)==='big').length+' big · '+vk.filter(k=>sizeOf(S,k,vk)!=='big').length+' icons',3]];
-  return `${banner()}<div class="dshead"><h1>My card</h1><p class="hint">Edit your details, then pick colours, look and intro. Design changes show in the preview. Tap Save to make them live.</p></div>
-  <div class="dsg"><div class="dsform">
+  return `${banner()}<div class="dsg mc"><div class="dshead"><h1>My card</h1><p class="hint">Edit your details, then pick colours, look and intro. Design changes show in the preview. Tap Save to make them live.</p></div><div class="dsform">
     <div class="box dsdet"><h2>Your details</h2><div class="rows">${rows.map(([i,t,sub,n])=>`<button data-act="edit:${n}"><span class="ri">${I(i)}</span><span><b>${t}</b><small>${esc(sub)}</small></span><span class="go">${I('arrow')}</span></button>`).join('')}</div></div>
     <div class="box"><h2>Main colour</h2><p class="hint" style="margin:6px 0 14px">${S.logo?'The first colours come from your logo.':'Add your logo in Your details to get matching colours.'}</p><div class="sws">${sw.map(h=>`<button class="swb${S.colors.accent===h?' on':''}" style="background:${h}" data-act="sw:${h}" aria-label="Colour ${h}"></button>`).join('')}<label class="swb swc" style="background:${S.colors.accent}" aria-label="Pick any colour"><input type="color" data-k="colors.accent" value="${esc(S.colors.accent)}"></label></div></div>
     <div class="box dslook">${look}</div>
