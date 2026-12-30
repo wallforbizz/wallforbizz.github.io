@@ -419,9 +419,9 @@ function vcard(st){
   const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+(st.biz.name||''),'ORG:'+(st.biz.name||''),ph?'TEL;TYPE=CELL:+'+ph:'',has(st.links.email)?'EMAIL:'+st.links.email.trim():'',has(st.loc.address)?'ADR:;;'+st.loc.address.replace(/[;,]/g,' ')+';;;;':'','URL:'+location.href,'END:VCARD'].filter(Boolean);
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/vcard'}));a.download=slugify(st.biz.name||'contact')+'.vcf';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Couldn’t save the contact','Long-press the Call button to save the number instead.','user')}
 }
-/* Phone previews draw the card at a real phone size (360 px wide, like most Android phones) and shrink the whole screen to fit the frame,
+/* Phone previews draw the card at a real phone size (320 px wide) and shrink the whole screen to fit the frame,
    so the preview looks exactly like the card on a customer's phone, whatever the size of the computer screen. */
-const PHW=360;
+const PHW=320;
 const phoneHTML=(st,opt={})=>`<div class="scr"><div class="scrv" style="width:${PHW}px;height:${Math.round(PHW*19/9)-28}px">${renderPage(st,{...opt,fit:opt.paused?null:fitFor(st,PHW,Math.round(PHW*19/9)-28)})}</div></div>`;
 function scaleScr(scr){const v=scr.firstElementChild;if(!v||!v.classList.contains('scrv'))return;const W=scr.clientWidth,H=scr.clientHeight;if(!W||!H)return;
   const h=Math.round(PHW*H/W);if(v.style.height!==h+'px')v.style.height=h+'px';v.style.width=PHW+'px';v.style.transform=`scale(${W/PHW})`;fitPg(v.querySelector('.pg'))}
@@ -1096,11 +1096,13 @@ function act(a,el){
 /* Final safety net: every phone card on screen shows ALL its buttons. If they don't fit, the card body shrinks a little instead of hiding anything. */
 function fitPg(pg){const b=pg&&pg.querySelector(':scope > .pg-b');if(!b||!b.clientHeight)return;
   /* measure layout sizes (offsetHeight ignores entrance animations), then shrink only what is needed and keep the logo gap the same */
-  b.style.zoom='';b.style.paddingTop='';b.style.paddingBottom='';
+  b.style.zoom='';b.style.paddingTop='';b.style.paddingBottom='';pg.style.removeProperty('--gz');
   const cs=getComputedStyle(b),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,gap=parseFloat(cs.rowGap||cs.gap)||0;
   const kids=[...b.children].filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e).position!=='absolute');
   const C=kids.reduce((a,e)=>a+e.offsetHeight+(parseFloat(getComputedStyle(e).marginTop)||0)+(parseFloat(getComputedStyle(e).marginBottom)||0),0)+gap*Math.max(0,kids.length-1);
-  const A=b.clientHeight-pt-pb;if(C<=A+1)return;
+  const A=b.clientHeight-pt-pb;
+  /* lots of empty space: grow the buttons and text a little (max 30%) so the card fills the screen nicely */
+  if(C<=A+1){const g=Math.min(1.3,(A/C)*.9);if(g>1.04){pg.style.setProperty('--gz',Math.min(g,1.2));b.style.zoom=g;b.style.paddingTop=(pt/g)+'px';b.style.paddingBottom=(pb/g)+'px'}return}
   const z=Math.max(.5,(A/C)*.99);b.style.zoom=z;b.style.paddingTop=(pt/z)+'px';b.style.paddingBottom=(pb/z)+'px'}
 const SCRRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>scaleScr(e.target))):null;
 const fitAllPg=()=>{document.querySelectorAll('.scr').forEach(sc=>{if(SCRRO&&!sc.__ro){sc.__ro=1;SCRRO.observe(sc)}scaleScr(sc)});document.querySelectorAll('.pg:not(.pgw)').forEach(pg=>{if(!pg.closest('.scrv'))fitPg(pg)})};
