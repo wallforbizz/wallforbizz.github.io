@@ -50,7 +50,7 @@
     'Share it everywhere your customers are. Your 7-day free trial has started.': 'உங்கள் வாடிக்கையாளர்கள் இருக்கும் எல்லா இடங்களிலும் பகிருங்கள். 7 நாள் இலவச டிரையல் தொடங்கியது.',
     'Copy': 'காப்பி', 'Open page': 'பக்கத்தைத் திற', 'Next: add it to your Instagram bio': 'அடுத்து: இன்ஸ்டாகிராம் பயோவில் சேர்க்கவும்', 'Takes 30 seconds.': '30 வினாடிகள் போதும்.', 'Show me': 'காட்டு',
     /* dashboard */
-    'Home': 'முகப்பு', 'My card': 'என் கார்டு', 'Stats': 'புள்ளிவிவரம்', 'Reviews': 'ரிவ்யூக்கள்', 'Share': 'பகிர', 'Add-ons': 'கூடுதல் சேவைகள்', 'Plan': 'திட்டம்', 'Account': 'கணக்கு',
+    'Home': 'முகப்பு', 'My card': 'என் கார்டு', 'Stats': 'புள்ளிவிவரம்', 'Share': 'பகிர', 'Add-ons': 'கூடுதல் சேவைகள்', 'Plan': 'திட்டம்', 'Account': 'கணக்கு',
     'Restart tour': 'டூரை மீண்டும் தொடங்கு', 'More': 'மேலும்', 'Upgrade': 'அப்கிரேட்', 'Open live page': 'நேரலைப் பக்கத்தைத் திற', 'Preview': 'முன்னோட்டம்', 'QR': 'QR',
     'Demo: your link changes when you edit the page. Copy it again after changes.': 'டெமோ: பக்கத்தைத் திருத்தினால் லிங்க் மாறும். மாற்றிய பின் மீண்டும் காப்பி செய்யுங்கள்.',
     'No visits yet': 'இன்னும் வருகைகள் இல்லை', 'Share your link and your numbers will show up here.': 'லிங்கைப் பகிருங்கள்; எண்ணிக்கை இங்கே தெரியும்.',
@@ -74,7 +74,7 @@
     'Save your design changes?': 'டிசைன் மாற்றங்களைச் சேமிக்கவா?', 'Discard design changes': 'டிசைன் மாற்றங்களைக் கைவிடு', 'Save design': 'டிசைனைச் சேமி',
     'Add to Instagram': 'இன்ஸ்டாகிராமில் சேர்க்க', 'Share your link and you’ll see visits and taps here, day by day.': 'லிங்கைப் பகிருங்கள்; வருகைகளும் தட்டல்களும் நாள்தோறும் இங்கே தெரியும்.',
     'Tip: open your page in another tab to log a visit': 'குறிப்பு: வருகையைப் பதிவு செய்ய உங்கள் பக்கத்தை வேறு டேபில் திறங்கள்',
-    'Review wall': 'ரிவ்யூ சுவர்', 'Your review link': 'உங்கள் ரிவ்யூ லிங்க்', 'Send it to happy customers or print it on your table QR. They don’t need to sign up.': 'மகிழ்ச்சியான வாடிக்கையாளர்களுக்கு அனுப்புங்கள் அல்லது டேபிள் QR-ல் அச்சிடுங்கள். அவர்கள் பதிவு செய்ய வேண்டாம்.',
+    'Review wall': 'ரிவ்யூ சுவர்', 'What customers say': 'வாடிக்கையாளர்கள் சொல்வது', 'Write a review': 'ரிவ்யூ எழுதுங்கள்', 'Customer reviews on your card': 'உங்கள் கார்டில் வாடிக்கையாளர் ரிவ்யூக்கள்', 'Reviews': 'ரிவ்யூக்கள்', 'Your review link': 'உங்கள் ரிவ்யூ லிங்க்', 'Send it to happy customers or print it on your table QR. They don’t need to sign up.': 'மகிழ்ச்சியான வாடிக்கையாளர்களுக்கு அனுப்புங்கள் அல்லது டேபிள் QR-ல் அச்சிடுங்கள். அவர்கள் பதிவு செய்ய வேண்டாம்.',
     'See what customers see': 'வாடிக்கையாளர்கள் பார்ப்பதைப் பாருங்கள்', 'Your wall is empty': 'உங்கள் சுவர் காலியாக உள்ளது', 'Try the review form': 'ரிவ்யூ படிவத்தை முயற்சிக்க',
     'Send your review link to 3 happy customers. You choose which reviews show on your page.': 'உங்கள் ரிவ்யூ லிங்கை 3 மகிழ்ச்சியான வாடிக்கையாளர்களுக்கு அனுப்புங்கள். எந்த ரிவ்யூ தெரிய வேண்டும் என்பதை நீங்களே முடிவு செய்யலாம்.',
     'Show on wall': 'சுவரில் காட்டு', 'Hide': 'மறை', 'Delete': 'நீக்கு', 'Unhide': 'மீண்டும் காட்டு', 'Waiting': 'காத்திருக்கிறது', 'On your wall': 'உங்கள் சுவரில்', 'Only you can see these.': 'இவற்றை நீங்கள் மட்டுமே பார்க்க முடியும்.',

@@ -1216,3 +1216,32 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .pgw.intro-on .pgw-l>*,.pgw.intro-on .pgw-tile,.pgw.intro-on .pgw-made,.pgw.intro-on .pgw-upi,.pgw.intro-on .pgw-info{animation:pgSoft .9s cubic-bezier(.2,.8,.2,1) calc(var(--ie) + .5s + var(--n,0) * 110ms) backwards}
 .pgw.intro-on .pgw-upi{--n:8}.pgw.intro-on .pgw-info{--n:9}
 @media (prefers-reduced-motion:reduce){.pg.intro-on *,.pg.intro-skip *,.pgw.intro-on *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* v12: phone previews are a real-size phone screen scaled into the frame */
+.scr{position:relative}
+.scrv{position:absolute;left:0;top:0;transform-origin:0 0}
+.scrv>.pg{height:100%}
+/* nothing inside the card squashes; if space is short the whole card shrinks instead */
+.pg-b>*{flex-shrink:0}
+.pg-tag{-webkit-line-clamp:2}
+.pg.tight .pg-tag{-webkit-line-clamp:2}
+
+/* v13: reviews as an icon + popup (Premium) */
+.pg-ic.rvi{color:#f5b301}
+button.pg-ic.rvi,button.pg-chip.rvc{border:0;font:inherit;cursor:pointer}
+button.pg-chip.rvc{color:inherit}
+.pgw-rv{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pgw-rv .pgw-ti{color:#f5b301}
+.md.rvbox{max-width:460px}
+.rvsum{display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:14px 16px;border-radius:16px;background:var(--sf)}
+.rvsum>b{font-size:38px;line-height:1;font-weight:800}
+.rvsum small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.rvs{display:inline-flex;gap:1px;font-size:16px;color:color-mix(in srgb,var(--mut) 45%,transparent)}
+.rvs i{font-style:normal}.rvs i.on{color:#f5b301}
+.rvlist{display:grid;gap:10px;max-height:min(52vh,460px);overflow:auto;margin-top:10px;padding-right:2px}
+.rvitem{margin:0;padding:14px;border-radius:16px;border:1px solid var(--ln);background:var(--bg)}
+.rvtop{display:flex;align-items:center;gap:10px}
+.rvtop b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvtop .rvs{font-size:13px}
+.rvav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--co);color:#fff;font-weight:700;font-size:14px}
+.rvitem blockquote{margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--ink)}
