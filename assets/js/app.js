@@ -8,7 +8,7 @@ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12
 ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 upi:'<rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/>',
 menu:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
 star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.5l-5.6 2.9 1.1-6.3L3 9.7l6.2-.9z"/>',
@@ -77,7 +77,8 @@ const LINKS={
  upi:{n:'UPI',i:'upi',ph:'yourname@okaxis',v:'upi',b:'Pay by UPI'},
  menu:{n:'',i:'menu',ph:'Link to your page or PDF',v:'url'},
  website:{n:'Website',i:'globe',ph:'yoursite.com',v:'url',b:'Website'},
- youtube:{n:'YouTube',i:'yt',ph:'youtube.com/@yourchannel',v:'url',b:'YouTube'}
+ youtube:{n:'YouTube',i:'yt',ph:'youtube.com/@yourchannel',v:'url',b:'YouTube'},
+ other:{n:'Other link',i:'link',ph:'yoursite.com/page',v:'url',b:'Open link'}
 };
 const LKEYS=Object.keys(LINKS);
 const GOALS=[['orders','More WhatsApp orders and enquiries','Make it easy to message you'],['pro','Look professional online','A page that matches your brand'],['links','All my links in one place','One link for bio, cards and QR']];
@@ -182,7 +183,7 @@ const SCENES={
 const FLOATS=[[7,11,26,.5,-12],[80,8,22,.7,10],[88,30,30,.6,-8],[4,38,20,.9,14],[12,68,28,.8,-6],[83,60,24,1,8],[62,86,20,1.1,-10],[28,88,22,.9,12],[46,5,18,.8,6],[71,44,16,1.2,-14],[20,24,16,1.1,8],[91,82,18,1.3,-4],[2,86,16,1,10],[52,74,14,1.4,-8]];
 const TRANS=[['reveal','Soft fade'],['slide','Slide up'],['circle','Circle open'],['split','Split open'],['zoom','Zoom through'],['iris','Classic iris']];
 function introHTML(st){
-  const a=st.colors.accent,P=st.prem||{},sc=SCENES[P.scene]||SCENES[st.cat]||SCENES.cafe,nm=(st.biz.name||'Your business').trim();
+  const a=st.colors.accent,P=st.prem||{},sc=SCENES[P.scene]||SCENES[st.cat]||SCENES[st.cat==="other"?"service":"cafe"]||SCENES.cafe,nm=(st.biz.name||'Your business').trim();
   const len=nm.replace(/\s/g,'').length||1,step=Math.min(45,560/len);let k=0;
   const name=nm.split(/\s+/).map(w=>`<span class="w">${[...w].map(ch=>`<span class="c" style="--k:${k++}">${esc(ch)}</span>`).join('')}</span>`).join(' ');
   const logo=st.logo?`<img src="${st.logo}" alt="">`:esc(initials(st.biz.name));
@@ -498,7 +499,7 @@ function stepHTML(){
     <div class="tip">${I('spark')}<span>${S.palette.length?'We picked the strongest colour from your logo. Tap another to try it.':'Upload a logo and we’ll match your colours automatically.'}</span></div>`;
   }
   if(S.step===2){
-    const keys=c.links,n=filled();
+    const keys=[...c.links,...(c.links.includes('other')?[]:['other'])],n=filled();
     const row=k=>{const L=LINKS[k],v=S.links[k],mob=L.v==='mob';
       return `<div class="lr${has(v)?' fill':''}" id="row-${k}"><span class="li">${I(L.i)}</span>
       <div class="lab">${I('pen')}<input id="lb-${k}" data-k="labels.${k}" value="${esc(label(S,k))}" placeholder="${esc(defLabel(S,k))}" maxlength="30" aria-label="Button name for ${esc(L.n||c.menu)}"></div>
@@ -864,8 +865,9 @@ function act(a,el){
     case 'qkcat':if(v==='other'){S.cat='other';S.qother=true;save();rQuick();setTimeout(()=>{const o=$('#q-other');if(o){o.focus();o.scrollIntoView({block:'center',behavior:'smooth'})}},60);break}
       S.qother=false;qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
     case 'qkln':qkLnOpen(v);break;
-    case 'qklnrm':S.links[v]='';closeModal();break;
-    case 'qkprev':modal(`<div class="phone">${phoneHTML(S,{edit:true})}</div>`,'phonewrap');break;
+    case 'qklnrm':S.links[v]='';if(S.labels)delete S.labels[v];closeModal();break;
+    case 'qkprev':fullPreview(S);break;
+    case 'fpvclose':fpvClose();break;
     case 'qkloc':qkLocate(el);break;
     case 'qkpub':qkPublish(el);break;
     case 'qkadv':S.step=0;S.maxStep=Math.max(S.maxStep||0,1);go(S.uid?'wizard':'signup');break;
@@ -913,10 +915,10 @@ function act(a,el){
     case 'skipintro':{const pg=el.closest('.pg');el.classList.add('go');if(pg)pg.classList.add('intro-skip');setTimeout(()=>el.remove(),700);break}
     case 'trans':S.prem.trans=v;rWizard();preview(true);break;
     case 'ptog':S.prem[v]=!S.prem[v];rWizard();if(v==='intro'&&S.prem.intro)preview(true);break;
-    case 'replay':preview(true);if(innerWidth<960&&S.pv!=='web'&&!$('#wzPhone'))modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:true})}</div>`,'phonewrap');break;
+    case 'replay':preview(true);if(innerWidth<900)fullPreview(S,true);break;
     case 'wshare':{const u=location.href.split('#review')[0],t=(VIEW&&VIEW.biz.name)||document.title;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>toast('Link copied','Paste it anywhere to share.','check'),()=>{});break}
     case 'pv':S.pv=v;save();if(S.screen==='quick')rQuick();else if(S.screen==='dash'){const m=$('#dmain');if(m){m.innerHTML=tabHTML();fitWeb()}}else preview();break;
-    case 'preview':modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
+    case 'preview':if(innerWidth<900){fullPreview(S,S.screen==='wizard'&&S.step===4&&premOn(S)&&S.prem.intro);break}modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
     case 'copy':(S.published?shareLink(true):Promise.resolve('https://'+url())).then(copy);break;
     case 'vcard':if(VIEW)vcard(VIEW);break;
     case 'copyrev':copy(reviewLink());break;
@@ -925,7 +927,7 @@ function act(a,el){
     case 'ao':{S.addons=aoSel();const i=S.addons.indexOf(v);if(i>-1)S.addons.splice(i,1);else S.addons.push(v);save();const m=$('#addonsMount');if(m)m.innerHTML=addonsHTML('page');else if(S.screen==='dash')rDash();break}
     case 'ao-send':aoModal();break;
     case 'insta-done':S.check.insta=true;closeModal();toast('Nice. Your bio is set','Customers can now tap your page from Instagram.','ig');if(S.screen==='dash')rDash();break;
-    case 'view':modal(`<div class="phone">${phoneHTML(S,{paused:status()==='paused',intro:true})}</div>`,'phonewrap');break;
+    case 'view':if(innerWidth<900&&status()!=='paused'){fullPreview(S,true);break}modal(`<div class="phone">${phoneHTML(S,{paused:status()==='paused',intro:true})}</div>`,'phonewrap');break;
     case 'dash':S.tab=S.tab||'home';S.editing=false;go('dash');break;
     case 'tab':S.tab=v;endTour();rDash();scrollTo(0,0);save();break;
     case 'edit':S.editing=true;S.step=+v;S.maxStep=5;go('wizard');break;
@@ -963,6 +965,7 @@ function fillSample(){
 }
 document.addEventListener('click',e=>{const ao=e.target.closest('#ao-wa');if(ao&&ao.getAttribute('aria-disabled')!=='true'){saveAddon();setTimeout(()=>{closeModal();toast('Opening WhatsApp','Send the message there. We’ll reply soon.','wa')},300);return}if(e.target.closest('a'))return;const el=e.target.closest('[data-act]');if(!el)return;if(el.dataset.act==='bgclose'){if(e.target===el)closeModal();return}e.preventDefault();act(el.dataset.act,el)});
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.querySelector('.fpv')){fpvClose();return}
   if(e.key==='Escape'){if($('#modal').innerHTML)closeModal();else if(ti!==-1)endTour(true)}
   if(e.key==='Enter'&&e.target.id==='m-q'){e.preventDefault();mapSearch()}
   if(e.key==='Backspace'&&e.target.id&&e.target.id.startsWith('otp')&&!e.target.value){const p=$('#otp'+(+e.target.id.slice(3)-1));p&&p.focus()}
@@ -1339,7 +1342,7 @@ const QL={
   oT:'What do you do? In one line',oPh:'e.g. Wedding photographer, Tuition classes',oErr:'Tell us what you do in one line.',prev:'Preview',
   t2:'Make it yours',s2:'All optional. Skip anything you don’t have.',logo:'Add your logo',logoChange:'Change logo',logoH:'We’ll match your card colours to it',
   loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Publish my card',
-  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',ltH:'Tap a card to add',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram'},add:'Add',save:'Save',rm:'Remove',
+  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',ltH:'Tap a card to add',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram',other:'Others'},lbl:'Button name',lblH:'This is what customers see on your page',lnk:'Link',othPh:'e.g. Book a table, Our catalogue',add:'Add',save:'Save',rm:'Remove',
   ln:{phone:'Call number',email:'Email',upi:'UPI ID (for payments)',website:'Website',youtube:'YouTube'},
   menuL:{Menu:'Menu link',"Price list":'Price list link',Catalogue:'Catalogue link',Services:'Services link',Portfolio:'Portfolio link','Latest video':'Latest video link'},
   errName:'Enter your shop name.',errWa:'Enter a 10-digit WhatsApp number.',locErr:'Couldn’t get your location. You can add it later in the full builder.'},
@@ -1351,7 +1354,7 @@ const QL={
   oT:'நீங்கள் என்ன செய்கிறீர்கள்? ஒரு வரியில்',oPh:'எ.கா. திருமண புகைப்படக்காரர், டியூஷன் வகுப்புகள்',oErr:'நீங்கள் செய்வதை ஒரு வரியில் சொல்லுங்கள்.',prev:'முன்னோட்டம்',
   t2:'உங்கள் ஸ்டைல்',s2:'எல்லாம் விருப்பம் தான். இல்லாததை விட்டுவிடுங்கள்.',logo:'லோகோ சேர்க்க',logoChange:'லோகோ மாற்ற',logoH:'அதற்கு ஏற்ற நிறம் தானாக வரும்',
   loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'கார்டை வெளியிடு',
-  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா'},add:'சேர்',save:'சேமி',rm:'நீக்கு',
+  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா',other:'மற்றவை'},lbl:'பட்டன் பெயர்',lblH:'உங்கள் பக்கத்தில் வாடிக்கையாளர்கள் பார்ப்பது இது',lnk:'லிங்க்',othPh:'எ.கா. டேபிள் புக் செய்ய, எங்கள் கேட்டலாக்',add:'சேர்',save:'சேமி',rm:'நீக்கு',
   ln:{phone:'அழைப்பு எண்',email:'மின்னஞ்சல்',upi:'UPI ஐடி (பணம் பெற)',website:'இணையதளம்',youtube:'யூடியூப்'},
   menuL:{Menu:'மெனு லிங்க்',"Price list":'விலைப்பட்டியல் லிங்க்',Catalogue:'கேட்டலாக் லிங்க்',Services:'சேவைகள் லிங்க்',Portfolio:'போர்ட்ஃபோலியோ லிங்க்','Latest video':'சமீபத்திய வீடியோ லிங்க்'},
   errName:'கடை பெயரை உள்ளிடவும்.',errWa:'10 இலக்க வாட்ஸ்அப் எண்ணை உள்ளிடவும்.',locErr:'இருப்பிடம் கிடைக்கவில்லை. பின்னர் முழு பில்டரில் சேர்க்கலாம்.'}
@@ -1390,21 +1393,25 @@ function rQuick(){
 
 function qkMoreKeys(){const c=cat();return c.links.filter(k=>!['whatsapp','instagram'].includes(k)&&!(k==='phone'&&S.qcall!==false))}
 function qkMoreLabel(k,L){const c=cat();if(k==='menu')return (L.menuL&&L.menuL[c.menu])||c.menu;return (L.ln&&L.ln[k])||LINKS[k].n}
-const qkLnKeys=()=>['instagram',...qkMoreKeys()];
+const qkLnKeys=()=>{const k=['instagram',...qkMoreKeys()];if(!k.includes('other'))k.push('other');return k};
 const qkLnLabel=(k,L)=>k==='instagram'?L.ig:qkMoreLabel(k,L).replace(/ (link|லிங்க்)$/,'');
 const qkLnShortLabel=(k,L)=>(L.lnS&&L.lnS[k])||qkLnLabel(k,L);
 function qkLnShort(k){const v=String(S.links[k]||'').trim();if(!v)return '';if(k==='instagram')return '@'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'');if(LINKS[k].v==='mob')return mobDigits(v);return v.replace(/^https?:\/\//i,'').replace(/^www\./i,'')}
 function qkLinksHTML(L){
   const ks=qkLnKeys();
-  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map(k=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(qkLnShortLabel(k,L))}</b><small>${on?esc(qkLnShort(k)):`${I('plus')}${L.add}`}</small></button>`}).join('')}</div>`;
+  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map(k=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(has(S.labels&&S.labels[k])?S.labels[k]:qkLnShortLabel(k,L))}</b><small>${on?esc(qkLnShort(k)):`${I('plus')}${L.add}`}</small></button>`}).join('')}</div>`;
 }
 function qkLnOpen(k){
-  const L=qL(),D=LINKS[k],mob=D.v==='mob',orig=S.links[k]||'',on=has(orig);
+  const L=qL(),D=LINKS[k],mob=D.v==='mob',orig=S.links[k]||'',on=has(orig),origL=S.labels?S.labels[k]:undefined;
+  S.labels=S.labels||{};
+  const lv=has(S.labels[k])?S.labels[k]:'',dl=defLabel(S,k);
   modal(`<form id="qkLnForm" class="qklnf" data-key="${k}" novalidate><div class="qklnh"><i>${I(D.i)}</i><h3>${esc(qkLnLabel(k,L))}</h3></div>
-    ${mob?`<div class="phf"><span>+91</span><input id="q-l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="11" value="${esc(orig)}" placeholder="${esc(D.ph)}"></div>`:`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" autocomplete="off" value="${esc(orig)}" placeholder="${esc(k==='instagram'?'@yourshop':D.ph)}">`}
+    <label class="f">${L.lnk}${mob?`<div class="phf"><span>+91</span><input id="q-l-${k}" data-k="links.${k}" type="tel" inputmode="numeric" maxlength="11" value="${esc(orig)}" placeholder="${esc(D.ph)}"></div>`:`<input id="q-l-${k}" data-k="links.${k}" type="${D.v==='email'?'email':'text'}" ${D.v==='email'?'inputmode="email"':''} autocapitalize="off" autocomplete="off" value="${esc(orig)}" placeholder="${esc(k==='instagram'?'@yourshop':D.ph)}">`}</label>
     <div class="fe" id="fe-q-l-${k}"></div>
+    <label class="f">${L.lbl} <span class="opt">${L.lblH}</span><input id="q-lb-${k}" data-k="labels.${k}" value="${esc(lv)}" placeholder="${esc(k==='other'?L.othPh:dl)}" maxlength="30" autocomplete="off"></label>
     <div class="qklnb">${on?`<button type="button" class="btn soft" data-act="qklnrm:${k}">${L.rm}</button>`:''}<button class="btn" type="submit">${L.save}</button></div></form>`,'qksheet');
-  window.__onClose=()=>{const v=String(S.links[k]||'');if(has(v)&&VAL[D.v](v))S.links[k]=orig;save();if(S.screen==='quick')rQuick()};
+  window.__onClose=()=>{const v=String(S.links[k]||'');if(has(v)&&VAL[D.v](v)){S.links[k]=orig;if(origL===undefined)delete S.labels[k];else S.labels[k]=origL}
+    if(!has(S.labels[k])||S.labels[k].trim()===defLabel(S,k))delete S.labels[k];save();if(S.screen==='quick')rQuick()};
   setTimeout(()=>{const e=$('#q-l-'+k);if(e){e.focus();const n=e.value.length;try{e.setSelectionRange(n,n)}catch(_){}}},80);
 }
 function qkLnSave(f){const k=f.dataset.key,v=String(S.links[k]||'').trim(),msg=has(v)?VAL[LINKS[k].v](v):'';const e=$('#fe-q-l-'+k);if(msg){if(e)e.textContent=msg;$('#q-l-'+k).focus();return}S.links[k]=v;closeModal()}
@@ -1413,6 +1420,15 @@ function qkValidMore(){
   if(bad){qkLnOpen(bad);setTimeout(()=>{const e=$('#fe-q-l-'+bad);if(e)e.textContent=VAL[LINKS[bad].v](S.links[bad])},90);return false}
   return true;
 }
+function fullPreview(st=S,intro){
+  document.querySelector('.fpv')?.remove();
+  const d=document.createElement('div');d.className='fpv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Preview of your page');
+  const run=()=>{const w=innerWidth,h=innerHeight;d.querySelector('.fpv-pg').innerHTML=renderPage(st,{edit:true,intro:intro??(premOn(st)&&st.prem.intro),fit:fitFor(st,w,h)})};
+  d.innerHTML=`<div class="fpv-pg"></div><button type="button" class="fpv-x" data-act="fpvclose" aria-label="Close preview">${I('x')}</button>`;
+  document.body.appendChild(d);document.documentElement.classList.add('fpv-on');run();
+  d.querySelector('.fpv-x').focus({preventScroll:true});
+}
+const fpvClose=()=>{const d=document.querySelector('.fpv');if(d){d.classList.add('out');setTimeout(()=>d.remove(),180)}document.documentElement.classList.remove('fpv-on')};
 function qkPreview(){const p=$('#qkPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true});const w=$('#qkWeb');if(w){w.innerHTML=webHTML(S,{edit:true});fitWeb()}const u=$('#qkUrl');if(u)u.textContent=url()}
 function qkInput(k){
   {const id=k==='catOther'?'q-other':k==='biz.name'?'q-name':k==='links.whatsapp'?'q-wa':k.startsWith('links.')?'q-l-'+k.slice(6):'';const e=id&&$('#fe-'+id);if(e)e.textContent=''}
