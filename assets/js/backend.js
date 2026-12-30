@@ -136,7 +136,9 @@
     reviews: {
       async list(pageId) { return db.load().reviews.filter(r => r.page_id === pageId) },
       async add(slug, r) { return db.tx(d => { const p = d.pages.find(x => x.slug === slug); if (!p) throw new Error('Page not found'); const row = { id: rid('r_'), page_id: p.id, stars: Math.max(1, Math.min(5, +r.stars || 5)), text: String(r.text).slice(0, 300), name: String(r.name || 'A customer').slice(0, 40), approved: false, created_at: now() }; d.reviews.unshift(row); demoNotify(d, p.owner, { title: 'New review waiting', body: `${row.name} gave you ${row.stars}★. Approve it to show it on your wall.`, icon: 'star' }, ['inapp']); return row }) },
-      async setApproved(id, v) { return db.tx(d => { const r = d.reviews.find(x => x.id === id); if (r) r.approved = v; return r }) }
+      async setApproved(id, v) { return db.tx(d => { const r = d.reviews.find(x => x.id === id); if (r) r.approved = v; return r }) },
+      async setHidden(id, v) { return db.tx(d => { const r = d.reviews.find(x => x.id === id); if (r) { r.hidden = v; if (v) r.approved = false } return r }) },
+      async remove(id) { return db.tx(d => { d.reviews = d.reviews.filter(x => x.id !== id); return true }) }
     },
     billing: {
       async get() { const u = need(); const d = db.load(); return { subscription: activeSub(d, u.id), payments: d.payments.filter(p => p.user_id === u.id) } },
@@ -286,7 +288,9 @@
     reviews: {
       async list(pageId) { return must(await sb.from('reviews').select('*').eq('page_id', pageId).order('created_at', { ascending: false })) },
       async add(slug, r) { return must(await sb.rpc('add_review', { p_slug: slug, p_stars: +r.stars || 5, p_text: String(r.text).slice(0, 300), p_name: String(r.name || 'A customer').slice(0, 40) })) },
-      async setApproved(id, v) { return must(await sb.from('reviews').update({ approved: v }).eq('id', id).select().single()) }
+      async setApproved(id, v) { return must(await sb.from('reviews').update({ approved: v }).eq('id', id).select().single()) },
+      async setHidden(id, v) { return must(await sb.from('reviews').update(v ? { hidden: true, approved: false } : { hidden: false }).eq('id', id).select().single()) },
+      async remove(id) { const r = await sb.from('reviews').delete().eq('id', id); if (r.error) throw r.error; return true }
     },
     billing: {
       async get() {

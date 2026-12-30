@@ -535,3 +535,33 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, col
 }
 @media (max-width: 370px) { .brand span, .brand { font-size: .92rem; } .header-cta .button.small { padding: 7px 10px; } }
 
+
+/* ===== landing: mobile menu, language, faster reveal, shorter mobile ===== */
+[data-reveal]{transition-duration:.45s}
+[data-reveal].pre{transform:translateY(16px)}
+[data-stagger] > *{transition-duration:.4s,.4s,.3s,.3s;transition-delay:calc(var(--i,0) * 45ms)}
+[data-stagger].pre > *{transform:translateY(12px)}
+.button.outline{background:transparent;border:1.5px solid #fc5d5c;color:#fc5d5c}
+.button.outline:hover{background:#fc5d5c14}
+.lang-btn,.menu-btn{display:inline-grid;place-items:center;min-height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line,#ffffff22);background:transparent;color:inherit;font:600 .85rem/1 inherit;cursor:pointer}
+.menu-btn{display:none;padding:0}
+.menu-btn svg{width:20px;height:20px}
+.mmenu{position:fixed;left:12px;right:12px;top:72px;z-index:60;border-radius:20px;padding:10px;background:var(--surface,#16121c);border:1px solid var(--line,#ffffff22);box-shadow:0 30px 60px -20px #000c}
+.mmenu nav{display:grid}
+.mmenu a,.mmenu button{display:block;width:100%;text-align:left;padding:15px 16px;border-radius:12px;font:600 1.05rem/1.2 inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer}
+.mmenu a:hover,.mmenu button:hover{background:#fc5d5c14}
+:root[data-ui="light"] .mmenu{background:#fff;border-color:#00000014}
+:root[data-ui="light"] .lang-btn,:root[data-ui="light"] .menu-btn{border-color:#00000018}
+@media (max-width:760px){
+  .menu-btn{display:inline-grid}
+  .hide-m{display:none!important}
+  .section{padding-top:56px}
+  .marquee.alt{display:none}
+  .client-copy .done{display:none}
+  .steps li p{display:none}
+  .hero{padding-bottom:12px}
+}
+@media (max-width:380px){.lang-btn{padding:0 8px;font-size:.8rem}.header-cta .button.small{padding:8px 11px}}
+
+@media (max-width:520px){.header-cta .lang-btn{display:none}}
+.brand{min-width:0}

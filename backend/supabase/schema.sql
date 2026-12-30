@@ -181,8 +181,10 @@ create table if not exists public.reviews (
   text       text not null check (char_length(text) between 5 and 300),
   name       text not null default 'A customer' check (char_length(name) <= 40),
   approved   boolean not null default false,
+  hidden     boolean not null default false,
   created_at timestamptz not null default now()
 );
+alter table public.reviews add column if not exists hidden boolean not null default false;
 create index if not exists rev_page_idx on public.reviews(page_id, created_at desc);
 
 create table if not exists public.notifications (
@@ -280,7 +282,7 @@ create policy wfb_rev_update on public.reviews for update
 create policy wfb_rev_delete on public.reviews for delete
   using (exists (select 1 from public.pages p where p.id = page_id and p.owner = auth.uid()));
 revoke update on public.reviews from anon, authenticated;
-grant update (approved) on public.reviews to authenticated;
+grant update (approved, hidden) on public.reviews to authenticated;
 
 -- notifications: read own, mark own as read
 create policy wfb_notif_select on public.notifications for select using (user_id = auth.uid());

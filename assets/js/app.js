@@ -8,7 +8,7 @@ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12
 ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 upi:'<rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/>',
 menu:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.5c-.8-.9-.8-1.8 0-2.5.8.7.8 1.6 0 2.5"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
 star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.5l-5.6 2.9 1.1-6.3L3 9.7l6.2-.9z"/>',
@@ -62,6 +62,7 @@ const G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43
 /* ---------- config ---------- */
 const CATS=[
  {id:'cafe',n:'Restaurant or café',i:'cup',links:['whatsapp','phone','menu','instagram','upi','email','website','youtube'],menu:'Menu',wa:'Order on WhatsApp',tag:'Filter coffee, dosas and evening snacks',tip:'WhatsApp gets the most taps for restaurants. Fill it first.',ai:['Filter coffee, crispy dosas and evening snacks','Fresh homestyle food, made with love every day','Your everyday café for coffee, bites and good company','Hot tiffin, strong coffee, happy mornings','Tasty food, fair prices, quick service']},
+ {id:'bakery',n:'Bakery or sweets',i:'cake',links:['whatsapp','phone','menu','instagram','upi','email','website','youtube'],menu:'Price list',wa:'Order on WhatsApp',tag:'Fresh cakes, puffs and sweets',tip:'Post your price list so customers can order cakes on WhatsApp.',ai:['Fresh cakes, puffs and sweets, baked every day','Custom birthday cakes, made to order','Your neighbourhood bakery since day one','Order cakes on WhatsApp, pick up fresh']},
  {id:'salon',n:'Salon or spa',i:'scis',links:['whatsapp','phone','menu','instagram','upi','email','website','youtube'],menu:'Price list',wa:'Book on WhatsApp',tag:'Hair, skin and bridal makeovers',tip:'A price list cuts down on "how much?" messages.',ai:['Hair, skin and bridal makeovers','Look good, feel better. Walk-ins welcome','Expert stylists, honest prices, happy clients','Your glow-up starts here','Relax, refresh and leave looking your best']},
  {id:'shop',n:'Shop or store',i:'bag',links:['whatsapp','phone','menu','instagram','upi','email','website','youtube'],menu:'Catalogue',wa:'Order on WhatsApp',tag:'Handpicked sarees and festive wear',tip:'Link your catalogue so customers can browse before they message.',ai:['Handpicked products at honest prices','Quality you can trust, delivered to your door','New arrivals every week','Shop the latest styles in one tap','Everything you need, all in one place']},
  {id:'service',n:'Service business',i:'tool',links:['whatsapp','phone','menu','email','website','instagram','upi','youtube'],menu:'Services',wa:'Book on WhatsApp',tag:'AC service and repairs, same day',tip:'Customers want to call fast. Keep your number filled.',ai:['Fast, reliable service at your doorstep','Trusted experts, same-day visits','Quality work, fair prices, always on time','Call us once, we take care of the rest','Certified technicians you can rely on']},
@@ -184,13 +185,13 @@ const FLOATS=[[7,11,26,.5,-12],[80,8,22,.7,10],[88,30,30,.6,-8],[4,38,20,.9,14],
 const TRANS=[['reveal','Soft fade'],['slide','Slide up'],['circle','Circle open'],['split','Split open'],['zoom','Zoom through'],['iris','Classic iris']];
 function introHTML(st){
   const a=st.colors.accent,P=st.prem||{},sc=SCENES[P.scene]||SCENES[st.cat]||SCENES[st.cat==="other"?"service":"cafe"]||SCENES.cafe,nm=(st.biz.name||'Your business').trim();
-  const len=nm.replace(/\s/g,'').length||1,step=Math.min(45,560/len);let k=0;
+  const len=nm.replace(/\s/g,'').length||1,step=Math.min(45,560/len)*.45;let k=0;
   const name=nm.split(/\s+/).map(w=>`<span class="w">${[...w].map(ch=>`<span class="c" style="--k:${k++}">${esc(ch)}</span>`).join('')}</span>`).join(' ');
   const logo=st.logo?`<img src="${st.logo}" alt="">`:esc(initials(st.biz.name));
   const dom=has(P.domain)?P.domain.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,''):url(st);
-  const fl=FLOATS.map((f,i)=>`<span class="cin-fl" style="--l:${f[0]}%;--t:${f[1]}%;--s:${f[2]}px;--d:${f[3]}s;--r:${f[4]}deg">${I(sc.m[i%sc.m.length])}</span>`).join('');
+  const fl=FLOATS.map((f,i)=>`<span class="cin-fl" style="--l:${f[0]}%;--t:${f[1]}%;--s:${f[2]}px;--d:${(f[3]*.45).toFixed(2)}s;--r:${f[4]}deg">${I(sc.m[i%sc.m.length])}</span>`).join('');
   const tr=TRANS.some(t=>t[0]===P.trans)?P.trans:'reveal';
-  return `<div class="pg-intro t-${tr}" data-act="skipintro" role="button" aria-label="Skip intro" style="--i1:${mix(a,'#ffffff',.72)};--i2:${mix(a,'#000000',.55)};--ic:${onC(a)};--st:${step}ms"><span class="cin-bar t"></span><span class="cin-bar b"></span><span class="cin-sweep"></span>${fl}<div class="cin-logo">${logo}</div><div class="cin-name">${name}</div><span class="cin-line"></span>${has(st.biz.tagline)?`<div class="cin-sub">${esc(st.biz.tagline)}</div>`:''}<svg class="cin-scene" viewBox="0 0 240 150" aria-hidden="true">${sc.p.map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${(.2+i*.13).toFixed(2)}s"/>`).join('')}</svg><span class="cin-dom">${esc(dom)}</span><span class="cin-skip">Tap to skip</span></div>`;
+  return `<div class="pg-intro t-${tr}" data-act="skipintro" role="button" aria-label="Skip intro" style="--i1:${mix(a,'#ffffff',.72)};--i2:${mix(a,'#000000',.55)};--ic:${onC(a)};--st:${step}ms"><span class="cin-bar t"></span><span class="cin-bar b"></span><span class="cin-sweep"></span>${fl}<div class="cin-logo">${logo}</div><div class="cin-name">${name}</div><span class="cin-line"></span>${has(st.biz.tagline)?`<div class="cin-sub">${esc(st.biz.tagline)}</div>`:''}<svg class="cin-scene" viewBox="0 0 240 150" aria-hidden="true">${sc.p.map((d,i)=>`<path d="${d}" pathLength="1" style="--d:${((.2+i*.13)*.45).toFixed(2)}s"/>`).join('')}</svg><span class="cin-dom">${esc(dom)}</span><span class="cin-skip">Tap to skip</span></div>`;
 }
 function orderOf(st){const c=catOf(st),d=['whatsapp','phone','maps',...c.links.filter(k=>k!=='whatsapp'&&k!=='phone')];const o=(st.order&&st.order.length?st.order:d).filter(k=>k==='maps'||LINKS[k]);d.forEach(k=>{if(!o.includes(k))o.push(k)});LKEYS.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
 const visKeys=st=>orderOf(st).filter(k=>k==='maps'?hasLoc(st):has(st.links[k]));
@@ -207,12 +208,14 @@ function renderPage(st,opt={}){
   const T=(k,cls,inner,extra='')=>opt.live?`<a class="${cls}" data-tap="${k}" href="${esc(hrefOf(st,k))}"${/^(tel|mailto|upi):/.test(hrefOf(st,k))?'':' target="_blank" rel="noopener"'}${extra}>${inner}</a>`:`<span class="${cls}"${extra}>${inner}</span>`;
   const bigH=fb.map((k,i)=>T(k,i===0?'pg-main'+(P&&P.shine?' shine':''):'pg-btn',`${I(iconOf(k))}<span>${esc(label(st,k))}</span>`)).join('');
   const canSave=has(st.links.phone)||has(st.links.whatsapp);
-  const icH=icons.map(k=>T(k,'pg-ic',I(iconOf(k)),` title="${esc(label(st,k))}" aria-label="${esc(label(st,k))}"`)).join('')+(canSave?`<span class="pg-ic" title="Save contact" aria-label="Save contact"${opt.live?' data-act="vcard" role="button" tabindex="0" style="cursor:pointer"':''}>${I('user')}</span>`:'');
+  const icH=icons.map(k=>T(k,'pg-ic',I(iconOf(k)),` title="${esc(label(st,k))}" aria-label="${esc(label(st,k))}"`)).join('');
+  const AB=(act,ic,t)=>opt.live?`<button type="button" class="pg-ab" data-act="${act}">${I(ic)}<span>${t}</span></button>`:`<span class="pg-ab">${I(ic)}<span>${t}</span></span>`;
+  const actH=(canSave?AB('vcard','user','Save contact'):'')+AB('wshare','share','Share');
   const rv=(st.reviews||[]).filter(r=>r.ok),avg=rv.length?(rv.reduce((s,r)=>s+r.stars,0)/rv.length).toFixed(1):0,area=shortAddr(st.loc.address);
   const chips=[oi?`<span class="pg-chip${oi.open?'':' cl'}"><i></i>${oi.open?'Open now':'Closed'} · ${oi.txt}</span>`:'',area?`<span class="pg-chip">${I('pin')}${esc(area)}</span>`:'',rv.length?`<span class="pg-chip">★ ${avg} · ${rv.length} review${rv.length>1?'s':''}</span>`:''].join('');
   const intro=opt.intro&&P&&P.intro?introHTML(st):'';
   const cls=`pg f-${st.look.font}${F.lvl>=2?' tight':''}${F.lvl>=3?' l3':''}${intro?' intro-on':''}`;
-  return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
+  return `<div class="${cls}" style="${style}">${bodyVid?`<video class="pg-vid" src="${P.video}" autoplay muted loop playsinline></video><div class="pg-vov" style="background:${ov}"></div>`:''}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}${hero}${logo}</div><div class="pg-b"><div class="pg-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</div>${has(st.biz.tagline)?`<div class="pg-tag">${esc(st.biz.tagline)}</div>`:''}${chips?`<div class="pg-chips">${chips}</div>`:''}${bigH?`<div class="pg-big">${bigH}</div>`:opt.edit?'<div class="pg-ghost">Your buttons show up here</div>':''}${icH?`<div class="pg-icons">${icH}</div>`:''}<div class="pg-acts">${actH}</div>${F.lvl===0&&rv.length?`<div class="pg-rc">“${esc(rv[0].text)}”<b>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</b></div>`:''}</div>${st.plan?'':opt.live?`<a class="pg-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz · make yours</a>`:`<div class="pg-made">${MARK}Made with WallForBizz</div>`}</div>`;
 }
 /* Desktop layout (laptop / big screens): info on the left, link tiles on the right, full-bleed background */
 const fmtMob=v=>{const d=mobDigits(v);return d.length===10?'+91 '+d.slice(0,5)+' '+d.slice(5):String(v||'')};
@@ -244,18 +247,22 @@ function renderWide(st,opt={}){
   const A=(act,cls,inner,lbl)=>opt.live?`<button type="button" class="${cls}" data-act="${act}" aria-label="${lbl}">${inner}</button>`:`<span class="${cls}">${inner}</span>`;
   const vis=visKeys(st),pill=(ic,t)=>`<b>${I(ic)}</b><span>${t}</span>`;
   const pills=[];
+  if(has(st.links.whatsapp))pills.push(L('whatsapp','pgw-pill',pill('wa',esc(label(st,'whatsapp')))));
   if(has(st.links.phone))pills.push(L('phone','pgw-pill',pill('phone','Call')));
-  if(has(st.links.whatsapp))pills.push(L('whatsapp','pgw-pill',pill('wa','WhatsApp')));
   if(has(st.links.phone)||has(st.links.whatsapp))pills.push(A('vcard','pgw-pill',pill('user','Save'),'Save contact'));
   pills.push(A('wshare','pgw-pill',pill('share','Share'),'Share this page'));
   if(pills.length)pills[0]=pills[0].replace('pgw-pill','pgw-pill on'+(P&&P.shine?' shine':''));
-  const tiles=vis.filter(k=>k!=='phone').map(k=>L(k,'pgw-tile',`<span class="pgw-ti">${I(iconOf(k))}</span><span class="pgw-tt"><b>${esc(label(st,k))}</b><small>${esc(wideSub(st,k))}</small></span>`)).join('');
+  const tiles=vis.filter(k=>k!=='phone'&&k!=='whatsapp'&&k!=='upi').map(k=>L(k,'pgw-tile',`<span class="pgw-ti">${I(iconOf(k))}</span><span class="pgw-tt"><b>${esc(label(st,k))}</b><small>${esc(wideSub(st,k))}</small></span>`)).join('');
   const quote=rv.length?`<div class="pgw-tile pgw-q"><span class="pgw-tt"><b>“${esc(rv[0].text)}”</b><small>${esc(rv[0].name)} · ${'★'.repeat(rv[0].stars)}</small></span></div>`:'';
   const link=opt.live?location.href.split('#review')[0]:'https://'+url(st);
   const qr=`<div class="pgw-qr"><div class="pgw-qrc">${link.length>1200?'<i class="qrwait"></i>':qrSvg(link)}</div><div><b>On your computer?</b><span>Scan with your phone camera to open and save this card.</span></div></div>`;
   const made=st.plan?'':opt.live?`<a class="pgw-made" href="${esc(baseURL())}" target="_blank" rel="noopener">${MARK}Made with WallForBizz</a>`:`<div class="pgw-made">${MARK}Made with WallForBizz</div>`;
   const intro=opt.intro&&P&&P.intro?introHTML(st):'';
-  const right=tiles||quote?`<div class="pgw-r"><div class="pgw-grid">${tiles}${quote}</div></div>`:opt.edit?`<div class="pgw-r"><div class="pgw-grid"><div class="pgw-tile pgw-ghost">Your links show up here</div></div></div>`:'';
+  const upiV=String(st.links.upi||'').trim(),upiH=has(upiV)?hrefOf(st,'upi'):'';
+  const upi=upiH?`<div class="pgw-upi"><div class="pgw-upiq">${qrSvg(upiH)}</div><div class="pgw-tt"><b>${I('upi')}${esc(label(st,'upi'))}</b><small>Scan with GPay, PhonePe or Paytm</small><span class="pgw-upiid">${esc(upiV)}</span>${opt.live?`<a class="pgw-upia" href="${esc(upiH)}">Pay on this device</a>`:''}</div></div>`:'';
+  const hasHrs=st.hours&&st.hours.on;
+  const info=(area||hasHrs)&&(vis.length<=4||!upi)?`<div class="pgw-info">${hasHrs&&oi?`<div><span class="pgw-ti">${I('clock')}</span><span class="pgw-tt"><b>${oi.open?'Open now':'Closed now'}</b><small>Today ${esc(oi.txt)}</small></span></div>`:''}${area?`<div><span class="pgw-ti">${I('pin')}</span><span class="pgw-tt"><b>${esc(area)}</b><small>${esc(st.loc.address||'')}</small></span></div>`:''}</div>`:'';
+  const right=tiles||quote||upi||info?`<div class="pgw-r"><div class="pgw-grid">${tiles}${quote}</div>${upi}${info}</div>`:opt.edit?`<div class="pgw-r"><div class="pgw-grid"><div class="pgw-tile pgw-ghost">Your links show up here</div></div></div>`:'';
   return `<div class="pg pgw f-${st.look.font}${intro?' intro-on':''}${right?'':' solo'}" style="${V.css};background:${glow}">${bg}${ov}${intro}${P&&has(P.offer)?`<div class="pg-offer">${I('spark')}${esc(P.offer)}</div>`:''}<div class="pgw-in"><div class="pgw-l"><div class="pgw-logo${st.logo?'':' ini'}">${logoIn}</div><h1 class="pgw-name">${esc(st.biz.name||(opt.edit?'Your business name':''))}</h1>${has(st.biz.tagline)?`<p class="pgw-tag">${esc(st.biz.tagline)}</p>`:''}${chips?`<div class="pgw-chips">${chips}</div>`:''}<div class="pgw-pills">${pills.join('')}</div>${qr}</div>${right}</div>${made}</div>`;
 }
 /* QR for the live page: the full link carries the logo and is too long for a QR, so use the short (no-logo) link */
@@ -265,6 +272,8 @@ const ROOT_ABS=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
 function fitWide(root){(root?[root]:$$('.pgw')).forEach(pg=>{const inn=pg.querySelector('.pgw-in');if(!inn)return;const cols=[...inn.children];cols.forEach(c=>c.style.zoom='');
   const cs=getComputedStyle(inn),avail=inn.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=Math.max(...cols.map(c=>c.scrollHeight));
   const z=need>avail?Math.max(.66,avail/need):1;if(z<1)cols.forEach(c=>c.style.zoom=z.toFixed(3));pg.classList.toggle('pgw-scroll',need*z>avail+2)})}
+/* the cinematic intro plays only the first time someone opens a card (per browser) */
+function firstVisit(st){const k='wfb-seen-'+(st.biz.slug||slugify(st.biz.name||'')||'card');try{if(localStorage.getItem(k))return false;localStorage.setItem(k,String(Date.now()))}catch(e){}return true}
 const isWide=()=>innerWidth>=900&&innerWidth>innerHeight*0.9;
 /* Fit the page on one phone screen: hide the review quote, tighten, then turn the last big buttons into icons */
 let MEAS=null;
@@ -315,6 +324,56 @@ async function unpackPage(code){
   return st;
 }
 const shareLink=async withLogo=>WFB.live?WFB.pageURL(S.biz.slug):ROOT+'view#p='+await packPage(withLogo);
+
+/* ---------- QR downloads: PNG, A5 poster (PDF) and print ---------- */
+async function qrLink(){if(WFB.live)return WFB.pageURL(S.biz.slug);if(!S.published)return 'https://'+url();try{return ROOT+'view#p='+await packPage(false,S,true)}catch(e){return 'https://'+url()}}
+function qrMatrix(t){const q=qrcode(0,t.length>300?'L':'M');q.addData(t);q.make();return q}
+function drawQR(x,q,X,Y,size){const n=q.getModuleCount(),c=size/n;x.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor(X+k*c),Math.floor(Y+r*c),Math.ceil(c),Math.ceil(c))}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function wrapText(x,t,maxW,maxLines){const w=String(t).split(/\s+/),lines=[];let cur='';for(const word of w){const tr=cur?cur+' '+word:word;if(x.measureText(tr).width>maxW&&cur){lines.push(cur);cur=word}else cur=tr}if(cur)lines.push(cur);if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]+='…'}return lines}
+async function posterCanvas(){
+  const link=await qrLink(),q=qrMatrix(link),W=1240,H=1748,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),a=S.colors.accent||'#e23d4b',dk=mix(a,'#000000',.28),fg=onC(dk);
+  try{await document.fonts.ready}catch(e){}
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,dk);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-90,140,260,0,7);x.fill();x.beginPath();x.arc(80,H-120,220,0,7);x.fill();x.globalAlpha=1;
+  x.fillStyle=fg;x.textAlign='center';x.font="800 92px 'Plus Jakarta Sans',system-ui,sans-serif";
+  const nl=wrapText(x,S.biz.name||'Your business',W-180,2);nl.forEach((l,i)=>x.fillText(l,W/2,210+i*104));
+  let y=210+nl.length*104;
+  if(has(S.biz.tagline)){x.globalAlpha=.88;x.font="500 42px 'Plus Jakarta Sans',system-ui,sans-serif";wrapText(x,S.biz.tagline,W-220,2).forEach((l,i)=>x.fillText(l,W/2,y+10+i*54));y+=10+54*Math.min(2,wrapText(x,S.biz.tagline,W-220,2).length);x.globalAlpha=1}
+  const qs=760,qx=(W-qs)/2,qy=Math.max(y+50,470);x.fillStyle='#fff';rr(x,qx-50,qy-50,qs+100,qs+100,56);x.fill();drawQR(x,q,qx,qy,qs);
+  y=qy+qs+130;x.fillStyle=fg;x.font="700 54px 'Plus Jakarta Sans',system-ui,sans-serif";x.fillText('Scan to '+(cat().id==='cafe'||cat().id==='bakery'?'see our menu and order':'contact us'),W/2,y);
+  x.font="800 48px 'Plus Jakarta Sans',system-ui,sans-serif";x.globalAlpha=.92;x.fillText(url(),W/2,y+80);x.globalAlpha=1;
+  if(!S.plan){x.globalAlpha=.7;x.font="600 30px 'Plus Jakarta Sans',system-ui,sans-serif";x.fillText('Made with WallForBizz',W/2,H-70);x.globalAlpha=1}
+  return c;
+}
+async function qrPNGCanvas(){const link=await qrLink(),q=qrMatrix(link),S2=1000,c=document.createElement('canvas');c.width=S2;c.height=S2+120;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);drawQR(x,q,80,80,S2-160);x.fillStyle='#111';x.textAlign='center';x.font="700 40px 'Plus Jakarta Sans',system-ui,sans-serif";x.fillText(S.biz.name||'',S2/2,S2+10);x.font="500 30px 'Plus Jakarta Sans',system-ui,sans-serif";x.fillStyle='#555';x.fillText(url(),S2/2,S2+60);return c}
+const fileBase=()=>slugify(S.biz.name||'wallforbizz')||'wallforbizz';
+function dl(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function pdfFromJPEG(jpg,wPt,hPt,pw,ph){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length};
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const obj=(n,body)=>{offs[n]=len;push(n+' 0 obj\n');if(Array.isArray(body))body.forEach(push);else push(body);push('\nendobj\n')};
+  const content=`q ${wPt} 0 0 ${hPt} 0 0 cm /Im0 Do Q`;
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  obj(4,[`<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`,jpg,'\nendstream']);
+  obj(5,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+  const x=len;push('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(n=>String(offs[n]).padStart(10,'0')+' 00000 n \n').join(''));
+  push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function qrDownload(kind,el){
+  const done=el?busy(el,'Preparing…'):()=>{};
+  try{
+    if(kind==='png'){const c=await qrPNGCanvas();c.toBlob(b=>{dl(b,fileBase()+'-qr.png');done();toast('QR downloaded','Saved as a PNG image.','check')},'image/png');return}
+    const c=await posterCanvas();
+    if(kind==='pdf'){const u=c.toDataURL('image/jpeg',.92),bin=atob(u.split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);dl(pdfFromJPEG(jpg,419.53,595.28,c.width,c.height),fileBase()+'-poster-A5.pdf');done();toast('Poster downloaded','A5 PDF, ready to print.','check');return}
+    if(kind==='print'){const u=c.toDataURL('image/png'),w=window.open('','_blank');if(!w){done();toast('Allow pop-ups to print','Or download the PDF instead.','x');return}
+      w.document.write(`<!doctype html><title>${esc(S.biz.name)} poster</title><style>@page{size:A5;margin:0}html,body{margin:0;background:#fff}img{display:block;width:148mm;height:210mm;margin:0 auto}@media screen{body{background:#333;padding:20px}img{width:min(148mm,90vw);height:auto;box-shadow:0 10px 40px #000a}}</style><img src="${u}" alt="Poster" onload="setTimeout(()=>print(),200)">`);w.document.close();done();return}
+  }catch(e){done();toast('Couldn’t make the file',errMsg(e),'x')}
+}
+const qrBtns=()=>`<div class="qrdl"><button class="btn sm soft" data-act="qrdl:png">${I('down')}QR (PNG)</button><button class="btn sm soft" data-act="qrdl:pdf">${I('down')}A5 poster (PDF)</button><button class="btn sm soft" data-act="qrdl:print">${I('print')}Print poster</button></div>`;
+const posterStyle=()=>{const a=S.colors.accent,dk=mix(a,'#000000',.28);return `background:linear-gradient(170deg,${a},${dk});color:${onC(dk)}`};
 async function fillLive(){
   if(!S.published)return;
   try{
@@ -332,7 +391,7 @@ async function openViewer(code){
     const st=await unpackPage(code);document.title=(st.biz.name||'WallForBizz')+' · WallForBizz';
     v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
     const draw=intro=>{const w=isWide();box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,fit:fitFor(st,box.clientWidth,box.clientHeight)});if(w){fitWide(box.firstElementChild);wideQR(box,st)}};
-    draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
+    draw(firstVisit(st));let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
     VIEW=st;
   }catch(e){v.innerHTML=`<div class="verr"><div style="width:44px">${MARK}</div><h2>This link didn’t open</h2><p style="color:#d3c0d9">It may have been cut off when it was copied. Ask for the link again.</p><a class="btn" href="${esc(baseURL())}">Make your own page</a></div>`}
 }
@@ -389,7 +448,8 @@ function extract(src){
 
 /* ---------- theme ---------- */
 const uiBtn=()=>`<button class="uib" data-act="ui" aria-label="Switch to ${S.ui==='dark'?'light':'dark'} theme" title="Switch to ${S.ui==='dark'?'light':'dark'} theme">${I(S.ui==='dark'?'sun':'moon')}</button>`;
-function applyUI(){document.documentElement.dataset.ui=S.ui;$$('.uislot').forEach(e=>e.innerHTML=uiBtn())}
+const langBtn=()=>`<button class="uib lng" data-act="lang:${S.lang==='ta'?'en':'ta'}" aria-label="${S.lang==='ta'?'View in English':'தமிழில் பார்க்க'}" title="${S.lang==='ta'?'English':'தமிழ்'}">${S.lang==='ta'?'EN':'த'}</button>`;
+function applyUI(){document.documentElement.dataset.ui=S.ui;$$('.uislot').forEach(e=>e.innerHTML=langBtn()+uiBtn())}
 
 /* ---------- screens ---------- */
 const SCREENS=['landing','signup','welcome','wizard','live','dash','quick'];
@@ -439,7 +499,7 @@ function rSignup(){
     <p class="note" style="text-align:center;margin-top:10px;font-size:12px">By continuing you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>`;
   }else{
     c.innerHTML=`<button class="link" data-act="otp-back" style="padding-left:0;text-decoration:none;display:inline-flex;gap:6px;align-items:center">${I('back')} Back</button><h2>Check your email</h2><p class="hint">We sent a ${N}-digit code to <b style="color:var(--ink)">${esc(S.user.email)}</b></p>
-    <form id="otpForm" novalidate><div class="otp otp${N}">${Array.from({length:N},(_,i)=>`<input id="otp${i}" inputmode="numeric" maxlength="1" autocomplete="${i?'off':'one-time-code'}" aria-label="Digit ${i+1}">`).join('')}</div>
+    <form id="otpForm" novalidate><div class="otp otp${N}">${Array.from({length:N},(_,i)=>`<input id="otp${i}" inputmode="numeric" maxlength="${i?1:N}" autocomplete="${i?'off':'one-time-code'}" aria-label="Digit ${i+1}">`).join('')}</div>
     ${WFB.live?'<p class="note">Didn’t get it? Check spam or promotions.</p>':`<p class="note">Demo mode: your code is <b style="color:var(--ink)" id="demoCode">${esc(S.demoCode||'')}</b> · <button class="link" data-act="outbox" style="padding:0">open demo inbox</button></p>`}<div class="err" id="otp-err"></div>
     <button class="btn wide" type="submit" style="margin-top:14px">Verify and continue</button></form>
     <button class="link" data-act="resend">Resend code</button>`;
@@ -465,7 +525,7 @@ function rWizard(){
   if(MAP){MAP.remove();MAP=null;MK=null}
   if(S.step===3)initSizes();
   const h=$('#wzHead');
-  h.innerHTML=`<div class="row"><button class="brand" data-act="${S.editing?'dash':'go:landing'}" aria-label="Exit">${MARK}<span class="stepnum">${S.editing?'Editing your page':'Step '+(S.step+1)+' of 6 · '+STEPS[S.step]}</span></button><div class="rt">${uiBtn()}${S.editing?`<button class="btn sm" data-act="save-edit">Done</button>`:`<button class="link" data-act="sample">Use a sample</button>`}</div></div>
+  h.innerHTML=`<div class="row"><button class="brand" data-act="${S.editing?'dash':'go:landing'}" aria-label="Exit">${MARK}<span class="stepnum">${S.editing?'Editing your page':'Step '+(S.step+1)+' of 6 · '+STEPS[S.step]}</span></button><div class="rt">${uiBtn()}${S.editing?`<button class="btn sm soft" data-act="save-edit">Done</button>`:`<button class="link" data-act="sample">Use a sample</button>`}</div></div>
   <div class="prog">${STEPS.map((s,i)=>{const can=S.editing||i<=S.maxStep;return `<button class="${i<S.step?'done':i===S.step?'cur':''}${can?' can':''}" ${can?`data-act="step:${i}"`:'tabindex="-1"'} aria-label="Step ${i+1}: ${s}"><i></i><span>${s}</span></button>`}).join('')}</div>`;
   $('#wzForm').innerHTML=stepHTML()+`<div class="fixbar">${S.step>0?`<button class="btn ghost" data-act="back">${I('back')}<span>Back</span></button>`:''}<span class="grow"></span><button class="btn" data-act="next">${S.step===5?(S.editing?'Save changes':'Publish my page'):'Continue'} ${I(S.step===5?'spark':'arrow')}</button></div>`;
   preview();slugMsg();
@@ -639,7 +699,7 @@ function rLive(){
   ${WFB.live?'':`<p class="note" style="margin:-6px 0 14px">Demo link: it carries your whole page so it opens on any phone. In live mode it will be <b>${esc(u)}</b>.</p>`}
   <div class="ogcard" id="ogCard" hidden><img alt="Link preview"><div><b>${esc(S.biz.name)}</b><small>${esc(S.biz.tagline||'')}</small><span>${esc(u)}</span></div></div>
   <div class="shares"><a href="${wa}" target="_blank" rel="noopener" data-wa-share>${I('wa')}WhatsApp</a><a href="#" target="_blank" rel="noopener" data-live-href>${I('eye')}Open page</a><button data-act="qr">${I('qr')}QR code</button></div>
-  <div class="next">${I('ig')}<div><b>Next: add it to your Instagram bio</b><p>Takes 30 seconds.</p></div><button class="btn sm" data-act="insta">Show me</button></div>
+  <div class="next soft">${I('ig')}<div><b>Next: add it to your Instagram bio</b><p>Takes 30 seconds.</p></div><button class="btn sm ghost" data-act="insta">Show me</button></div>
   <button class="btn wide ghost" data-act="dash" style="margin-top:14px">Go to dashboard ${I('arrow')}</button></div>
   <div class="livepv"><div class="phone">${phoneHTML(S,{intro:true})}</div></div>`;
   fillLive();
@@ -648,7 +708,8 @@ function rLive(){
 }
 
 /* dashboard */
-const NAV=[['home','Home','home'],['edit','Edit','edit'],['design','Design','palette'],['stats','Stats','chart'],['reviews','Reviews','star'],['share','Share','share']];
+const NAV=[['home','Home','home'],['card','My card','edit'],['stats','Stats','chart'],['reviews','Reviews','star'],['share','Share','share']];
+const tabFix=t=>t==='edit'||t==='design'?'card':t;
 function checks(){
   return [['page','Create your page',true,null],['logo','Add your logo',!!S.logo,'edit:1'],['links','Add 3 or more links',filled()>=3,'edit:2'],['loc','Add your location',hasLoc(S),'edit:0'],['insta','Put your link in your Instagram bio',S.check.insta,'insta'],['review','Get your first review',S.reviews.some(r=>r.ok),'tab:reviews'],['stats','Check your stats',S.check.stats,'tab:stats']];
 }
@@ -656,14 +717,16 @@ function rewardCheck(){if(checks().every(c=>c[2])&&!S.bonus&&!S.plan){S.bonus=tr
 function stats(){if(realOn())return realStats();const d=Math.max(0,S.day),arr=[];for(let i=6;i>=0;i--){const k=d-i;arr.push({k,v:k>0?VIS[Math.min(k,VIS.length-1)]+(k>13?k%5*3:0):0})}const tot=arr.reduce((s,a)=>s+a.v,0);return {arr,tot,wa:Math.round(tot*.27),call:Math.round(tot*.11),maps:Math.round(tot*.16),ig:Math.round(tot*.09),upi:Math.round(tot*.05)}}
 const avHTML=(cls='av')=>S.logo?`<span class="${cls}"><img src="${S.logo}" alt=""></span>`:`<span class="${cls}" style="background:${S.colors.accent};color:${onC(S.colors.accent)}">${esc(initials(S.biz.name))}</span>`;
 function rDash(){
+  S.tab=tabFix(S.tab);
   rewardCheck();
   const st=status(),l=left(),tn=S.tier==='premium'?'Premium':'Basic';
   const pill=st==='pro'?`<button class="pill pro" data-act="tab:plan" data-tour="trial">${I('crown')}${tn} · ${S.plan}</button>`:st==='trial'?`<button class="pill${l<=2?' warn':''}" data-act="tab:plan" data-tour="trial">${I('clock')}<span class="pl-l">Trial · ${l} day${l===1?'':'s'} left</span><span class="pl-s">${l}d</span></button>`:`<button class="pill warn" data-act="tab:plan" data-tour="trial">${I('lock')}${st==='grace'?'Trial ended':'Page paused'}</button>`;
-  $('#dash').innerHTML=`<nav class="dnav" aria-label="Dashboard"><span class="brand navbrand">${MARK}WallForBizz</span>${NAV.map(([id,n,i])=>`<button class="${S.tab===id?'on':''}" data-act="tab:${id}" data-tour="${id}" aria-current="${S.tab===id?'page':'false'}">${I(i)}<span>${n}</span></button>`).join('')}<button class="desk ${S.tab==='addons'?'on':''}" data-act="tab:addons">${I('gift')}<span>Add-ons</span></button><button class="desk ${S.tab==='plan'?'on':''}" data-act="tab:plan">${I('crown')}<span>Plan</span></button><button class="desk ${S.tab==='account'?'on':''}" data-act="tab:account">${I('user')}<span>Account</span></button><button class="desk" data-act="tour-start">${I('spark')}<span>Restart tour</span></button></nav>
-  <header class="dtop"><div class="dtl"><button class="avbtn" data-act="tab:account" aria-label="Account">${avHTML()}</button><div><b>${esc(S.biz.name||'Your page')}</b><small>${esc(url())}</small></div></div><div class="dtr"><button class="uib bell" data-act="bell" aria-label="Notifications">${I('bell')}${S.unread?`<i>${S.unread>9?'9+':S.unread}</i>`:''}</button>${uiBtn()}${pill}${st==='pro'&&S.tier==='premium'?'':`<button class="btn sm" data-act="${st==='pro'?'upgrade':'paywall'}">Upgrade</button>`}</div></header>
+  $('#dash').innerHTML=`<nav class="dnav" aria-label="Dashboard"><span class="brand navbrand">${MARK}WallForBizz</span>${NAV.map(([id,n,i])=>`<button class="${S.tab===id?'on':''}" data-act="tab:${id}" data-tour="${id}" aria-current="${S.tab===id?'page':'false'}">${I(i)}<span>${n}</span></button>`).join('')}<button class="desk ${S.tab==='addons'?'on':''}" data-act="tab:addons">${I('gift')}<span>Add-ons</span></button><button class="desk ${S.tab==='plan'?'on':''}" data-act="tab:plan">${I('crown')}<span>Plan</span></button><button class="desk ${S.tab==='account'?'on':''}" data-act="tab:account">${I('user')}<span>Account</span></button><button class="desk" data-act="tour-start">${I('spark')}<span>Restart tour</span></button><button class="mob${['addons','plan','account'].includes(S.tab)?' on':''}" data-act="more" data-tour="more">${I('menu')}<span>More</span></button></nav>
+  <header class="dtop"><div class="dtl"><button class="avbtn" data-act="tab:account" aria-label="Account">${avHTML()}</button><div><b>${esc(S.biz.name||'Your page')}</b><small>${esc(url())}</small></div></div><div class="dtr">${langBtn()}<button class="uib bell" data-act="bell" aria-label="Notifications">${I('bell')}${S.unread?`<i>${S.unread>9?'9+':S.unread}</i>`:''}</button>${uiBtn()}${pill}${st==='pro'&&S.tier==='premium'?'':`<button class="btn sm soft" data-act="${st==='pro'?'upgrade':'paywall'}">Upgrade</button>`}</div></header>
   <main class="dmain" id="dmain">${tabHTML()}</main>`;
   fillLive();
   if(S.tab==='stats'&&!S.check.stats){S.check.stats=true;save()}
+  try{if(localStorage.getItem('wfb-tourdone'))S.tourDone=true}catch(e){}
   if(!S.tourDone&&S.tab==='home'&&!$('#modal').innerHTML)setTimeout(tourIntro,650);
   dashRefresh();
   setTimeout(fitWeb,0);
@@ -678,7 +741,7 @@ function tabHTML(){
   const st=status(),u=url();
   if(S.tab==='home'){
     const ck=checks(),done=ck.filter(c=>c[2]).length,s=stats(),hr=new Date().getHours(),nm=S.user.name.trim().split(' ')[0];
-    const promo=S.tier==='premium'&&S.plan?'':`<div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="eic" style="width:48px;height:48px;border-radius:14px">${I('crown')}</span><div style="flex:1;min-width:180px"><b>${S.plan?'Get Premium':'You’re trying Premium'}</b><p class="note" style="font-size:14px">Video or photo background, cinematic intro, offer banner and a shiny button.</p></div><button class="btn sm ghost" data-act="${S.plan?'upgrade':'tab:design'}">${S.plan?'See Premium':'Open Design'}</button></div>`;
+    const promo=S.tier==='premium'&&S.plan?'':`<div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="eic" style="width:48px;height:48px;border-radius:14px">${I('crown')}</span><div style="flex:1;min-width:180px"><b>${S.plan?'Get Premium':'You’re trying Premium'}</b><p class="note" style="font-size:14px">Video or photo background, cinematic intro, offer banner and a shiny button.</p></div><button class="btn sm ghost" data-act="${S.plan?'upgrade':'tab:card'}">${S.plan?'See Premium':'Open Design'}</button></div>`;
     return `${banner()}<h1>Good ${hr<12?'morning':hr<17?'afternoon':'evening'}${nm?', '+esc(nm):''}</h1>
     <div class="g2"><div style="display:grid;gap:18px;align-content:start">
       <div class="box"><div class="lkcard">${avHTML()}<div class="meta"><b>${esc(S.biz.name)}</b><span>${esc(u)}</span></div></div>
@@ -692,11 +755,6 @@ function tabHTML(){
       ${S.bonus?`<div class="reward">${I('gift')}3 extra trial days added. Thanks for finishing setup.</div>`:S.plan?'':`<div class="reward">${I('gift')}Finish all 7 and get 3 extra trial days.</div>`}
     </div></div>`;
   }
-  if(S.tab==='edit'){
-    const r=[['user','About and location',S.biz.name+(hasLoc(S)?' · '+(shortAddr(S.loc.address)||'pin on map'):''),0],['palette','Logo and colours',S.logo?'Logo uploaded':'Using initials',1],['menu','Links and hours',filled()+' links'+(S.hours.on?' · hours on':''),2],['sliders','Layout',(()=>{const vk=visKeys(S);return vk.filter(k=>sizeOf(S,k,vk)==='big').length+' big · '+vk.filter(k=>sizeOf(S,k,vk)!=='big').length+' icons'})(),3],['img','Look and Premium',THEMES.find(t=>t[0]===S.look.theme)[1]+' theme'+(S.prem.bg!=='none'?' · '+S.prem.bg+' background':''),4]];
-    return `${banner()}<h1>Edit your page</h1><div class="g2"><div class="box"><div class="rows">${r.map(([i,t,s,n])=>`<button data-act="${n===4?'tab:design':'edit:'+n}"><span class="ri">${I(i)}</span><span><b>${t}</b><small>${esc(s)}</small></span><span class="go">${I('arrow')}</span></button>`).join('')}</div><p class="note" style="margin:10px 10px 0">Changes go live as soon as you save.</p></div>
-    <div style="display:grid;place-items:center"><div class="phone">${phoneHTML(S,{paused:st==='paused'})}</div></div></div>`;
-  }
   if(S.tab==='stats'){
     if(!hasStats())return `<h1>Stats</h1><div class="box empty"><span class="eic">${I('chart')}</span><h3>No visits yet</h3><p>Share your link and you’ll see visits and taps here, day by day.</p><div class="acts" style="justify-content:center"><button class="btn sm" data-act="copy">${I('copy')}Copy link</button><button class="btn sm soft" data-act="insta">${I('ig')}Add to Instagram</button></div>${WFB.live?'':'<p class="note">Tip: open your page in another tab to log a visit</p>'}</div>`;
     const s=stats(),mx=Math.max(1,...s.arr.map(a=>a.v)),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],today=new Date().getDay();
@@ -706,17 +764,17 @@ function tabHTML(){
     <div class="box"><h2>What people tap</h2><div class="hb">${taps.map(([n,v])=>`<div><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n)}</span><s><i style="width:${v/tm*100}%"></i></s><b>${v}</b></div>`).join('')}</div></div></div>${realOn()?'':'<p class="note">Demo: sample numbers. Real visits show once people open your link.</p>'}`;
   }
   if(S.tab==='reviews'){
-    const pend=S.reviews.filter(r=>!r.ok),live=S.reviews.filter(r=>r.ok),rl=reviewLink().replace(/^https?:\/\//,'');
-    const card=r=>`<div class="rev"><div class="stars">${'★'.repeat(r.stars)}<span style="color:var(--ln)">${'★'.repeat(5-r.stars)}</span></div><p>“${esc(r.text)}”</p><div class="who"><span>${esc(r.name)}</span>${r.ok?`<span style="display:flex;gap:8px;align-items:center"><span class="tag live">On your wall</span><button class="btn sm ghost" data-act="rev-hide:${r.id}">Hide</button></span>`:`<span style="display:flex;gap:8px;align-items:center"><span class="tag pend">Waiting</span><button class="btn sm" data-act="rev-ok:${r.id}">Show on wall</button></span>`}</div></div>`;
+    const pend=S.reviews.filter(r=>!r.ok&&!r.hidden),live=S.reviews.filter(r=>r.ok),hid=S.reviews.filter(r=>!r.ok&&r.hidden),rl=reviewLink().replace(/^https?:\/\//,'');
+    const card=r=>`<div class="rev"><div class="stars">${'★'.repeat(r.stars)}<span style="color:var(--ln)">${'★'.repeat(5-r.stars)}</span></div><p>“${esc(r.text)}”</p><div class="who"><span>${esc(r.name)}</span>${r.ok?`<span style="display:flex;gap:8px;align-items:center"><span class="tag live">On your wall</span><button class="btn sm ghost" data-act="rev-hide:${r.id}">Hide</button></span>`:`<span style="display:flex;gap:8px;align-items:center"><span class="tag pend">Waiting</span><button class="btn sm soft" data-act="rev-ok:${r.id}">Show on wall</button><button class="btn sm ghost" data-act="rev-hidew:${r.id}">Hide</button><button class="btn sm ghost danger" data-act="rev-del:${r.id}" aria-label="Delete review">Delete</button></span>`}</div></div>`;
     return `<h1>Review wall</h1><div class="box"><h2>Your review link</h2><p class="note" style="font-size:14px">Send it to happy customers or print it on your table QR. They don’t need to sign up.</p><div class="urlbox" style="margin:14px 0 0"><b>${esc(rl)}</b><button class="btn sm" data-act="copyrev">${I('copy')}Copy</button></div><div class="acts"><button class="btn sm soft" data-act="revform">${I('eye')}See what customers see</button></div></div>
-    ${S.reviews.length?`${pend.length?`<h2 style="font-size:20px">Waiting for you (${pend.length})</h2><div style="display:grid;gap:10px">${pend.map(card).join('')}</div>`:''}${live.length?`<h2 style="font-size:20px">On your wall (${live.length})</h2><div style="display:grid;gap:10px">${live.map(card).join('')}</div>`:''}`:`<div class="box empty"><span class="eic">${I('star')}</span><h3>Your wall is empty</h3><p>Send your review link to 3 happy customers. You choose which reviews show on your page.</p><button class="btn sm" data-act="revform">Try the review form</button></div>`}`;
+    ${S.reviews.length?`${pend.length?`<h2 style="font-size:20px">Waiting for you (${pend.length})</h2><div style="display:grid;gap:10px">${pend.map(card).join('')}</div>`:''}${live.length?`<h2 style="font-size:20px">On your wall (${live.length})</h2><div style="display:grid;gap:10px">${live.map(card).join('')}</div>`:''}${hid.length?`<h2 style="font-size:20px">Hidden (${hid.length})</h2><p class="note" style="margin-top:-8px">Only you can see these.</p><div style="display:grid;gap:10px">${hid.map(r=>`<div class="rev hid"><div class="stars">${'★'.repeat(r.stars)}<span style="color:var(--ln)">${'★'.repeat(5-r.stars)}</span></div><p>“${esc(r.text)}”</p><div class="who"><span>${esc(r.name)}</span><span style="display:flex;gap:8px;align-items:center"><button class="btn sm ghost" data-act="rev-unhide:${r.id}">Unhide</button><button class="btn sm ghost danger" data-act="rev-del:${r.id}">Delete</button></span></div></div>`).join('')}</div>`:''}`:`<div class="box empty"><span class="eic">${I('star')}</span><h3>Your wall is empty</h3><p>Send your review link to 3 happy customers. You choose which reviews show on your page.</p><button class="btn sm" data-act="revform">Try the review form</button></div>`}`;
   }
   if(S.tab==='share'){
     const a=S.colors.accent;
-    return `<h1>Share your page</h1><div class="g2"><div class="box"><div class="poster" style="background:${a};color:${onC(a)}"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+u)}</div><p>Scan to ${cat().id==='cafe'?'see our menu and order':'contact us'}</p><b style="font-size:14px">${esc(u)}</b></div><p class="note" style="text-align:center;margin-top:12px">Print this for your counter or table.</p></div>
+    return `<h1>Share your page</h1><div class="g2"><div class="box"><div class="poster" style="${posterStyle()}"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+u)}</div><p>Scan to ${cat().id==='cafe'||cat().id==='bakery'?'see our menu and order':'contact us'}</p><b style="font-size:14px">${esc(u)}</b></div>${qrBtns()}<p class="note" style="text-align:center;margin-top:10px">Print the A5 poster for your counter or table.</p></div>
     <div class="box"><h2>Your link</h2><div class="urlbox" style="margin:12px 0"><b data-live-text>${esc(u)}</b><button class="btn sm" data-act="copy">${I('copy')}Copy</button></div><div class="rows"><a href="https://wa.me/?text=${encodeURIComponent('Check out '+S.biz.name+': https://'+u)}" target="_blank" rel="noopener" data-wa-share><span class="ri">${I('wa')}</span><span><b>Share on WhatsApp</b><small>Send to contacts or post on your status</small></span></a><button data-act="insta"><span class="ri">${I('ig')}</span><span><b>Add to Instagram bio</b><small>Step-by-step guide</small></span><span class="go">${I('arrow')}</span></button><button data-act="view"><span class="ri">${I('eye')}</span><span><b>View your page</b><small>See it the way customers do</small></span><span class="go">${I('arrow')}</span></button></div></div></div>`;
   }
-  if(S.tab==='design')return designHTML();
+  if(S.tab==='card')return designHTML();
   if(S.tab==='account')return accountHTML();
   if(S.tab==='addons')return `<h1>Add-ons</h1><p class="hint" style="margin-top:-8px">Pick what you need and send it to us on WhatsApp. We’ll reply with a price.</p>${addonsHTML('dash')}`;
   /* plan */
@@ -802,7 +860,7 @@ function insta(){
 }
 function revForm(){
   modal(`<h2>How was your visit?</h2><p class="hint">This is what customers see when they open your review link.</p>
-  <div class="starin" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button class="${(S.rs||5)>=n?'on':''}" data-act="rs:${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div>
+  <div class="starin" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" class="${(S.rs||0)>=n?'on':''}" data-act="rs:${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><div class="fe" id="fe-rs"></div>
   <form id="revForm" style="display:grid;gap:12px" novalidate><label class="f">Your review<textarea id="rv-text" rows="3" maxlength="200" placeholder="What did you love?">The food was amazing and ordering on WhatsApp was so easy.</textarea></label><div class="fe" id="fe-rv-text"></div>
   <label class="f">Your name<input id="rv-name" value="Meena" maxlength="30"></label><button class="btn wide" type="submit">Post review</button></form><p class="note" style="margin-top:10px">Sample review filled in for this prototype.</p>`);
 }
@@ -825,9 +883,10 @@ function reminder(){
 }
 
 /* ---------- tour ---------- */
-const TOUR=[['home','Your home base','Your link, QR and next steps live here.'],['edit','Edit anytime','Change anything on your page. Updates go live instantly.'],['share','Share and print','Copy your link or print the QR for your counter.'],['stats','See who taps','Visits and taps on WhatsApp, Call and Maps, day by day.'],['reviews','Your review wall','Collect reviews from customers and show the best ones on your page.'],['trial','7 days free','You’re trying every Premium feature. Pick Basic or Premium anytime.']];
+const TOUR=[['home','Your home base','Your link, QR and next steps live here.'],['card','My card','Change your details, links, colours and intro here.'],['share','Share and print','Copy your link or print the QR for your counter.'],['stats','See who taps','Visits and taps on WhatsApp, Call and Maps, day by day.'],['reviews','Your review wall','Collect reviews from customers and show the best ones on your page.'],['trial','7 days free','You’re trying every Premium feature. Pick Basic or Premium anytime.']];
 let ti=-1;
 function tourIntro(){
+  try{if(localStorage.getItem('wfb-tourdone'))S.tourDone=true}catch(e){}
   if(S.tourDone||S.screen!=='dash'||$('#modal').innerHTML||ti!==-1)return;
   $('#tour').hidden=false;$('#spot').style.cssText='top:50%;left:50%;width:0;height:0;outline:0';
   const t=$('#tip');t.style.top='50%';t.style.left='50%';t.style.transform='translate(-50%,-50%)';
@@ -846,7 +905,7 @@ function tourStep(){
   let lf=r.left+r.width/2-tw/2;lf=Math.max(12,Math.min(innerWidth-tw-12,lf));
   t.style.top=top+'px';t.style.left=lf+'px';
 }
-function endTour(done){if(ti===-1&&!done)return;ti=-1;$('#tour').hidden=true;if(done){S.tourDone=true;save()}}
+function endTour(done){if(ti===-1&&!done)return;ti=-1;$('#tour').hidden=true;if(done){S.tourDone=true;try{localStorage.setItem('wfb-tourdone','1')}catch(e){}save()}}
 
 /* ---------- events ---------- */
 function act(a,el){
@@ -860,11 +919,14 @@ function act(a,el){
     case 'google':googleLogin();break;
     case 'ds-save':dsSave(el);break;
     case 'ds-undo':dsUndo();break;
-    case 'lang':S.lang=v;save();rQuick();break;
+    case 'lang':S.lang=v;save();if(window.WFBI18N)WFBI18N.set(v,false);if(S.screen==='quick'){rQuick();break}if(v==='en'){location.reload();break}applyUI();if(S.screen==='dash')rDash();break;
     case 'qk':S.qstep=+v;save();rQuick();scrollTo(0,0);break;
     case 'qkcat':if(v==='other'){S.cat='other';S.qother=true;save();rQuick();setTimeout(()=>{const o=$('#q-other');if(o){o.focus();o.scrollIntoView({block:'center',behavior:'smooth'})}},60);break}
       S.qother=false;qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
     case 'qkln':qkLnOpen(v);break;
+    case 'qktag':qkTagOpen();break;
+    case 'qktagrm':S.biz.tagline='';closeModal();break;
+    case 'qktagp':{const i=$('#q-tag');if(i){i.value=el.textContent;S.biz.tagline=el.textContent;S.qtagAuto=false;qkPreview()}break}
     case 'qklnrm':S.links[v]='';if(S.labels)delete S.labels[v];closeModal();break;
     case 'qkprev':fullPreview(S);break;
     case 'fpvclose':fpvClose();break;
@@ -922,15 +984,18 @@ function act(a,el){
     case 'copy':(S.published?shareLink(true):Promise.resolve('https://'+url())).then(copy);break;
     case 'vcard':if(VIEW)vcard(VIEW);break;
     case 'copyrev':copy(reviewLink());break;
-    case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="background:${a};color:${onC(a)};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div><button class="btn wide" style="margin-top:16px" data-act="copy">${I('copy')}Copy link</button><p class="note" style="text-align:center;margin-top:10px">Demo QR opens your page without the logo, to keep the code scannable.</p>`);fillLive();break}
+    case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="${posterStyle()};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div>${qrBtns()}<button class="btn wide soft" style="margin-top:12px" data-act="copy">${I('copy')}Copy link</button>${WFB.live?'':'<p class="note" style="text-align:center;margin-top:10px">Demo QR opens your page without the logo, to keep the code scannable.</p>'}`);fillLive();break}
     case 'insta':insta();break;
     case 'ao':{S.addons=aoSel();const i=S.addons.indexOf(v);if(i>-1)S.addons.splice(i,1);else S.addons.push(v);save();const m=$('#addonsMount');if(m)m.innerHTML=addonsHTML('page');else if(S.screen==='dash')rDash();break}
     case 'ao-send':aoModal();break;
     case 'insta-done':S.check.insta=true;closeModal();toast('Nice. Your bio is set','Customers can now tap your page from Instagram.','ig');if(S.screen==='dash')rDash();break;
     case 'view':if(innerWidth<900&&status()!=='paused'){fullPreview(S,true);break}modal(`<div class="phone">${phoneHTML(S,{paused:status()==='paused',intro:true})}</div>`,'phonewrap');break;
     case 'dash':S.tab=S.tab||'home';S.editing=false;go('dash');break;
-    case 'tab':S.tab=v;endTour();rDash();scrollTo(0,0);save();break;
-    case 'edit':S.editing=true;S.step=+v;S.maxStep=5;go('wizard');break;
+    case 'tab':{const w=tabFix(v);if(S.tab==='card'&&w!=='card'&&S.designDirty){askDesign(()=>act('tab:'+w));break}closeModal();S.tab=w;endTour();rDash();scrollTo(0,0);save();break}
+    case 'qrdl':qrDownload(v,el);break;
+    case 'more':modal(`<h2>More</h2><div class="rows morerows">${[['plan','crown','Plan','Trial, plans and payments'],['addons','gift','Add-ons','Domain, QR standee, logo and more'],['account','user','Account','Profile, alerts and your data']].map(([t,i,n,d])=>`<button data-act="tab:${t}"><span class="ri">${I(i)}</span><span><b>${n}</b><small>${d}</small></span><span class="go">${I('arrow')}</span></button>`).join('')}<button data-act="tour-start"><span class="ri">${I('spark')}</span><span><b>Restart tour</b><small>See the tips again</small></span><span class="go">${I('arrow')}</span></button></div>`);break;
+    case 'dsq':{const nx=window.__dsNext;window.__dsNext=null;if(v==='save'){dsSave(el).then(()=>{closeModal();nx&&nx()})}else{dsRevert().then(()=>{closeModal();nx&&nx()})}break}
+    case 'edit':if(S.designDirty){askDesign(()=>act('edit:'+v));break}S.editing=true;S.step=+v;S.maxStep=5;go('wizard');break;
     case 'paywall':endTour();S.pickTier=S.tier||S.pickTier||'premium';paywall();break;
     case 'upgrade':endTour();S.pickTier='premium';paywall();break;
     case 'tier':S.pickTier=v;paywall();break;
@@ -939,15 +1004,19 @@ function act(a,el){
     case 'pay':if(WFB.live){livePay(el);break}paywall('pay');break;
     case 'pm':S.pm=v;paywall('pay');break;
     case 'paid':demoPay(el);break;
-    case 'revform':S.rs=5;revForm();break;
-    case 'rs':S.rs=+v;$$('.starin button').forEach((b,i)=>b.classList.toggle('on',i<S.rs));break;
+    case 'revform':S.rs=0;revForm();break;
+    case 'rs':S.rs=+v;$$('.starin button').forEach((b,i)=>{b.classList.toggle('on',i<S.rs);b.setAttribute('aria-checked',String(i+1===S.rs))});{const e=$('#fe-rs');if(e)e.textContent=''}break;
     case 'rev-ok':{const r=S.reviews.find(x=>x.id==v);if(r){r.ok=true;WFB.reviews.setApproved(r.id,true).catch(e=>toast('Couldn’t save',e.message,'x'))}rDash();save();break}
+    case 'rev-hidew':{const r=S.reviews.find(x=>x.id==v);if(r){r.hidden=true;r.ok=false;WFB.reviews.setHidden(r.id,true).catch(e=>toast('Couldn’t save',errMsg(e),'x'))}rDash();save();toast('Review hidden','It won’t show on your page. Find it under Hidden.','check');break}
+    case 'rev-unhide':{const r=S.reviews.find(x=>x.id==v);if(r){r.hidden=false;WFB.reviews.setHidden(r.id,false).catch(e=>toast('Couldn’t save',errMsg(e),'x'))}rDash();save();break}
+    case 'rev-del':modal(`<h2>Delete this review?</h2><p class="hint">It will be removed for good. This can’t be undone.</p><div class="acts" style="margin-top:16px"><button class="btn soft" data-act="close">Keep it</button><button class="btn danger" data-act="rev-delok:${v}">Delete</button></div>`);break;
+    case 'rev-delok':{S.reviews=S.reviews.filter(x=>x.id!=v);WFB.reviews.remove(v).catch(e=>toast('Couldn’t delete',errMsg(e),'x'));closeModal();rDash();save();toast('Review deleted','','check');break}
     case 'rev-hide':{const r=S.reviews.find(x=>x.id==v);if(r){r.ok=false;WFB.reviews.setApproved(r.id,false).catch(e=>toast('Couldn’t save',e.message,'x'))}rDash();save();break}
     case 'demo':demo();break;
     case 'dd':S.day++;demo();reminder();if(S.screen==='dash')rDash();save();break;
     case 'dset':S.day=+v;closeModal();if(PAGE!=='dash'){S.remind=true;demoEnsure(true).then(()=>go('dash'));break}rDash();reminder();save();break;
-    case 'dtour':S.tourDone=false;closeModal();if(PAGE!=='dash'){S.tab='home';demoEnsure(true).then(()=>go('dash'))}else{S.tab='home';rDash()}break;
-    case 'tour-start':S.tourDone=false;S.tab='home';rDash();break;
+    case 'dtour':S.tourDone=false;try{localStorage.removeItem('wfb-tourdone')}catch(e){}closeModal();if(PAGE!=='dash'){S.tab='home';demoEnsure(true).then(()=>go('dash'))}else{S.tab='home';rDash()}break;
+    case 'tour-start':S.tourDone=false;try{localStorage.removeItem('wfb-tourdone')}catch(e){}S.tab='home';rDash();break;
     case 'dplan':WFB.billing.endNow().then(syncAccount).then(()=>{closeModal();if(S.screen==='dash')rDash()});break;
     case 'dsample':fillSample();closeModal();show();break;
     case 'dreset':try{localStorage.removeItem('wfb-v4')}catch(e){}WFB.admin.resetDemo();{const ui=S.ui;S=def();S.ui=ui}go('landing');break;
@@ -957,7 +1026,7 @@ function act(a,el){
     case 'tour-skip':endTour(true);break;
   }
 }
-function initSizes(){if(S.sizedOnce)return;const vis=visKeys(S);S.size=S.size||{};vis.forEach(k=>{S.size[k]=sizeOf(S,k,vis)});S.sizedOnce=true}
+function initSizes(){if(S.sizedOnce)return;const vis=visKeys(S);S.size=S.size||{};const snap=vis.map(k=>[k,sizeOf(S,k,vis)]);snap.forEach(([k,z])=>{S.size[k]=z});S.sizedOnce=true}
 function fillSample(){
   const s=JSON.parse(JSON.stringify(SAMPLE));
   Object.assign(S,{cat:S.cat||s.cat,biz:s.biz,loc:s.loc,logo:s.logo,palette:[],colors:s.colors,links:s.links,labels:{...s.labels},hours:s.hours,look:s.look,prem:s.prem,order:s.order,size:s.size,sizedOnce:true,slugTouched:true});
@@ -977,10 +1046,13 @@ document.addEventListener('focusout',e=>{
   if(/^(su-|wel-|f-name|f-mlink|l-|lb-|p-dom)/.test(t.id)&&has(t.value)){S.touched[t.id]=1;showErr(t.id)}
   if(/^(su-name|su-email|wel-name|f-name)$/.test(t.id)){S.touched[t.id]=1;showErr(t.id)}
 });
+function otpFill(d,from=0){const N=OTPN();d=String(d).replace(/\D/g,'');if(d.length>=N)from=0;for(let i=0;i<N;i++){const e=$('#otp'+i);if(!e)continue;if(i>=from&&d[i-from]!==undefined)e.value=d[i-from];}
+  const all=Array.from({length:N},(_,i)=>($('#otp'+i)||{}).value||'').join('');const nx=$('#otp'+Math.min(N-1,from+d.length));if(nx)nx.focus();if(all.length===N&&/^\d+$/.test(all))$('#otpForm').requestSubmit()}
+document.addEventListener('paste',e=>{const t=e.target;if(t&&t.id&&/^otp\d$/.test(t.id)){const d=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'');if(d.length>1){e.preventDefault();otpFill(d,+t.id.slice(3))}}});
 document.addEventListener('input',e=>{
   const t=e.target,k=t.dataset.k;
   if(t.hasAttribute&&t.hasAttribute('data-ao')){aoUpdate();return}
-  if(t.id&&t.id.startsWith('otp')){t.value=t.value.replace(/\D/g,'').slice(-1);if(t.value){const n=$('#otp'+(+t.id.slice(3)+1));n?n.focus():$('#otpForm').requestSubmit()}return}
+  if(t.id&&/^otp\d$/.test(t.id)){const d=t.value.replace(/\D/g,'');if(d.length>1){otpFill(d,+t.id.slice(3));return}t.value=d.slice(-1);if(t.value){const n=$('#otp'+(+t.id.slice(3)+1));n?n.focus():$('#otpForm').requestSubmit()}return}
   if(!k)return;
   let v=t.value;
   if(k==='biz.slug'){v=slugify(v);t.value=v;S.slugTouched=true}
@@ -993,7 +1065,7 @@ document.addEventListener('input',e=>{
   if(t.id&&S.touched[t.id])showErr(t.id);
   if(S.screen==='wizard'){preview();if(k.startsWith('biz.')||k.startsWith('loc.'))slugMsg()}
   if(S.screen==='quick')qkInput(k);
-  if(S.screen==='dash'&&S.tab==='design'){preview();dsDirty()}
+  if(S.screen==='dash'&&S.tab==='card'&&t.closest&&t.closest('.dsform')){preview();dsDirty()}
   save();
 });
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='qkMore'){S.qmore=e.target.open;save()}},true);
@@ -1018,10 +1090,11 @@ document.addEventListener('submit',e=>{
   if(f.id==='gDemo'){googleDemo(f)}
   if(f.id==='qkForm0'){qkNext0(f)}
   if(f.id==='qkLnForm'){qkLnSave(f)}
+  if(f.id==='qkTagForm'){S.biz.tagline=($('#q-tag').value||'').trim();closeModal()}
   if(f.id==='qkFormO'){const L=qL(),v=($('#q-other').value||'').trim();if(v.length<3){$('#fe-q-other').textContent=L.oErr;$('#q-other').focus();return}S.catOther=v;S.qtagAuto=S.qtagAuto||!has(S.biz.tagline);qkApplyCat('other');S.qother=false;S.qstep=2;save();rQuick();scrollTo(0,0)}
   if(f.id==='profForm'){saveProfile(f)}
   if(f.id==='custRev'){custReviewSubmit(f)}
-  if(f.id==='revForm'){const tx=$('#rv-text').value.trim(),nm=$('#rv-name').value.trim()||'A customer';if(tx.length<5){$('#fe-rv-text').textContent='Write at least a few words.';return}WFB.reviews.add(S.biz.slug,{stars:S.rs||5,text:tx,name:nm}).then(r=>{S.reviews.unshift({id:r.id,stars:r.stars,text:r.text,name:r.name,ok:false});closeModal();toast('New review waiting','Approve it to show it on your wall.','star');S.tab='reviews';if(S.screen==='dash')rDash();save()}).catch(e=>toast('Couldn’t post the review',e.message,'x'))}
+  if(f.id==='revForm'){if(!S.rs){$('#fe-rs').textContent='Tap the stars to give a rating.';return}const tx=$('#rv-text').value.trim(),nm=$('#rv-name').value.trim()||'A customer';if(tx.length<5){$('#fe-rv-text').textContent='Write at least a few words.';return}WFB.reviews.add(S.biz.slug,{stars:S.rs,text:tx,name:nm}).then(r=>{S.reviews.unshift({id:r.id,stars:r.stars,text:r.text,name:r.name,ok:false});closeModal();toast('New review waiting','Approve it to show it on your wall.','star');S.tab='reviews';if(S.screen==='dash')rDash();save()}).catch(e=>toast('Couldn’t post the review',e.message,'x'))}
 });
 addEventListener('resize',()=>{if(ti>=0)tourStep()});
 
@@ -1148,12 +1221,13 @@ async function publish(el){
   }catch(e){done();toast('Couldn’t publish',errMsg(e),'x')}
 }
 async function saveEdit(el){
+  if(S.designDirty)return askDesign(()=>saveEdit(el),true);
   const done=busy(el,'Saving…');
   try{
     const og=await makeOG(S).catch(()=>'');
     const pg=await WFB.pages.save(pageData(),{og,video:VIDEO_FILE});
     if(WFB.live&&pg.data)applyPage(S,pg.data);
-    S.editing=false;S.tab='edit';go('dash',{t:'Changes saved',b:'Your page is updated.',i:'check'});
+    S.editing=false;S.tab='card';go('dash',{t:'Changes saved',b:'Your page is updated.',i:'check'});
   }catch(e){done();toast('Couldn’t save',errMsg(e),'x')}
 }
 /* Link preview image (1200×630) made in the browser on every publish/save.
@@ -1172,7 +1246,7 @@ function makeOG(st){return new Promise(res=>{
     const nm=st.biz.name||'Your business';fit(nm,76,W-tx-70,700);x.fillText(nm,tx,H/2-30);
     if(has(st.biz.tagline)){x.globalAlpha=.85;fit(st.biz.tagline,34,W-tx-70,400);x.fillText(st.biz.tagline,tx,H/2+28);x.globalAlpha=1}
     const area=shortAddr(st.loc.address);
-    const chips=['WhatsApp','Call','Directions'].concat(area?[area]:[]).slice(0,4);let cxp=tx;x.font='600 24px Outfit, system-ui, sans-serif';
+    const chips=[has(st.links.whatsapp)?'WhatsApp':'',has(st.links.phone)?'Call':'',hasLoc(st)?'Directions':''].filter(Boolean).concat(area?[area]:[]).slice(0,4);let cxp=tx;x.font='600 24px Outfit, system-ui, sans-serif';
     chips.forEach(t=>{const w=x.measureText(t).width+36;x.fillStyle='rgba(255,255,255,.16)';x.beginPath();x.roundRect?x.roundRect(cxp,H/2+64,w,46,23):x.rect(cxp,H/2+64,w,46);x.fill();x.fillStyle='#fff';x.fillText(t,cxp+18,H/2+95);cxp+=w+12});
     x.globalAlpha=.75;x.font='500 26px Outfit, system-ui, sans-serif';x.fillText(url(st),tx,H-60);x.globalAlpha=1;
     res(c.toDataURL('image/jpeg',.82));
@@ -1193,7 +1267,7 @@ async function dashRefresh(force){
   try{
     const [st,rv]=await Promise.all([WFB.events.stats(S.pageId,7),WFB.reviews.list(S.pageId)]);
     const before=JSON.stringify([S.real,S.reviews]);
-    S.real=st;S.reviews=(rv||[]).map(r=>({id:r.id,stars:r.stars,text:r.text,name:r.name,ok:!!r.approved}));
+    S.real=st;S.reviews=(rv||[]).map(r=>({id:r.id,stars:r.stars,text:r.text,name:r.name,ok:!!r.approved,hidden:!!r.hidden}));
     if(JSON.stringify([S.real,S.reviews])!==before&&S.screen==='dash'&&['home','stats','reviews'].includes(S.tab)&&!$('#modal').innerHTML){const m=$('#dmain');if(m){m.innerHTML=tabHTML();fillLive()}}
     save();
   }catch(e){console.warn('[dash]',e)}
@@ -1248,7 +1322,7 @@ function accountHTML(){
   <div class="box"><h2>Profile</h2><form id="profForm" style="display:grid;gap:12px;margin-top:12px" novalidate>
     <label class="f">Your name<input id="pf-name" value="${esc(p.name||S.user.name)}" maxlength="40" autocomplete="name"></label>
     <label class="f">Email<input value="${esc(S.user.email)}" disabled></label>
-    <label class="f"><span>WhatsApp number <span class="opt">for alerts</span></span><input id="pf-phone" inputmode="tel" value="${esc(p.phone||'')}" placeholder="98765 43210" maxlength="14"></label><div class="fe" id="fe-pf-phone"></div>
+    <label class="f"><span>WhatsApp number <span class="opt">for alerts</span></span><input id="pf-phone" inputmode="tel" value="${esc(p.phone||S.links.whatsapp||'')}" placeholder="98765 43210" maxlength="14"></label><div class="fe" id="fe-pf-phone"></div>
     <label class="sw"><input type="checkbox" id="pf-em" ${p.notify_email!==false?'checked':''}><span></span>Email me about trial, payments and reviews</label>
     <label class="sw"><input type="checkbox" id="pf-wa" ${p.notify_whatsapp?'checked':''}><span></span>Send important alerts on WhatsApp</label>
     <button class="btn sm" type="submit" style="justify-self:start">Save</button></form></div>
@@ -1310,23 +1384,24 @@ async function startViewer(){
   const v=document.createElement('div');v.id='viewer';document.body.appendChild(v);v.innerHTML='<div class="vbox"></div>';const box=v.firstChild;
   const paused=row.status==='paused';
   const draw=intro=>{const w=isWide()&&!paused;box.classList.toggle('wide',w);box.innerHTML=w?renderWide(st,{live:true,intro}):renderPage(st,{live:true,intro,paused,fit:paused?null:fitFor(st,box.clientWidth,box.clientHeight)});if(w){fitWide(box.firstElementChild);wideQR(box,st)}};
-  draw(true);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
+  draw(firstVisit(st));let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(false),200)});
   VIEW=st;
   if(!paused){WFB.events.track(row.id,'view');v.addEventListener('click',e=>{const a=e.target.closest('[data-tap]');if(a)WFB.events.track(row.id,'tap',a.dataset.tap)},true)}
   if(location.hash==='#review')setTimeout(custReview,600);
 }
 function viewerError(h,p){const v=document.createElement('div');v.id='viewer';document.body.appendChild(v);v.innerHTML=`<div class="verr"><div style="width:44px">${MARK}</div><h2>${esc(h)}</h2><p style="color:#d3c0d9">${esc(p)}</p><a class="btn" href="${esc(baseURL())}">Make your own page</a></div>`}
 function custReview(){
-  if(!VIEWROW)return;S.rs=5;
+  if(!VIEWROW)return;S.rs=0;
   modal(`<h2>How was your visit?</h2><p class="hint">Your review for <b style="color:var(--ink)">${esc(VIEW.biz.name)}</b>. The owner approves reviews before they show.</p>
-  <div class="starin" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button class="on" data-act="rs:${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div>
+  <div class="starin" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" data-act="rs:${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><div class="fe" id="fe-rs"></div>
   <form id="custRev" style="display:grid;gap:12px" novalidate><label class="f">Your review<textarea id="cr-text" rows="3" maxlength="300" placeholder="What did you love?"></textarea></label><div class="fe" id="fe-cr-text"></div>
   <label class="f">Your name<input id="cr-name" maxlength="40" placeholder="e.g. Meena"></label><button class="btn wide" type="submit">Post review</button></form>`);
 }
 async function custReviewSubmit(f){
+  if(!S.rs){$('#fe-rs').textContent='Tap the stars to give a rating.';return}
   const tx=$('#cr-text').value.trim();if(tx.length<5){$('#fe-cr-text').textContent='Write at least a few words.';return}
   const done=busy(f.querySelector('button'),'Posting…');
-  try{await WFB.reviews.add(VIEWROW.slug,{stars:S.rs||5,text:tx,name:$('#cr-name').value.trim()||'A customer'});closeModal();history.replaceState(null,'',location.pathname+location.search);toast('Thank you!','Your review was sent to the owner.','star')}catch(e){done();$('#fe-cr-text').textContent=errMsg(e)}
+  try{await WFB.reviews.add(VIEWROW.slug,{stars:S.rs,text:tx,name:$('#cr-name').value.trim()||'A customer'});closeModal();history.replaceState(null,'',location.pathname+location.search);toast('Thank you!','Your review was sent to the owner.','star')}catch(e){done();$('#fe-cr-text').textContent=errMsg(e)}
 }
 
 /* =====================================================================
@@ -1338,11 +1413,11 @@ const QL={
   t0:'Let’s make your card',s0:'Just 2 things to start. It takes a minute.',name:'Shop or business name',namePh:'e.g. Sri Murugan Stores',wa:'WhatsApp number',call:'Customers can call this number too',link:'Your link:',
   dfyT:'Too busy?',dfyB:'Send your details on WhatsApp. We’ll make the card for you.',
   t1:'What do you do?',s1:'Tap one. We’ll set the right buttons for you.',
-  cats:{cafe:'Restaurant or café',salon:'Salon or spa',shop:'Shop or store',service:'Service',freelancer:'Freelancer',creator:'Creator',other:'Others'},
+  cats:{cafe:'Restaurant or café',bakery:'Bakery',salon:'Salon or spa',shop:'Shop or store',service:'Service',freelancer:'Freelancer',creator:'Creator',other:'Others'},
   oT:'What do you do? In one line',oPh:'e.g. Wedding photographer, Tuition classes',oErr:'Tell us what you do in one line.',prev:'Preview',
   t2:'Make it yours',s2:'All optional. Skip anything you don’t have.',logo:'Add your logo',logoChange:'Change logo',logoH:'We’ll match your card colours to it',
-  loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Publish my card',
-  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',ltH:'Tap a card to add',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram',other:'Others'},lbl:'Button name',lblH:'This is what customers see on your page',lnk:'Link',othPh:'e.g. Book a table, Our catalogue',add:'Add',save:'Save',rm:'Remove',
+  loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Save and publish',pubH:'We’ll email you a 6-digit code to save your card.',
+  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',ltH:'Tap a card to add',tg:'Add a tagline',tgOn:'Tagline',tgH:'One line about you. Optional.',tgPick:'Or pick one',tgPh:'e.g. Fresh cakes, made to order',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram',other:'Others'},lbl:'Button name',lblH:'This is what customers see on your page',lnk:'Link',othPh:'e.g. Book a table, Our catalogue',add:'Add',save:'Save',rm:'Remove',
   ln:{phone:'Call number',email:'Email',upi:'UPI ID (for payments)',website:'Website',youtube:'YouTube'},
   menuL:{Menu:'Menu link',"Price list":'Price list link',Catalogue:'Catalogue link',Services:'Services link',Portfolio:'Portfolio link','Latest video':'Latest video link'},
   errName:'Enter your shop name.',errWa:'Enter a 10-digit WhatsApp number.',locErr:'Couldn’t get your location. You can add it later in the full builder.'},
@@ -1350,11 +1425,11 @@ const QL={
   t0:'உங்கள் கார்டை உருவாக்குவோம்',s0:'தொடங்க 2 விவரங்கள் போதும். ஒரு நிமிடம் தான்.',name:'கடை / தொழில் பெயர்',namePh:'எ.கா. ஸ்ரீ முருகன் ஸ்டோர்ஸ்',wa:'வாட்ஸ்அப் எண்',call:'இதே எண்ணில் வாடிக்கையாளர்கள் அழைக்கலாம்',link:'உங்கள் லிங்க்:',
   dfyT:'நேரமில்லையா?',dfyB:'விவரங்களை வாட்ஸ்அப்பில் அனுப்புங்கள். நாங்களே கார்டு செய்து தருகிறோம்.',
   t1:'நீங்கள் என்ன செய்கிறீர்கள்?',s1:'ஒன்றைத் தட்டுங்கள். சரியான பட்டன்களை நாங்களே அமைப்போம்.',
-  cats:{cafe:'உணவகம் / கஃபே',salon:'சலூன் / ஸ்பா',shop:'கடை / ஸ்டோர்',service:'சேவை',freelancer:'ஃப்ரீலான்சர்',creator:'கிரியேட்டர்',other:'மற்றவை'},
+  cats:{cafe:'உணவகம் / கஃபே',bakery:'பேக்கரி',salon:'சலூன் / ஸ்பா',shop:'கடை / ஸ்டோர்',service:'சேவை',freelancer:'ஃப்ரீலான்சர்',creator:'கிரியேட்டர்',other:'மற்றவை'},
   oT:'நீங்கள் என்ன செய்கிறீர்கள்? ஒரு வரியில்',oPh:'எ.கா. திருமண புகைப்படக்காரர், டியூஷன் வகுப்புகள்',oErr:'நீங்கள் செய்வதை ஒரு வரியில் சொல்லுங்கள்.',prev:'முன்னோட்டம்',
   t2:'உங்கள் ஸ்டைல்',s2:'எல்லாம் விருப்பம் தான். இல்லாததை விட்டுவிடுங்கள்.',logo:'லோகோ சேர்க்க',logoChange:'லோகோ மாற்ற',logoH:'அதற்கு ஏற்ற நிறம் தானாக வரும்',
-  loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'கார்டை வெளியிடு',
-  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா',other:'மற்றவை'},lbl:'பட்டன் பெயர்',lblH:'உங்கள் பக்கத்தில் வாடிக்கையாளர்கள் பார்ப்பது இது',lnk:'லிங்க்',othPh:'எ.கா. டேபிள் புக் செய்ய, எங்கள் கேட்டலாக்',add:'சேர்',save:'சேமி',rm:'நீக்கு',
+  loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'சேமித்து வெளியிடு',pubH:'கார்டைச் சேமிக்க உங்கள் மின்னஞ்சலுக்கு 6 இலக்கக் குறியீடு அனுப்புவோம்.',
+  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',tg:'டேக்லைன் சேர்க்க',tgOn:'டேக்லைன்',tgH:'உங்களைப் பற்றி ஒரு வரி. விருப்பம்.',tgPick:'அல்லது ஒன்றைத் தேர்வு செய்யுங்கள்',tgPh:'எ.கா. ஆர்டரின் பேரில் புதிய கேக்குகள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா',other:'மற்றவை'},lbl:'பட்டன் பெயர்',lblH:'உங்கள் பக்கத்தில் வாடிக்கையாளர்கள் பார்ப்பது இது',lnk:'லிங்க்',othPh:'எ.கா. டேபிள் புக் செய்ய, எங்கள் கேட்டலாக்',add:'சேர்',save:'சேமி',rm:'நீக்கு',
   ln:{phone:'அழைப்பு எண்',email:'மின்னஞ்சல்',upi:'UPI ஐடி (பணம் பெற)',website:'இணையதளம்',youtube:'யூடியூப்'},
   menuL:{Menu:'மெனு லிங்க்',"Price list":'விலைப்பட்டியல் லிங்க்',Catalogue:'கேட்டலாக் லிங்க்',Services:'சேவைகள் லிங்க்',Portfolio:'போர்ட்ஃபோலியோ லிங்க்','Latest video':'சமீபத்திய வீடியோ லிங்க்'},
   errName:'கடை பெயரை உள்ளிடவும்.',errWa:'10 இலக்க வாட்ஸ்அப் எண்ணை உள்ளிடவும்.',locErr:'இருப்பிடம் கிடைக்கவில்லை. பின்னர் முழு பில்டரில் சேர்க்கலாம்.'}
@@ -1381,10 +1456,11 @@ function rQuick(){
   if(st===2)body=`<h1>${L.t2}</h1><p class="hint">${L.s2}</p>
     <div class="qkopts">
       <label class="qkopt${S.logo?' done':''}" for="q-logo"><span class="qti">${S.logo?`<img src="${S.logo}" alt="">`:I('img')}</span><span><b>${S.logo?L.logoChange:L.logo}</b><small>${L.logoH}</small></span>${S.logo?I('check'):I('plus')}<input type="file" id="q-logo" accept="image/*" hidden></label>
+      <button class="qkopt${has(S.biz.tagline)?' done':''}" data-act="qktag" id="qkTag"><span class="qti">${I('pen')}</span><span><b>${has(S.biz.tagline)?L.tgOn:L.tg}</b><small>${has(S.biz.tagline)?esc(S.biz.tagline):L.tgH}</small></span>${has(S.biz.tagline)?I('check'):I('plus')}</button>
       <button class="qkopt${locOK?' done':''}" data-act="qkloc" id="qkLoc"><span class="qti">${I('pin')}</span><span><b>${locOK?L.locDone:L.loc}</b><small>${locOK?esc(shortAddr(S.loc.address)||L.locDone):L.locH}</small></span>${locOK?I('check'):I('plus')}</button>
     </div>
     ${qkLinksHTML(L)}
-    <button class="btn wide qkbig" data-act="qkpub">${L.pub} ${I('arrow')}</button>
+    <button class="btn wide qkbig" data-act="qkpub">${L.pub} ${I('arrow')}</button>${has(S.user&&S.user.email)?'':`<p class="note qkpubh">${I('mail')}${L.pubH}</p>`}
     <p class="note qkadv">${L.adv} <button class="link" data-act="qkadv">${L.advB}</button></p>`;
   $('#qkBody').innerHTML=head+`<div class="qkgrid"><section class="qkform">${dots}${body}</section><aside class="qkprev${S.pv==='web'?' web':''}" aria-label="${L.live}"><p class="qkpl"><span class="qkdot"></span>${L.live}</p>${pvToggle()}${S.pv==='web'?`<div class="webwrap" id="qkWeb"></div>`:`<div class="phone" id="qkPhone"></div>`}</aside></div>`;
   qkPreview();
@@ -1414,6 +1490,15 @@ function qkLnOpen(k){
     if(!has(S.labels[k])||S.labels[k].trim()===defLabel(S,k))delete S.labels[k];save();if(S.screen==='quick')rQuick()};
   setTimeout(()=>{const e=$('#q-l-'+k);if(e){e.focus();const n=e.value.length;try{e.setSelectionRange(n,n)}catch(_){}}},80);
 }
+function qkTagOpen(){
+  const L=qL(),c=cat(),orig=S.biz.tagline||'';
+  modal(`<form id="qkTagForm" class="qklnf" novalidate><div class="qklnh"><i>${I('pen')}</i><h3>${L.tgOn}</h3></div>
+    <label class="f">${L.tgH}<input id="q-tag" data-k="biz.tagline" value="${esc(orig)}" placeholder="${esc(L.tgPh)}" maxlength="70" autocomplete="off"></label>
+    ${c.ai&&c.ai.length?`<p class="qktgl">${L.tgPick}</p><div class="qktgs">${c.ai.slice(0,4).map(t=>`<button type="button" class="qktgc" data-act="qktagp">${esc(t)}</button>`).join('')}</div>`:''}
+    <div class="qklnb">${has(orig)?`<button type="button" class="btn soft" data-act="qktagrm">${L.rm}</button>`:''}<button class="btn" type="submit">${L.save}</button></div></form>`,'qksheet');
+  window.__onClose=()=>{S.qtagAuto=false;save();if(S.screen==='quick')rQuick()};
+  setTimeout(()=>{const e=$('#q-tag');if(e)e.focus()},80);
+}
 function qkLnSave(f){const k=f.dataset.key,v=String(S.links[k]||'').trim(),msg=has(v)?VAL[LINKS[k].v](v):'';const e=$('#fe-q-l-'+k);if(msg){if(e)e.textContent=msg;$('#q-l-'+k).focus();return}S.links[k]=v;closeModal()}
 function qkValidMore(){
   const bad=qkLnKeys().find(k=>has(S.links[k])&&VAL[LINKS[k].v](S.links[k]));
@@ -1440,7 +1525,7 @@ function qkInput(k){
 function qkApplyCat(id){
   const c=CATS.find(x=>x.id===id)||CATS[0];S.cat=c.id;
   if(c.id==='other'&&has(S.catOther)){if(!has(S.biz.tagline)||S.qtagAuto)S.biz.tagline=S.catOther.trim(),S.qtagAuto=true;return}
-  if(!has(S.biz.tagline)||S.qtagAuto)S.biz.tagline=c.ai[0],S.qtagAuto=true;
+  if(S.qtagAuto){S.biz.tagline='';S.qtagAuto=false}
 }
 async function qkNext0(f){
   const L=qL(),nm=S.biz.name.trim(),wa=mobDigits(S.links.whatsapp||'');let bad=false;
@@ -1481,17 +1566,23 @@ async function qkPublish(el){
 function designHTML(){
   const st0=S.step;S.step=4;const look=stepHTML();S.step=st0;
   const sw=[...new Set([...(S.palette||[]),...SWATCH])].slice(0,10);
-  return `${banner()}<div class="dshead"><h1>Design</h1><p class="hint">Background, intro animation, transition and colours. Try anything here; it shows in the preview. Tap <b>Save</b> to make it live.</p></div>
+  const st=status(),vk=visKeys(S);
+  const rows=[['user','Name, about and location',(S.biz.name||'')+(hasLoc(S)?' · '+(shortAddr(S.loc.address)||'pin on map'):''),0],['img','Logo',S.logo?'Logo uploaded':'Using initials',1],['menu','Links and hours',filled()+' links'+(S.hours.on?' · hours on':''),2],['sliders','Button layout',vk.filter(k=>sizeOf(S,k,vk)==='big').length+' big · '+vk.filter(k=>sizeOf(S,k,vk)!=='big').length+' icons',3]];
+  return `${banner()}<div class="dshead"><h1>My card</h1><p class="hint">Edit your details, then pick colours, look and intro. Design changes show in the preview. Tap Save to make them live.</p></div>
   <div class="dsg"><div class="dsform">
-    <div class="box"><h2>Main colour</h2><p class="hint" style="margin:6px 0 14px">${S.logo?'The first colours come from your logo.':'Add your logo in Edit to get matching colours.'}</p><div class="sws">${sw.map(h=>`<button class="swb${S.colors.accent===h?' on':''}" style="background:${h}" data-act="sw:${h}" aria-label="Colour ${h}"></button>`).join('')}<label class="swb swc" style="background:${S.colors.accent}" aria-label="Pick any colour"><input type="color" data-k="colors.accent" value="${esc(S.colors.accent)}"></label></div></div>
+    <div class="box dsdet"><h2>Your details</h2><div class="rows">${rows.map(([i,t,sub,n])=>`<button data-act="edit:${n}"><span class="ri">${I(i)}</span><span><b>${t}</b><small>${esc(sub)}</small></span><span class="go">${I('arrow')}</span></button>`).join('')}</div></div>
+    <div class="box"><h2>Main colour</h2><p class="hint" style="margin:6px 0 14px">${S.logo?'The first colours come from your logo.':'Add your logo in Your details to get matching colours.'}</p><div class="sws">${sw.map(h=>`<button class="swb${S.colors.accent===h?' on':''}" style="background:${h}" data-act="sw:${h}" aria-label="Colour ${h}"></button>`).join('')}<label class="swb swc" style="background:${S.colors.accent}" aria-label="Pick any colour"><input type="color" data-k="colors.accent" value="${esc(S.colors.accent)}"></label></div></div>
     <div class="box dslook">${look}</div>
     <div class="dsbar${S.designDirty?' on':''}" role="status"><span>${I('edit')}Unsaved design changes</span><button class="btn sm ghost" data-act="ds-undo">Discard</button><button class="btn sm" data-act="ds-save">${I('check')}Save changes</button></div>
   </div>
-  <aside class="dsprev${S.pv==='web'?' web':''}">${pvToggle()}${S.pv==='web'?`<div class="webwrap" id="wzWeb">${webHTML(S,{edit:true})}</div>`:`<div class="phone" id="wzPhone">${phoneHTML(S,{edit:true})}</div>`}${S.prem.intro?`<button class="btn sm soft" data-act="replay">${I('refresh')}Play intro</button>`:''}</aside></div>`;
+  <aside class="dsprev${S.pv==='web'&&innerWidth>=960?' web':''}"><button type="button" class="dsfull btn sm soft" data-act="preview">${I('eye')}Full preview</button>${pvToggle()}${S.pv==='web'&&innerWidth>=960?`<div class="webwrap" id="wzWeb">${webHTML(S,{edit:true})}</div>`:`<div class="phone" id="wzPhone">${phoneHTML(S,{edit:true})}</div>`}${S.prem.intro?`<button class="btn sm soft" data-act="replay">${I('refresh')}Play intro</button>`:''}</aside></div>`;
 }
+/* Unsaved Design changes: never publish them silently. Ask Save or Discard first. */
+function askDesign(next,fromEdit){window.__dsNext=next;modal(`<h2>Save your design changes?</h2><p class="hint">You changed colours or the look in My card but didn’t save. ${fromEdit?'Choose before your other changes go live.':'Save them or discard them before you leave.'}</p><div class="acts" style="margin-top:16px"><button class="btn soft" data-act="dsq:discard">Discard design changes</button><button class="btn" data-act="dsq:save">Save design</button></div>`)}
+async function dsRevert(){try{const pg=await WFB.pages.mine();if(pg&&pg.data){const t=JSON.parse(JSON.stringify(S));applyPage(t,pg.data);S.colors=t.colors;S.look=t.look;S.prem=t.prem;S.palette=t.palette||S.palette}}catch(e){}S.designDirty=false;save()}
 function dsDirty(){S.designDirty=true;const b=$('.dsbar');if(b)b.classList.add('on');save()}
 function designRefresh(){
-  if(S.tab!=='design')return;const m=$('#dmain');if(!m)return;const y=scrollY;
+  if(S.tab!=='card')return;const m=$('#dmain');if(!m)return;const y=scrollY;
   m.innerHTML=tabHTML();preview();dsDirty();scrollTo(0,y);
 }
 async function dsSave(el){
