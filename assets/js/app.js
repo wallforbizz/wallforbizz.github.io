@@ -66,6 +66,7 @@ const CATS=[
  {id:'shop',n:'Shop or store',i:'bag',links:['whatsapp','phone','menu','instagram','upi','email','website','youtube'],menu:'Catalogue',wa:'Order on WhatsApp',tag:'Handpicked sarees and festive wear',tip:'Link your catalogue so customers can browse before they message.',ai:['Handpicked products at honest prices','Quality you can trust, delivered to your door','New arrivals every week','Shop the latest styles in one tap','Everything you need, all in one place']},
  {id:'service',n:'Service business',i:'tool',links:['whatsapp','phone','menu','email','website','instagram','upi','youtube'],menu:'Services',wa:'Book on WhatsApp',tag:'AC service and repairs, same day',tip:'Customers want to call fast. Keep your number filled.',ai:['Fast, reliable service at your doorstep','Trusted experts, same-day visits','Quality work, fair prices, always on time','Call us once, we take care of the rest','Certified technicians you can rely on']},
  {id:'freelancer',n:'Freelancer',i:'laptop',links:['whatsapp','email','menu','website','instagram','upi','phone','youtube'],menu:'Portfolio',wa:'Message on WhatsApp',tag:'Brand design for small businesses',tip:'Your portfolio link wins work. Rename it to what you do.',ai:['I help small businesses look great online','Design, content and results that grow your brand','Creative work, delivered on time','Turning ideas into brands people remember','Freelance work that feels like an in-house team']},
+ {id:'other',n:'Something else',i:'spark',links:['whatsapp','phone','menu','instagram','email','website','upi','youtube'],menu:'More details',wa:'Message on WhatsApp',tag:'',tip:'Tell people in one line what you do. Keep it simple.',ai:['Quality work, honest prices','Message us anytime. Happy to help','Trusted by customers across Tamil Nadu','Simple, reliable and always on time']},
  {id:'creator',n:'Creator',i:'video',links:['instagram','youtube','menu','whatsapp','email','website','upi','phone'],menu:'Latest video',wa:'Message on WhatsApp',tag:'Food reels from every corner of Tamil Nadu',tip:'Point people to your latest video. Swap it anytime.',ai:['Stories, reels and real moments','Food, travel and everything in between','New videos every week. Join the journey','Honest reviews and everyday adventures','Making the internet a little more fun']}
 ];
 const LINKS={
@@ -98,7 +99,9 @@ let S=def();
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+CATS.push(CATS.splice(CATS.findIndex(c=>c.id==='other'),1)[0]);
 const catOf=st=>CATS.find(c=>c.id===st.cat)||CATS[0];
+const catName=st=>st.cat==='other'&&has(st.catOther)?st.catOther:catOf(st).n;
 const cat=()=>catOf(S);
 const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'').slice(0,30);
 const hex2=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
@@ -401,7 +404,8 @@ function show(){
   if(r&&$('#s-'+S.screen))r();
   {const m=$('#addonsMount');if(m)m.innerHTML=addonsHTML('page')}
   applyUI();
-  const db=$('#demoBtn');if(db){db.innerHTML=I('sliders')+'<span>Demo</span>';db.setAttribute('aria-label','Demo controls')}
+  const db=$('#demoBtn');if(db){let on=false;try{const q=new URLSearchParams(location.search);if(q.has('demo'))localStorage.setItem('wfb-demoui',q.get('demo')==='off'?'':'1');on=!!localStorage.getItem('wfb-demoui')}catch(e){}
+    if(!on)db.remove();else{db.innerHTML=I('sliders')+'<span>Demo</span>';db.setAttribute('aria-label','Demo controls')}}
   save();
 }
 function go(s,flash){if(flash)S.flash=flash;closeModal();endTour();S.screen=s;if(s===PAGE){show();scrollTo(0,0);return}save();location.href=ROOT+URLS[s]}
@@ -857,7 +861,9 @@ function act(a,el){
     case 'ds-undo':dsUndo();break;
     case 'lang':S.lang=v;save();rQuick();break;
     case 'qk':S.qstep=+v;save();rQuick();scrollTo(0,0);break;
-    case 'qkcat':qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
+    case 'qkcat':if(v==='other'){S.cat='other';S.qother=true;save();rQuick();setTimeout(()=>{const o=$('#q-other');if(o){o.focus();o.scrollIntoView({block:'center',behavior:'smooth'})}},60);break}
+      S.qother=false;qkApplyCat(v);S.qstep=2;save();rQuick();scrollTo(0,0);break;
+    case 'qkprev':modal(`<div class="phone">${phoneHTML(S,{edit:true})}</div>`,'phonewrap');break;
     case 'qkloc':qkLocate(el);break;
     case 'qkpub':qkPublish(el);break;
     case 'qkadv':S.step=0;S.maxStep=Math.max(S.maxStep||0,1);go(S.uid?'wizard':'signup');break;
@@ -1006,6 +1012,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='otpForm'){const N=OTPN(),code=Array.from({length:N},(_,i)=>$('#otp'+i).value).join('');if(!new RegExp('^\\d{'+N+'}$').test(code)){$('#otp-err').textContent=`Enter all ${N} digits.`;return}verifyCode(code,f)}
   if(f.id==='gDemo'){googleDemo(f)}
   if(f.id==='qkForm0'){qkNext0(f)}
+  if(f.id==='qkFormO'){const L=qL(),v=($('#q-other').value||'').trim();if(v.length<3){$('#fe-q-other').textContent=L.oErr;$('#q-other').focus();return}S.catOther=v;S.qtagAuto=S.qtagAuto||!has(S.biz.tagline);qkApplyCat('other');S.qother=false;S.qstep=2;save();rQuick();scrollTo(0,0)}
   if(f.id==='profForm'){saveProfile(f)}
   if(f.id==='custRev'){custReviewSubmit(f)}
   if(f.id==='revForm'){const tx=$('#rv-text').value.trim(),nm=$('#rv-name').value.trim()||'A customer';if(tx.length<5){$('#fe-rv-text').textContent='Write at least a few words.';return}WFB.reviews.add(S.biz.slug,{stars:S.rs||5,text:tx,name:nm}).then(r=>{S.reviews.unshift({id:r.id,stars:r.stars,text:r.text,name:r.name,ok:false});closeModal();toast('New review waiting','Approve it to show it on your wall.','star');S.tab='reviews';if(S.screen==='dash')rDash();save()}).catch(e=>toast('Couldn’t post the review',e.message,'x'))}
@@ -1325,7 +1332,8 @@ const QL={
   t0:'Let’s make your card',s0:'Just 2 things to start. It takes a minute.',name:'Shop or business name',namePh:'e.g. Sri Murugan Stores',wa:'WhatsApp number',call:'Customers can call this number too',link:'Your link:',
   dfyT:'Too busy?',dfyB:'Send your details on WhatsApp. We’ll make the card for you.',
   t1:'What do you do?',s1:'Tap one. We’ll set the right buttons for you.',
-  cats:{cafe:'Restaurant or café',salon:'Salon or spa',shop:'Shop or store',service:'Service',freelancer:'Freelancer',creator:'Creator'},
+  cats:{cafe:'Restaurant or café',salon:'Salon or spa',shop:'Shop or store',service:'Service',freelancer:'Freelancer',creator:'Creator',other:'Others'},
+  oT:'What do you do? In one line',oPh:'e.g. Wedding photographer, Tuition classes',oErr:'Tell us what you do in one line.',prev:'Preview',
   t2:'Make it yours',s2:'All optional. Skip anything you don’t have.',logo:'Add your logo',logoChange:'Change logo',logoH:'We’ll match your card colours to it',
   loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Publish my card',
   adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',
@@ -1336,7 +1344,8 @@ const QL={
   t0:'உங்கள் கார்டை உருவாக்குவோம்',s0:'தொடங்க 2 விவரங்கள் போதும். ஒரு நிமிடம் தான்.',name:'கடை / தொழில் பெயர்',namePh:'எ.கா. ஸ்ரீ முருகன் ஸ்டோர்ஸ்',wa:'வாட்ஸ்அப் எண்',call:'இதே எண்ணில் வாடிக்கையாளர்கள் அழைக்கலாம்',link:'உங்கள் லிங்க்:',
   dfyT:'நேரமில்லையா?',dfyB:'விவரங்களை வாட்ஸ்அப்பில் அனுப்புங்கள். நாங்களே கார்டு செய்து தருகிறோம்.',
   t1:'நீங்கள் என்ன செய்கிறீர்கள்?',s1:'ஒன்றைத் தட்டுங்கள். சரியான பட்டன்களை நாங்களே அமைப்போம்.',
-  cats:{cafe:'உணவகம் / கஃபே',salon:'சலூன் / ஸ்பா',shop:'கடை / ஸ்டோர்',service:'சேவை',freelancer:'ஃப்ரீலான்சர்',creator:'கிரியேட்டர்'},
+  cats:{cafe:'உணவகம் / கஃபே',salon:'சலூன் / ஸ்பா',shop:'கடை / ஸ்டோர்',service:'சேவை',freelancer:'ஃப்ரீலான்சர்',creator:'கிரியேட்டர்',other:'மற்றவை'},
+  oT:'நீங்கள் என்ன செய்கிறீர்கள்? ஒரு வரியில்',oPh:'எ.கா. திருமண புகைப்படக்காரர், டியூஷன் வகுப்புகள்',oErr:'நீங்கள் செய்வதை ஒரு வரியில் சொல்லுங்கள்.',prev:'முன்னோட்டம்',
   t2:'உங்கள் ஸ்டைல்',s2:'எல்லாம் விருப்பம் தான். இல்லாததை விட்டுவிடுங்கள்.',logo:'லோகோ சேர்க்க',logoChange:'லோகோ மாற்ற',logoH:'அதற்கு ஏற்ற நிறம் தானாக வரும்',
   loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'கார்டை வெளியிடு',
   adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',
@@ -1348,7 +1357,7 @@ const qL=()=>QL[S.lang==='ta'?'ta':'en'];
 function rQuick(){
   const L=qL(),st=S.qstep||0,locOK=hasLoc(S);
   const head=`<header class="qkh"><a class="brand" href="./" aria-label="WallForBizz home">${MARK}<span>WallForBizz</span></a><div class="rt"><div class="seg lang" role="radiogroup" aria-label="Language"><button class="${S.lang!=='ta'?'on':''}" data-act="lang:en">EN</button><button class="${S.lang==='ta'?'on':''}" data-act="lang:ta">தமிழ்</button></div>${uiBtn()}</div></header>`;
-  const dots=`<div class="qkdots" aria-label="${L.step} ${st+1} / 3">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}<span>${L.step} ${st+1} / 3</span></div>`;
+  const dots=`<div class="qkdots" aria-label="${L.step} ${st+1} / 3">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}<span>${L.step} ${st+1} / 3</span><button type="button" class="qkpvb" data-act="qkprev">${I('eye')}${L.prev}</button></div>`;
   const back=n=>`<button class="link qkback" data-act="qk:${n}">${I('back')} ${L.back}</button>`;
   let body='';
   if(st===0)body=`<h1>${L.t0}</h1><p class="hint">${L.s0}</p>
@@ -1361,7 +1370,8 @@ function rQuick(){
     </form>
     <a class="qkdfy" href="https://wa.me/${esc(WFB.config.WHATSAPP_NUMBER||'916369252024')}?text=${encodeURIComponent('Hi WallForBizz, please make my digital card.\nShop name: '+(S.biz.name||'')+'\nWhatsApp: '+(S.links.whatsapp||'')+'\n(I will send my logo here)')}" target="_blank" rel="noopener"><span class="qti">${I('wa')}</span><span><b>${L.dfyT}</b> ${L.dfyB}</span></a>`;
   if(st===1)body=`${back(0)}<h1>${L.t1}</h1><p class="hint">${L.s1}</p>
-    <div class="qktiles" role="radiogroup">${CATS.map(c=>`<button class="qktile${S.cat===c.id?' on':''}" data-act="qkcat:${c.id}" role="radio" aria-checked="${S.cat===c.id}"><span class="qti">${I(c.i)}</span><b>${esc(L.cats[c.id]||c.n)}</b></button>`).join('')}</div>`;
+    <div class="qktiles" role="radiogroup">${CATS.map(c=>`<button class="qktile${S.cat===c.id?' on':''}${c.id==='other'?' oth':''}" data-act="qkcat:${c.id}" role="radio" aria-checked="${S.cat===c.id}"><span class="qti">${I(c.i)}</span><b>${esc(L.cats[c.id]||c.n)}</b></button>`).join('')}</div>
+    ${S.cat==='other'&&S.qother?`<form id="qkFormO" class="qkother" novalidate><label class="f">${L.oT}<input id="q-other" data-k="catOther" value="${esc(S.catOther||'')}" placeholder="${esc(L.oPh)}" maxlength="60" autocomplete="off"></label><div class="fe" id="fe-q-other"></div><button class="btn wide qkbig" type="submit">${L.next} ${I('arrow')}</button></form>`:''}`;
   if(st===2)body=`${back(1)}<h1>${L.t2}</h1><p class="hint">${L.s2}</p>
     <div class="qkopts">
       <label class="qkopt${S.logo?' done':''}" for="q-logo"><span class="qti">${S.logo?`<img src="${S.logo}" alt="">`:I('img')}</span><span><b>${S.logo?L.logoChange:L.logo}</b><small>${L.logoH}</small></span>${S.logo?I('check'):I('plus')}<input type="file" id="q-logo" accept="image/*" hidden></label>
@@ -1393,13 +1403,15 @@ function qkValidMore(){
 }
 function qkPreview(){const p=$('#qkPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true});const w=$('#qkWeb');if(w){w.innerHTML=webHTML(S,{edit:true});fitWeb()}const u=$('#qkUrl');if(u)u.textContent=url()}
 function qkInput(k){
-  {const id=k==='biz.name'?'q-name':k==='links.whatsapp'?'q-wa':k==='links.instagram'?'q-ig':k.startsWith('links.')?'q-l-'+k.slice(6):'';const e=id&&$('#fe-'+id);if(e)e.textContent=''}
+  {const id=k==='catOther'?'q-other':k==='biz.name'?'q-name':k==='links.whatsapp'?'q-wa':k==='links.instagram'?'q-ig':k.startsWith('links.')?'q-l-'+k.slice(6):'';const e=id&&$('#fe-'+id);if(e)e.textContent=''}
+  if(k==='catOther'&&(S.qtagAuto||!has(S.biz.tagline))){S.biz.tagline=String(S.catOther||'').trim();S.qtagAuto=true}
   if(k==='links.whatsapp'&&S.qcall!==false)S.links.phone=S.links.whatsapp;
   if(k==='biz.name'&&!S.slugTouched)S.biz.slug=slugify(S.biz.name);
   qkPreview();
 }
 function qkApplyCat(id){
   const c=CATS.find(x=>x.id===id)||CATS[0];S.cat=c.id;
+  if(c.id==='other'&&has(S.catOther)){if(!has(S.biz.tagline)||S.qtagAuto)S.biz.tagline=S.catOther.trim(),S.qtagAuto=true;return}
   if(!has(S.biz.tagline)||S.qtagAuto)S.biz.tagline=c.ai[0],S.qtagAuto=true;
 }
 async function qkNext0(f){
