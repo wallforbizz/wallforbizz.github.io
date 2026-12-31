@@ -350,9 +350,9 @@ function drawQR(x,q,X,Y,size){const n=q.getModuleCount(),c=size/n;x.fillStyle='#
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 function wrapText(x,t,maxW,maxLines){const w=String(t).split(/\s+/),lines=[];let cur='';for(const word of w){const tr=cur?cur+' '+word:word;if(x.measureText(tr).width>maxW&&cur){lines.push(cur);cur=word}else cur=tr}if(cur)lines.push(cur);if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]+='…'}return lines}
 async function posterCanvas(){
-  const link=await qrLink(),q=qrMatrix(link),W=1240,H=1748,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),a=S.colors.accent||'#e23d4b',dk=mix(a,'#000000',.28),fg=onC(dk);
+  const link=await qrLink(),q=qrMatrix(link),W=1240,H=1748,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),{top,dk,fg}=posterCols();
   try{await document.fonts.ready}catch(e){}
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,dk);x.fillStyle=g;x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,dk);x.fillStyle=g;x.fillRect(0,0,W,H);
   x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-90,140,260,0,7);x.fill();x.beginPath();x.arc(80,H-120,220,0,7);x.fill();x.globalAlpha=1;
   x.fillStyle=fg;x.textAlign='center';x.font="800 92px 'Plus Jakarta Sans',system-ui,sans-serif";
   const nl=wrapText(x,S.biz.name||'Your business',W-180,2);nl.forEach((l,i)=>x.fillText(l,W/2,210+i*104));
@@ -391,7 +391,9 @@ async function qrDownload(kind,el){
   }catch(e){done();toast('Couldn’t make the file',errMsg(e),'x')}
 }
 const qrBtns=()=>`<div class="qrdl"><button class="btn sm soft" data-act="qrdl:png">${I('down')}QR (PNG)</button><button class="btn sm soft" data-act="qrdl:pdf">${I('down')}A5 poster (PDF)</button><button class="btn sm soft" data-act="qrdl:print">${I('print')}Print poster</button></div>`;
-const posterStyle=()=>{const a=S.colors.accent,dk=mix(a,'#000000',.28);return `background:linear-gradient(170deg,${a},${dk});color:${onC(dk)}`};
+/* QR poster colours: a deeper version of the main colour so the shop name stays readable at the top and the bottom */
+const posterCols=()=>{const a=S.colors.accent||'#e23d4b',top=mix(a,'#000000',.68),dk=mix(a,'#000000',.36);return {top,dk,fg:onC(mix(top,dk,.35))}};
+const posterStyle=()=>{const {top,dk,fg}=posterCols();return `background:linear-gradient(170deg,${top},${dk});color:${fg}`};
 async function fillLive(){
   if(!S.published)return;
   try{
@@ -1095,15 +1097,20 @@ function act(a,el){
 })();
 /* Final safety net: every phone card on screen shows ALL its buttons. If they don't fit, the card body shrinks a little instead of hiding anything. */
 function fitPg(pg){const b=pg&&pg.querySelector(':scope > .pg-b');if(!b||!b.clientHeight)return;
-  /* measure layout sizes (offsetHeight ignores entrance animations), then shrink only what is needed and keep the logo gap the same */
+  /* sizes come from layout (offsetHeight ignores entrance animations). Grow the card into empty space, or shrink it if it is too full,
+     and keep the gap under the logo the same. */
+  const set=z=>{if(z===1){b.style.zoom='';b.style.paddingTop='';b.style.paddingBottom='';pg.style.removeProperty('--gz');return}
+    b.style.zoom=z;b.style.paddingTop=(pt/z)+'px';b.style.paddingBottom=(pb/z)+'px';if(z>1)pg.style.setProperty('--gz',Math.min(z,1.35));else pg.style.removeProperty('--gz')};
   b.style.zoom='';b.style.paddingTop='';b.style.paddingBottom='';pg.style.removeProperty('--gz');
   const cs=getComputedStyle(b),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,gap=parseFloat(cs.rowGap||cs.gap)||0;
-  const kids=[...b.children].filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e).position!=='absolute');
-  const C=kids.reduce((a,e)=>a+e.offsetHeight+(parseFloat(getComputedStyle(e).marginTop)||0)+(parseFloat(getComputedStyle(e).marginBottom)||0),0)+gap*Math.max(0,kids.length-1);
-  const A=b.clientHeight-pt-pb;
-  /* lots of empty space: grow the buttons and text a little (max 30%) so the card fills the screen nicely */
-  if(C<=A+1){const g=Math.min(1.3,(A/C)*.9);if(g>1.04){pg.style.setProperty('--gz',Math.min(g,1.2));b.style.zoom=g;b.style.paddingTop=(pt/g)+'px';b.style.paddingBottom=(pb/g)+'px'}return}
-  const z=Math.max(.5,(A/C)*.99);b.style.zoom=z;b.style.paddingTop=(pt/z)+'px';b.style.paddingBottom=(pb/z)+'px'}
+  const room=()=>{const z=parseFloat(b.style.zoom)||1,kids=[...b.children].filter(e=>getComputedStyle(e).display!=='none'&&getComputedStyle(e).position!=='absolute');
+    const C=kids.reduce((a,e)=>{const m=getComputedStyle(e);return a+e.offsetHeight+(parseFloat(m.marginTop)||0)+(parseFloat(m.marginBottom)||0)},0)+gap*Math.max(0,kids.length-1);
+    return {C,A:b.clientHeight-(pt+pb)/z}};
+  let {C,A}=room();
+  if(C<=A+1){let g=Math.min(1.45,(A/C)*.9);if(g<1.04)return;
+    for(let i=0;i<8;i++){set(g);const r=room();if(r.C<=r.A*.97||g<=1.04)break;g=Math.max(1,g-.06)}
+    if(g<=1.04)set(1);return}
+  let z=Math.max(.5,(A/C)*.99);for(let i=0;i<6;i++){set(z);const r=room();if(r.C<=r.A+1||z<=.5)break;z=Math.max(.5,z-.04)}}
 const SCRRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>scaleScr(e.target))):null;
 const fitAllPg=()=>{document.querySelectorAll('.scr').forEach(sc=>{if(SCRRO&&!sc.__ro){sc.__ro=1;SCRRO.observe(sc)}scaleScr(sc)});document.querySelectorAll('.pg:not(.pgw)').forEach(pg=>{if(!pg.closest('.scrv'))fitPg(pg)})};
 (function(){let t=0;const q=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fitAllPg)};
@@ -1321,9 +1328,12 @@ function makeOG(st){return new Promise(res=>{
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,mix(a,'#120818',.9));g.addColorStop(1,mix(a,'#120818',.45));x.fillStyle=g;x.fillRect(0,0,W,H);
   x.globalAlpha=.10;x.fillStyle='#fff';for(let i=0;i<7;i++){x.beginPath();x.arc(W-120-i*40,90+i*70,200-i*18,0,7);x.fill()}x.globalAlpha=1;
   const draw=img=>{
-    const cx=150,cy=H/2,r=110;x.save();x.beginPath();x.arc(cx+60,cy,r,0,7);x.closePath();x.fillStyle='#fff';x.fill();x.clip();
-    if(img){const k=Math.min(r*1.6/img.width,r*1.6/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,cx+60-w/2,cy-h/2,w,h)}
-    else{x.fillStyle=a;x.fillRect(cx-60,cy-r,r*2+20,r*2);x.fillStyle=onC(a);x.font='700 84px Outfit, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(initials(st.biz.name),cx+60,cy+4)}
+    /* logo as a rounded square, the same shape as on the card */
+    const S2=228,lx=96,ly=H/2-S2/2,rad=S2*.26,box=(px,py,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(px,py,w,h,r):x.rect(px,py,w,h)};
+    x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.shadowOffsetY=10;box(lx-7,ly-7,S2+14,S2+14,rad+6);x.fillStyle=mix(a,'#120818',.82);x.fill();x.restore();
+    x.save();box(lx,ly,S2,S2,rad);x.fillStyle='#fff';x.fill();x.clip();
+    if(img){const k=Math.max(S2/img.width,S2/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,lx+(S2-w)/2,ly+(S2-h)/2,w,h)}
+    else{x.fillStyle=a;x.fillRect(lx,ly,S2,S2);x.fillStyle=onC(a);x.font='700 84px Outfit, system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(initials(st.biz.name),lx+S2/2,ly+S2/2+4)}
     x.restore();
     const tx=420,ink='#ffffff';x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle=ink;
     const fit=(t,size,maxW,wt)=>{let s=size;do{x.font=`${wt} ${s}px Outfit, system-ui, sans-serif`;s-=2}while(x.measureText(t).width>maxW&&s>24);return s};

@@ -1253,3 +1253,4 @@ button.pg-chip.rvc{color:inherit}
 }
 .pg-logo{transform:translateX(-50%) scale(var(--gz,1));transform-origin:50% 100%}
 @keyframes pgLogo{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(calc(var(--gz,1) * .6))}}
+.poster h3,.poster p,.poster b{color:inherit}
