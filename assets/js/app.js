@@ -569,7 +569,7 @@ function rWizard(){
   if(S.screen==='dash')return designRefresh();
   if(MAP){MAP.remove();MAP=null;MK=null}
   const h=$('#wzHead');
-  h.innerHTML=`<div class="row"><button class="brand" data-act="${S.editing?'dash':'go:landing'}" aria-label="Exit">${MARK}<span class="stepnum">${S.editing?'Editing your page':'Step '+(S.step+1)+' of 6 · '+STEPS[S.step]}</span></button><div class="rt">${uiBtn()}${S.editing?`<button class="btn sm soft" data-act="save-edit">Done</button>`:`<button class="link" data-act="sample">Use a sample</button>`}</div></div>
+  h.innerHTML=`<div class="row"><button class="brand" data-act="${S.editing?'dash':'go:landing'}" aria-label="Exit">${MARK}<span class="stepnum">${S.editing?'Editing your page':'Step '+(S.step+1)+' of 6 · '+STEPS[S.step]}</span></button><div class="rt">${uiBtn()}${S.editing?`<button class="btn sm soft" data-act="save-edit">Done</button>`:`<button class="link deskil" data-act="sample">Use a sample</button>`}<button class="hpv" id="hpvBtn" data-act="preview" aria-label="Preview your card"></button></div></div>
   <div class="prog">${STEPS.map((s,i)=>{const can=S.editing||i<=S.maxStep;return `<button class="${i<S.step?'done':i===S.step?'cur':''}${can?' can':''}" ${can?`data-act="step:${i}"`:'tabindex="-1"'} aria-label="Step ${i+1}: ${s}"><i></i><span>${s}</span></button>`}).join('')}</div>`;
   $('#wzForm').innerHTML=stepHTML()+`<div class="fixbar">${S.step>0?`<button class="btn ghost" data-act="back">${I('back')}<span>Back</span></button>`:''}<span class="grow"></span><button class="btn" data-act="next">${S.step===5?(S.editing?'Save changes':'Publish my page'):'Continue'} ${I(S.step===5?'spark':'arrow')}</button></div>`;
   preview();slugMsg();
@@ -580,7 +580,7 @@ function stepHTML(){
   const c=cat();
   if(S.step===0){
     const lm=S.loc.mode;
-    return `<div><h2>About your business</h2><p class="hint" style="margin-top:8px">This is how customers will find and remember you.</p></div>
+    return `<div><h2>About your business</h2><p class="hint" style="margin-top:8px">This is how customers will find and remember you.</p>${S.editing?'':`<button class="link mobil smpl" data-act="sample">${I('spark')}No details yet? Fill a sample</button>`}</div>
   <label class="f">Business name<input id="f-name" data-k="biz.name" value="${esc(S.biz.name)}" placeholder="e.g. WallForBizz" autocomplete="organization" maxlength="40"></label>${fe('f-name')}
   <label class="f">Your link<div class="slug"><span>wallforbizz.com/</span><input id="f-slug" data-k="biz.slug" value="${esc(S.biz.slug)}" placeholder="yourname" autocapitalize="off" spellcheck="false" maxlength="30"></div></label><div id="slugmsg" aria-live="polite"></div>
   <div class="f"><label for="f-tag"><span>One line about you <span class="opt">type your own or let AI write it</span></span></label><div class="aiw"><input id="f-tag" data-k="biz.tagline" value="${esc(S.biz.tagline)}" placeholder="${esc(c.tag)}" maxlength="60"><button type="button" class="aib" data-act="ai" aria-label="Write with AI" title="Write with AI">${I('spark')}</button></div><div id="aibox"></div></div>
@@ -623,11 +623,11 @@ function stepHTML(){
     const vis=visKeys(S),f=fitFor(S),bigs=vis.filter(k=>sizeOf(S,k,vis)==='big'),dn=Math.min(f.n,Math.max(0,bigs.length-1)),dem=bigs.slice(bigs.length-dn);
     const card=(k,big)=>`<div class="dcard${big?' big':''}" data-key="${k}" tabindex="0" role="listitem" aria-label="${esc(label(S,k))}, ${big?'big button':'icon'}. Drag to move."><span class="grip" aria-hidden="true">${I('grip')}</span><span class="li">${I(iconOf(k))}</span><b>${esc(label(S,k))}</b><button type="button" class="dsz" data-act="sz:${k}:${big?'icon':'big'}" aria-label="${big?'Make '+esc(label(S,k))+' an icon':'Make '+esc(label(S,k))+' a big button'}">${big?I('down'):I('up')}<span>${big?'Make icon':'Make big'}</span></button></div>`;
     const bk=vis.filter(k=>sizeOf(S,k,vis)==='big'),ik=vis.filter(k=>sizeOf(S,k,vis)!=='big');
-    return `<div><h2>Arrange your page</h2><p class="hint" style="margin-top:8px">Drag cards to change the order, or drag a card between <b>Big buttons</b> and <b>Icons</b>. The first big button is your main one.</p></div>
-    ${vis.length?`<div class="dzone" data-zone="big" role="list" aria-label="Big buttons"><p class="dzt">Big buttons</p>${bk.map(k=>card(k,true)).join('')||'<p class="dze">Drag a card here to make it a big button</p>'}</div>
+    return `<div><h2>Arrange your page</h2><p class="hint" style="margin-top:8px"><span class="deski">Drag cards to change the order, or drag a card between <b>Big buttons</b> and <b>Icons</b>. The first big button is your main one.</span><span class="mobi">Hold and drag to reorder. Tap the arrow to switch between a big button and an icon.</span></p></div>
+    ${vis.length?`<div class="dzone" data-zone="big" role="list" aria-label="Big buttons"><p class="dzt">Big buttons<span class="mobi"> · first is your main</span></p>${bk.map(k=>card(k,true)).join('')||'<p class="dze">Drag a card here to make it a big button</p>'}</div>
     <div class="dzone ic" data-zone="icon" role="list" aria-label="Icons"><p class="dzt">Icons</p>${ik.map(k=>card(k,false)).join('')||'<p class="dze">Drag a card here to make it an icon</p>'}</div>
     <button class="link" data-act="ord-reset" style="justify-self:start">Reset to suggested</button>`:`<div class="box empty"><span class="eic">${I('menu')}</span><h3>No buttons yet</h3><p>Add your links first, then arrange them here.</p><button class="btn sm" data-act="step:2">Add links</button></div>`}
-    <div class="tip">${I('spark')}<span>Make your top 2 or 3 actions big, like ${esc(cat().wa)} and Directions. Icons work well for Instagram, YouTube, email and UPI.</span></div>`;
+    <div class="tip deskb">${I('spark')}<span>Make your top 2 or 3 actions big, like ${esc(cat().wa)} and Directions. Icons work well for Instagram, YouTube, email and UPI.</span></div>`;
   }
   if(S.step===4){
     const a=S.colors.accent,ao=onC(a),P=S.prem,locked=S.plan&&S.tier==='basic';
@@ -671,6 +671,7 @@ function preview(intro){
   const sg=$('#wzPvSeg');if(sg){sg.innerHTML=pvToggle();const web=S.pv==='web',ph=$('#wzPhone'),ww=$('#wzWeb');if(ph)ph.hidden=web;if(ww)ww.hidden=!web;$('.wzpv')?.classList.toggle('web',web);if(web){ph&&(ph.innerHTML='');ww.innerHTML=webHTML(S,{edit:true,intro});fitWeb();return}}
   const p=$('#wzPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true,intro});
   const w=$('#wzWeb');if(w&&!w.hidden){w.innerHTML=webHTML(S,{edit:true,intro});fitWeb()}
+  const th=`<span class="pvthumb" style="background:${S.colors.accent};color:${onC(S.colors.accent)}">${S.logo?`<img src="${S.logo}" alt="" style="width:100%;height:100%;object-fit:contain;background:#fff">`:esc(initials(S.biz.name))}</span>`,hb=$('#hpvBtn');if(hb){hb.innerHTML=th+'<span>Preview</span>';hb.style.background=S.colors.accent;hb.style.color=onC(S.colors.accent);hb.style.borderColor='transparent'}
   const b=$('#pvBtn');if(b)b.innerHTML=`<span class="pvthumb" style="background:${S.colors.accent};color:${onC(S.colors.accent)}">${S.logo?`<img src="${S.logo}" alt="" style="width:100%;height:100%;object-fit:contain;background:#fff">`:esc(initials(S.biz.name))}</span>Preview`;
 }
 function validStep(){
@@ -770,7 +771,7 @@ function rDash(){
   const st=status(),l=left(),tn=S.tier==='premium'?'Premium':'Basic';
   const pill=st==='pro'?`<button class="pill pro" data-act="tab:plan" data-tour="trial">${I('crown')}${tn} · ${S.plan}</button>`:st==='trial'?`<button class="pill${l<=2?' warn':''}" data-act="tab:plan" data-tour="trial">${I('clock')}<span class="pl-l">Trial · ${l} day${l===1?'':'s'} left</span><span class="pl-s">${l}d</span></button>`:`<button class="pill warn" data-act="tab:plan" data-tour="trial">${I('lock')}${st==='grace'?'Trial ended':'Page paused'}</button>`;
   $('#dash').innerHTML=`<nav class="dnav" aria-label="Dashboard"><span class="brand navbrand">${MARK}WallForBizz</span>${NAV.map(([id,n,i])=>`<button class="${S.tab===id?'on':''}" data-act="tab:${id}" data-tour="${id}" aria-current="${S.tab===id?'page':'false'}">${I(i)}<span>${n}</span></button>`).join('')}<button class="desk ${S.tab==='addons'?'on':''}" data-act="tab:addons">${I('gift')}<span>Add-ons</span></button><button class="desk ${S.tab==='plan'?'on':''}" data-act="tab:plan">${I('crown')}<span>Plan</span></button><button class="desk ${S.tab==='account'?'on':''}" data-act="tab:account">${I('user')}<span>Account</span></button><button class="desk" data-act="tour-start">${I('spark')}<span>Restart tour</span></button><button class="mob${['addons','plan','account'].includes(S.tab)?' on':''}" data-act="more" data-tour="more">${I('menu')}<span>More</span></button></nav>
-  <header class="dtop"><div class="dtl"><button class="avbtn" data-act="tab:account" aria-label="Account">${avHTML()}</button><div><b>${esc(S.biz.name||'Your page')}</b><small>${esc(url())}</small></div></div><div class="dtr">${langBtn()}<button class="uib bell" data-act="bell" aria-label="Notifications">${I('bell')}${S.unread?`<i>${S.unread>9?'9+':S.unread}</i>`:''}</button>${uiBtn()}${pill}${st==='pro'&&S.tier==='premium'?'':`<button class="btn sm soft" data-act="${st==='pro'?'upgrade':'paywall'}">Upgrade</button>`}</div></header>
+  <header class="dtop"><div class="dtl"><button class="avbtn" data-act="tab:account" aria-label="Account">${avHTML()}</button><div><b>${esc(S.biz.name||'Your page')}</b><small>${esc(url())}</small><button class="mstat${st!=='pro'&&(st!=='trial'||l<=2)?' warn':''}" data-act="tab:plan">${st==='pro'?tn+' plan':st==='trial'?`Trial · ${l} day${l===1?'':'s'} left`:st==='grace'?'Trial ended · choose a plan':'Page paused'}</button></div></div><div class="dtr">${langBtn()}<button class="uib bell" data-act="bell" aria-label="Notifications">${I('bell')}${S.unread?`<i>${S.unread>9?'9+':S.unread}</i>`:''}</button>${uiBtn()}${pill}${st==='pro'&&S.tier==='premium'?'':`<button class="btn sm soft" data-act="${st==='pro'?'upgrade':'paywall'}">Upgrade</button>`}</div></header>
   <main class="dmain" id="dmain">${tabHTML()}</main>`;
   fillLive();
   if(S.tab==='stats'&&!S.check.stats){S.check.stats=true;save()}
@@ -803,6 +804,7 @@ function tabHTML(){
       ${S.bonus?`<div class="reward">${I('gift')}3 extra trial days added. Thanks for finishing setup.</div>`:S.plan?'':`<div class="reward">${I('gift')}Finish all 7 and get 3 extra trial days.</div>`}
     </div></div>`;
   }
+  if(isMob()&&['stats','reviews','share','card'].includes(S.tab))return mobTab();
   if(S.tab==='stats'){
     if(!hasStats())return `<h1>Stats</h1><div class="box empty"><span class="eic">${I('chart')}</span><h3>No visits yet</h3><p>Share your link and you’ll see visits and taps here, day by day.</p><div class="acts" style="justify-content:center"><button class="btn sm" data-act="copy">${I('copy')}Copy link</button><button class="btn sm soft" data-act="insta">${I('ig')}Add to Instagram</button></div>${WFB.live?'':'<p class="note">Tip: open your page in another tab to log a visit</p>'}</div>`;
     const s=stats(),mx=Math.max(1,...s.arr.map(a=>a.v)),days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],today=new Date().getDay();
@@ -1038,6 +1040,8 @@ function act(a,el){
     case 'copy':(S.published?shareLink(true):Promise.resolve('https://'+url())).then(copy);break;
     case 'vcard':if(VIEW)vcard(VIEW);break;
     case 'copyrev':copy(reviewLink());break;
+    case 'rvtab':{S.rvTab=v;const m=$('#dmain');if(m)m.innerHTML=tabHTML();break}
+    case 'dshare':{const lk='https://'+url();if(navigator.share)navigator.share({title:S.biz.name,url:lk}).catch(()=>{});else copy(lk);break}
     case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="${posterStyle()};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div>${qrBtns()}<button class="btn wide soft" style="margin-top:12px" data-act="copy">${I('copy')}Copy link</button>${WFB.live?'':'<p class="note" style="text-align:center;margin-top:10px">Demo QR opens your page without the logo, to keep the code scannable.</p>'}`);fillLive();break}
     case 'insta':insta();break;
     case 'ao':{S.addons=aoSel();const i=S.addons.indexOf(v);if(i>-1)S.addons.splice(i,1);else S.addons.push(v);save();const m=$('#addonsMount');if(m)m.innerHTML=addonsHTML('page');else if(S.screen==='dash')rDash();break}
@@ -1516,7 +1520,7 @@ const QL={
   oT:'What do you do? In one line',oPh:'e.g. Wedding photographer, Tuition classes',oErr:'Tell us what you do in one line.',prev:'Preview',
   t2:'Make it yours',s2:'All optional. Skip anything you don’t have.',logo:'Add your logo',logoChange:'Change logo',logoH:'We’ll match your card colours to it',
   loc:'Use my shop location',locDone:'Location added',locH:'Tap this while you’re at your shop',locBusy:'Finding your location…',ig:'Instagram',pub:'Save and publish',pubH:'We’ll email you a 6-digit code to save your card.',
-  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',ltH:'Tap a card to add',tg:'Add a tagline',tgOn:'Tagline',tgH:'One line about you. Optional.',tgPick:'Or pick one',tgPh:'e.g. Fresh cakes, made to order',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram',other:'Others'},lbl:'Button name',lblH:'This is what customers see on your page',lnk:'Link',othPh:'e.g. Book a table, Our catalogue',add:'Add',save:'Save',rm:'Remove',
+  adv:'Want more options?',advB:'Open the full builder',more:'Add more links',moreH:'optional',lt:'Your links',yd:'Your details',ltH:'Tap a card to add',tg:'Add a tagline',tgOn:'Tagline',tgH:'One line about you. Optional.',tgPick:'Or pick one',tgPh:'e.g. Fresh cakes, made to order',lnS:{phone:'Call',email:'Email',upi:'UPI pay',website:'Website',youtube:'YouTube',instagram:'Instagram',other:'Others'},lbl:'Button name',lblH:'This is what customers see on your page',lnk:'Link',othPh:'e.g. Book a table, Our catalogue',add:'Add',save:'Save',rm:'Remove',
   ln:{phone:'Call number',email:'Email',upi:'UPI ID (for payments)',website:'Website',youtube:'YouTube'},
   menuL:{Menu:'Menu link',"Price list":'Price list link',Catalogue:'Catalogue link',Services:'Services link',Portfolio:'Portfolio link','Latest video':'Latest video link'},
   errName:'Enter your shop name.',errWa:'Enter a 10-digit WhatsApp number.',locErr:'Couldn’t get your location. You can add it later in the full builder.'},
@@ -1528,7 +1532,7 @@ const QL={
   oT:'நீங்கள் என்ன செய்கிறீர்கள்? ஒரு வரியில்',oPh:'எ.கா. திருமண புகைப்படக்காரர், டியூஷன் வகுப்புகள்',oErr:'நீங்கள் செய்வதை ஒரு வரியில் சொல்லுங்கள்.',prev:'முன்னோட்டம்',
   t2:'உங்கள் ஸ்டைல்',s2:'எல்லாம் விருப்பம் தான். இல்லாததை விட்டுவிடுங்கள்.',logo:'லோகோ சேர்க்க',logoChange:'லோகோ மாற்ற',logoH:'அதற்கு ஏற்ற நிறம் தானாக வரும்',
   loc:'என் கடை இருப்பிடம்',locDone:'இருப்பிடம் சேர்க்கப்பட்டது',locH:'கடையில் இருக்கும்போது தட்டவும்',locBusy:'இருப்பிடம் தேடுகிறது…',ig:'இன்ஸ்டாகிராம்',pub:'சேமித்து வெளியிடு',pubH:'கார்டைச் சேமிக்க உங்கள் மின்னஞ்சலுக்கு 6 இலக்கக் குறியீடு அனுப்புவோம்.',
-  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',tg:'டேக்லைன் சேர்க்க',tgOn:'டேக்லைன்',tgH:'உங்களைப் பற்றி ஒரு வரி. விருப்பம்.',tgPick:'அல்லது ஒன்றைத் தேர்வு செய்யுங்கள்',tgPh:'எ.கா. ஆர்டரின் பேரில் புதிய கேக்குகள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா',other:'மற்றவை'},lbl:'பட்டன் பெயர்',lblH:'உங்கள் பக்கத்தில் வாடிக்கையாளர்கள் பார்ப்பது இது',lnk:'லிங்க்',othPh:'எ.கா. டேபிள் புக் செய்ய, எங்கள் கேட்டலாக்',add:'சேர்',save:'சேமி',rm:'நீக்கு',
+  adv:'மேலும் வசதிகள் வேண்டுமா?',advB:'முழு பில்டரைத் திறக்க',more:'மேலும் லிங்குகள் சேர்க்க',moreH:'விருப்பம்',lt:'உங்கள் லிங்குகள்',yd:'உங்கள் விவரங்கள்',ltH:'சேர்க்க ஒரு கார்டைத் தட்டுங்கள்',tg:'டேக்லைன் சேர்க்க',tgOn:'டேக்லைன்',tgH:'உங்களைப் பற்றி ஒரு வரி. விருப்பம்.',tgPick:'அல்லது ஒன்றைத் தேர்வு செய்யுங்கள்',tgPh:'எ.கா. ஆர்டரின் பேரில் புதிய கேக்குகள்',lnS:{phone:'அழைப்பு',email:'மின்னஞ்சல்',upi:'UPI',website:'இணையதளம்',youtube:'யூடியூப்',instagram:'இன்ஸ்டா',other:'மற்றவை'},lbl:'பட்டன் பெயர்',lblH:'உங்கள் பக்கத்தில் வாடிக்கையாளர்கள் பார்ப்பது இது',lnk:'லிங்க்',othPh:'எ.கா. டேபிள் புக் செய்ய, எங்கள் கேட்டலாக்',add:'சேர்',save:'சேமி',rm:'நீக்கு',
   ln:{phone:'அழைப்பு எண்',email:'மின்னஞ்சல்',upi:'UPI ஐடி (பணம் பெற)',website:'இணையதளம்',youtube:'யூடியூப்'},
   menuL:{Menu:'மெனு லிங்க்',"Price list":'விலைப்பட்டியல் லிங்க்',Catalogue:'கேட்டலாக் லிங்க்',Services:'சேவைகள் லிங்க்',Portfolio:'போர்ட்ஃபோலியோ லிங்க்','Latest video':'சமீபத்திய வீடியோ லிங்க்'},
   errName:'கடை பெயரை உள்ளிடவும்.',errWa:'10 இலக்க வாட்ஸ்அப் எண்ணை உள்ளிடவும்.',locErr:'இருப்பிடம் கிடைக்கவில்லை. பின்னர் முழு பில்டரில் சேர்க்கலாம்.'}
@@ -1553,6 +1557,7 @@ function rQuick(){
     <div class="qktiles" role="radiogroup">${CATS.map(c=>`<button class="qktile${S.cat===c.id?' on':''}${c.id==='other'?' oth':''}" data-act="qkcat:${c.id}" role="radio" aria-checked="${S.cat===c.id}"><span class="qti">${I(c.i)}</span><b>${esc(L.cats[c.id]||c.n)}</b></button>`).join('')}</div>
     ${S.cat==='other'&&S.qother?`<form id="qkFormO" class="qkother" novalidate><label class="f">${L.oT}<input id="q-other" data-k="catOther" value="${esc(S.catOther||'')}" placeholder="${esc(L.oPh)}" maxlength="60" autocomplete="off"></label><div class="fe" id="fe-q-other"></div><button class="btn wide qkbig" type="submit">${L.next} ${I('arrow')}</button></form>`:''}`;
   if(st===2)body=`<h1>${L.t2}</h1><p class="hint">${L.s2}</p>
+    <div class="qklt mobonly"><b>${L.yd||'Your details'}</b></div>
     <div class="qkopts">
       <label class="qkopt${S.logo?' done':''}" for="q-logo"><span class="qti">${S.logo?`<img src="${S.logo}" alt="">`:I('img')}</span><span><b>${S.logo?L.logoChange:L.logo}</b><small>${L.logoH}</small></span>${S.logo?I('check'):I('plus')}<input type="file" id="q-logo" accept="image/*" hidden></label>
       <button class="qkopt${has(S.biz.tagline)?' done':''}" data-act="qktag" id="qkTag"><span class="qti">${I('pen')}</span><span><b>${has(S.biz.tagline)?L.tgOn:L.tg}</b><small>${has(S.biz.tagline)?esc(S.biz.tagline):L.tgH}</small></span>${has(S.biz.tagline)?I('check'):I('plus')}</button>
@@ -1574,7 +1579,7 @@ const qkLnShortLabel=(k,L)=>(L.lnS&&L.lnS[k])||qkLnLabel(k,L);
 function qkLnShort(k){const v=String(S.links[k]||'').trim();if(!v)return '';if(k==='instagram')return '@'+v.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'');if(LINKS[k].v==='mob')return mobDigits(v);return v.replace(/^https?:\/\//i,'').replace(/^www\./i,'')}
 function qkLinksHTML(L){
   const ks=qkLnKeys();
-  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map(k=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(has(S.labels&&S.labels[k])?S.labels[k]:qkLnShortLabel(k,L))}</b>${on?`<span class="qkok" aria-label="Added">${I('check')}</span>`:''}</button>`}).join('')}</div>`;
+  return `<div class="qklt"><b>${L.lt}</b><small>${L.ltH}</small></div><div class="qklinks">${ks.map((k,i)=>{const on=has(S.links[k]);return `<button type="button" class="qkln${on?' on':''}${i===ks.length-1&&ks.length%4===3?' w2':''}" data-act="qkln:${k}"><i>${I(LINKS[k].i)}</i><b>${esc(has(S.labels&&S.labels[k])?S.labels[k]:qkLnShortLabel(k,L))}</b>${on?`<span class="qkok" aria-label="Added">${I('check')}</span>`:''}</button>`}).join('')}</div>`;
 }
 function qkLnOpen(k){
   const L=qL(),D=LINKS[k],mob=D.v==='mob',orig=S.links[k]||'',on=has(orig),origL=S.labels?S.labels[k]:undefined;
@@ -1662,6 +1667,56 @@ async function qkPublish(el){
 
 
 /* ----- Dashboard → Design: background, intro animation, transitions, colours ----- */
+/* ---------- phone dashboard (My card, Stats, Reviews, Share): simple red · white · black app style ---------- */
+const isMob=()=>matchMedia('(max-width:720px)').matches;
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('macc')){S.mLookOpen=e.target.open}},true);
+let MOBW=null;addEventListener('resize',()=>{const m=isMob();if(MOBW!==null&&m!==MOBW&&S.screen==='dash'&&$('#dash'))rDash();MOBW=m});
+const mHero=(t,sub,inner='')=>`<section class="mh"><h1>${t}</h1>${sub?`<p class="mhs">${sub}</p>`:''}${inner}</section>`;
+function mobTab(){const u=url();
+  if(S.tab==='card'){
+    const st0=S.step;S.step=4;const look=stepHTML();S.step=st0;
+    const sw=[...new Set([...(S.palette||[]),...SWATCH])].slice(0,10),vk=visKeys(S),nb=vk.filter(k=>sizeOf(S,k,vk)==='big').length;
+    const tiles=[['user','Details',hasLoc(S)?'Name, about, location':'Name and about',0,false],['img','Logo',S.logo?'✓ Uploaded':'Using initials',1,!!S.logo],['menu','Links',filled()+' links · hours '+(S.hours.on?'on':'off'),2,false],['sliders','Layout',nb+' big · '+(vk.length-nb)+' icons',3,false]];
+    const lk=[((THEMES.find(t=>t[0]===S.look.theme)||[])[1]||'')+' theme',S.prem.intro?'intro on':'',S.prem.offer?'offer on':''].filter(Boolean).join(' · ');
+    return `${mHero('My card','Change anything. Tap Save to make it live.',`<div class="mhcard"><div class="mkmini"><div class="mkscr" id="wzPhone">${phoneHTML(S,{edit:true})}</div></div>
+      <div class="mhside"><span class="mklive"><i></i>Live at<b>${esc(u)}</b></span><button class="mbtn" data-act="preview">${I('eye')}Full preview</button>${S.prem.intro?`<button class="mbtn g" data-act="replay">${I('refresh')}Play intro</button>`:''}<button class="mbtn g" data-act="tab:share">${I('share')}Share card</button></div></div>`)}
+      <div class="dsform mform">${banner()}<p class="msec">Edit</p><div class="mg2">${tiles.map(([i,t,sub,n,ok])=>`<button class="mtile" data-act="edit:${n}"><span class="mic">${I(i)}</span><b>${t}</b><small${ok?' class="ok"':''}>${esc(sub)}</small></button>`).join('')}</div>
+      <p class="msec">Design</p>
+      <div class="mbox"><h3>Main colour<small>${S.logo?'from your logo':'add a logo for matching colours'}</small></h3><div class="sws msw">${sw.map(h=>`<button class="swb${S.colors.accent===h?' on':''}" style="background:${h}" data-act="sw:${h}" aria-label="Colour ${h}"></button>`).join('')}<label class="swb swc" style="background:${S.colors.accent}" aria-label="Pick any colour"><input type="color" data-k="colors.accent" value="${esc(S.colors.accent)}"></label></div></div>
+      <details class="mbox macc"${S.mLookOpen?' open':''}><summary class="mrow"><span class="mic">${I('palette')}</span><span class="tx"><b>Look, intro and offer</b><small>${esc(lk||'Theme, background, intro')}</small></span><span class="go">${I('down')}</span></summary><div class="maccb dslook">${look}</div></details>
+      <div class="dsbar${S.designDirty?' on':''}" role="status"><span>${I('edit')}Unsaved changes</span><button class="btn sm ghost" data-act="ds-undo">Discard</button><button class="btn sm" data-act="ds-save">Save</button></div></div>`;
+  }
+  if(S.tab==='stats'){
+    if(!hasStats())return mHero('Stats','Visits and taps, day by day.')+`<div class="mbox mempty"><span class="mic">${I('chart')}</span><b>No visits yet</b><small>Share your link and your numbers will show up here.</small><div class="macts"><button class="mbtn" data-act="copy">${I('copy')}Copy link</button><button class="mbtn g" data-act="insta">${I('ig')}Add to Instagram</button></div></div>`;
+    const s=stats(),mx=Math.max(1,...s.arr.map(a=>a.v)),dl=['S','M','T','W','T','F','S'],today=new Date().getDay();
+    const taps=[[label(S,'whatsapp'),s.wa],[label(S,'phone'),s.call],[label(S,'maps'),s.maps],[label(S,'instagram'),s.ig],[label(S,'upi'),s.upi]],tm=Math.max(1,...taps.map(t=>t[1]));
+    return mHero('Stats','',`<span class="mchip k">Last 7 days</span><div class="mbig"><b>${s.tot}</b><span>visits</span></div><div class="mbars">${s.arr.map((a,i)=>`<div class="${i===6?'on':''}"><em>${a.v||''}</em><i style="height:${Math.max(4,Math.round(a.v/mx*70))}px"></i><small>${dl[(today-6+i+70)%7]}</small></div>`).join('')}</div>`)+
+    `<div class="mg2">${[['wa',label(S,'whatsapp'),s.wa],['phone',label(S,'phone'),s.call],['pin',label(S,'maps'),s.maps],['ig',label(S,'instagram'),s.ig]].map(([i,l,n])=>`<div class="mtile st"><span class="mic">${I(i)}</span><span class="mnum">${n}</span><small>${esc(l)} taps</small></div>`).join('')}</div>
+    <div class="mbox"><h3>What people tap<small>this week</small></h3>${taps.map(([n,v])=>`<div class="mtap"><div><span>${esc(n)}</span><b>${v}</b></div><s><i style="width:${v/tm*100}%"></i></s></div>`).join('')}</div>${realOn()?'':'<p class="note mnote">Demo: sample numbers. Real visits show once people open your link.</p>'}`;
+  }
+  if(S.tab==='reviews'){
+    const all=S.reviews,pend=all.filter(r=>!r.ok&&!r.hidden),live=all.filter(r=>r.ok),hid=all.filter(r=>!r.ok&&r.hidden),rl=reviewLink().replace(/^https?:\/\//,'');
+    const vis=all.filter(r=>!r.hidden),avg=vis.length?vis.reduce((a,r)=>a+r.stars,0)/vis.length:0,dist=[5,4,3,2,1].map(n=>[n,vis.filter(r=>r.stars===n).length]),dm=Math.max(1,...dist.map(d=>d[1]));
+    let tab=S.rvTab||(pend.length?'wait':'live');const lists={wait:pend,live,hid};if(!lists[tab])tab='wait';
+    const stars=n=>`<span class="mst">${'★'.repeat(n)}<span>${'★'.repeat(5-n)}</span></span>`;
+    const card=r=>`<div class="mrv"><div class="hd"><span class="av">${esc((r.name||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(r.name||'Customer')}</b>${stars(r.stars)}</div>${r.text?`<p>${esc(r.text)}</p>`:''}<div class="macts">${tab==='wait'?`<button class="mact ok" data-act="rev-ok:${r.id}">${I('check')}Show on card</button><button class="mact" data-act="rev-hidew:${r.id}">${I('eye')}Hide</button><button class="mact del" data-act="rev-del:${r.id}" aria-label="Delete review">${I('x')}</button>`:tab==='live'?`<button class="mact" data-act="rev-hide:${r.id}">${I('eye')}Hide from card</button>`:`<button class="mact" data-act="rev-unhide:${r.id}">${I('refresh')}Unhide</button><button class="mact del" data-act="rev-del:${r.id}" aria-label="Delete review">${I('x')}</button>`}</div></div>`;
+    const wa='https://wa.me/?text='+encodeURIComponent('Loved our service? Please leave a quick review for '+(S.biz.name||'us')+': '+reviewLink());
+    return mHero('Reviews','',vis.length?`<div class="mrate"><div><div class="big">${avg.toFixed(1)}</div>${stars(Math.round(avg))}<small>${vis.length} review${vis.length>1?'s':''}</small></div><div class="mdist">${dist.map(([n,c])=>`<div>${n}★<s><i style="width:${c/dm*100}%"></i></s>${c}</div>`).join('')}</div></div>`:`<p class="mhs">Reviews from real customers show here.</p>`)+
+    (S.plan&&S.tier==='basic'?`<div class="mbox mnoteb">${I('crown')}<span>Reviews show on your card with <b>Premium</b>.</span><button class="mact" data-act="upgrade">Upgrade</button></div>`:'')+
+    (all.length?`<div class="mseg">${[['wait','Waiting',pend.length],['live','On card',live.length],['hid','Hidden',hid.length]].map(([k,l,n])=>`<button class="${tab===k?'on':''}" data-act="rvtab:${k}">${l}<em>${n}</em></button>`).join('')}</div>${lists[tab].length?lists[tab].map(card).join(''):`<p class="mnone">${tab==='wait'?'No new reviews waiting.':tab==='live'?'No reviews on your card yet.':'Nothing hidden.'}</p>`}`:'')+
+    `<div class="mbox"><h3>Get more reviews</h3><p class="msub">Send this link to happy customers. No sign-up needed.</p><div class="mlink"><span>${esc(rl)}</span><button data-act="copyrev">Copy</button></div><div class="macts"><a class="mact ok wide" href="${esc(wa)}" target="_blank" rel="noopener">${I('wa')}Send on WhatsApp</a></div><button class="link msee" data-act="revform">See what customers see</button></div>`;
+  }
+  if(S.tab==='share'){
+    return mHero('Share','Put your card everywhere customers look.',`<div class="mqr"><b>${esc(S.biz.name)}</b><div class="q" data-qr>${qrSvg('https://'+u)}</div><small>${esc(u)}</small></div>`)+
+    `<div class="mbox"><h3>Share to</h3><div class="mshare"><a href="https://wa.me/?text=${encodeURIComponent('Check out '+S.biz.name+': https://'+u)}" target="_blank" rel="noopener" data-wa-share><span>${I('wa')}</span>WhatsApp</a><button data-act="insta"><span>${I('ig')}</span>Instagram bio</button><button data-act="dshare"><span>${I('share')}</span>More apps</button><button data-act="copy" class="dk"><span>${I('copy')}</span>Copy link</button></div></div>
+    <div class="mbox"><h3>Your link</h3><div class="mlink"><span data-live-text>${esc(u)}</span><button data-act="copy">Copy</button></div></div>
+    <div class="mbox mlist"><p class="msec in">Print and download</p>
+      <div class="mrow"><span class="mic">${I('qr')}</span><span class="tx"><b>QR code</b><small>PNG image</small></span><button class="mact" data-act="qrdl:png">${I('down')}Save</button></div>
+      <div class="mrow"><span class="mic">${I('img')}</span><span class="tx"><b>A5 poster</b><small>PDF for your counter or table</small></span><button class="mact" data-act="qrdl:pdf">${I('down')}Save</button></div>
+      <div class="mrow"><span class="mic">${I('print')}</span><span class="tx"><b>Print poster</b><small>Opens the print window</small></span><button class="mact" data-act="qrdl:print">Print</button></div></div>`;
+  }
+  return '';
+}
 function designHTML(){
   const st0=S.step;S.step=4;const look=stepHTML();S.step=st0;
   const sw=[...new Set([...(S.palette||[]),...SWATCH])].slice(0,10);
