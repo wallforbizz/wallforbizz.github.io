@@ -390,7 +390,7 @@ async function qrDownload(kind,el){
       w.document.write(`<!doctype html><title>${esc(S.biz.name)} poster</title><style>@page{size:A5;margin:0}html,body{margin:0;background:#fff}img{display:block;width:148mm;height:210mm;margin:0 auto}@media screen{body{background:#333;padding:20px}img{width:min(148mm,90vw);height:auto;box-shadow:0 10px 40px #000a}}</style><img src="${u}" alt="Poster" onload="setTimeout(()=>print(),200)">`);w.document.close();done();return}
   }catch(e){done();toast('Couldn’t make the file',errMsg(e),'x')}
 }
-const qrBtns=()=>`<div class="qrdl"><button class="btn sm soft" data-act="qrdl:png">${I('down')}QR (PNG)</button><button class="btn sm soft" data-act="qrdl:pdf">${I('down')}A5 poster (PDF)</button><button class="btn sm soft" data-act="qrdl:print">${I('print')}Print poster</button></div>`;
+const qrBtns=()=>`<div class="qrdl"><button class="btn sm soft" data-act="qrdl:png">${I('down')}<span class="deski">QR (PNG)</span><span class="mobi">QR</span></button><button class="btn sm soft" data-act="qrdl:pdf">${I('down')}<span class="deski">A5 poster (PDF)</span><span class="mobi">Poster</span></button><button class="btn sm soft" data-act="qrdl:print">${I('print')}<span class="deski">Print poster</span><span class="mobi">Print</span></button></div>`;
 /* QR poster colours: a deeper version of the main colour so the shop name stays readable at the top and the bottom */
 const posterCols=()=>{const a=S.colors.accent||'#e23d4b',top=mix(a,'#000000',.68),dk=mix(a,'#000000',.36);return {top,dk,fg:onC(mix(top,dk,.35))}};
 const posterStyle=()=>{const {top,dk,fg}=posterCols();return `background:linear-gradient(170deg,${top},${dk});color:${fg}`};
@@ -1033,16 +1033,16 @@ function act(a,el){
     case 'trans':S.prem.trans=v;rWizard();preview(true);break;
     case 'idur':S.prem.idur=v;rWizard();preview(true);break;
     case 'ptog':S.prem[v]=!S.prem[v];rWizard();if(v==='intro'&&S.prem.intro)preview(true);break;
-    case 'replay':preview(true);if(innerWidth<900)fullPreview(S,true);break;
+    case 'replay':preview(true);if(innerWidth<900)introOnly();break;
     case 'wshare':{const u=location.href.split('#review')[0],t=(VIEW&&VIEW.biz.name)||document.title;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>toast('Link copied','Paste it anywhere to share.','check'),()=>{});break}
     case 'pv':S.pv=v;save();if(S.screen==='quick')rQuick();else if(S.screen==='dash'){const m=$('#dmain');if(m){m.innerHTML=tabHTML();fitWeb()}}else preview();break;
-    case 'preview':if(innerWidth<900){fullPreview(S,S.screen==='wizard'&&S.step===4&&premOn(S)&&S.prem.intro);break}modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
+    case 'preview':if(innerWidth<900){fullPreview(S,premOn(S)&&!!S.prem.intro);break}modal(`<div class="phone">${phoneHTML(S,{edit:true,intro:S.screen==='wizard'&&S.step===4})}</div>`,'phonewrap');break;
     case 'copy':(S.published?shareLink(true):Promise.resolve('https://'+url())).then(copy);break;
     case 'vcard':if(VIEW)vcard(VIEW);break;
     case 'copyrev':copy(reviewLink());break;
     case 'rvtab':{S.rvTab=v;const m=$('#dmain');if(m)m.innerHTML=tabHTML();break}
     case 'dshare':{const lk='https://'+url();if(navigator.share)navigator.share({title:S.biz.name,url:lk}).catch(()=>{});else copy(lk);break}
-    case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="${posterStyle()};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div>${qrBtns()}<button class="btn wide soft" style="margin-top:12px" data-act="copy">${I('copy')}Copy link</button>${WFB.live?'':'<p class="note" style="text-align:center;margin-top:10px">Demo QR opens your page without the logo, to keep the code scannable.</p>'}`);fillLive();break}
+    case 'qr':{const a=S.colors.accent;modal(`<h2>Your QR code</h2><p class="hint">Print it for your counter, table or packaging.</p><div class="poster" style="${posterStyle()};margin-top:16px"><h3>${esc(S.biz.name)}</h3><div class="qr" data-qr>${qrSvg('https://'+url())}</div><b style="font-size:14px">${esc(url())}</b></div>${qrBtns()}<button class="btn wide soft qrcopy" style="margin-top:12px" data-act="copy">${I('copy')}Copy link</button>${WFB.live?'':'<p class="note qrnote" style="text-align:center;margin-top:10px">Demo QR opens your page without the logo, to keep the code scannable.</p>'}`,'qrbox');fillLive();break}
     case 'insta':insta();break;
     case 'ao':{S.addons=aoSel();const i=S.addons.indexOf(v);if(i>-1)S.addons.splice(i,1);else S.addons.push(v);save();const m=$('#addonsMount');if(m)m.innerHTML=addonsHTML('page');else if(S.screen==='dash')rDash();break}
     case 'ao-send':aoModal();break;
@@ -1617,6 +1617,10 @@ function fullPreview(st=S,intro){
   document.body.appendChild(d);document.documentElement.classList.add('fpv-on');run();
   d.querySelector('.fpv-x').focus({preventScroll:true});
 }
+/* Play intro on phones: show just the intro full screen, then close by itself (tap anywhere to close sooner) */
+function introOnly(){fullPreview(S,true);const d=document.querySelector('.fpv');if(!d)return;d.classList.add('ionly');
+  const end=()=>{clearTimeout(t);if(document.querySelector('.fpv')===d)fpvClose()};const t=setTimeout(end,idurOf(S)*1000+350);
+  d.addEventListener('click',e=>{if(!e.target.closest('.fpv-x'))end()},{capture:true,once:true})}
 const fpvClose=()=>{const d=document.querySelector('.fpv');if(d){d.classList.add('out');setTimeout(()=>d.remove(),180)}document.documentElement.classList.remove('fpv-on')};
 function qkPreview(){const p=$('#qkPhone');if(p)p.innerHTML=phoneHTML(S,{edit:true});const w=$('#qkWeb');if(w){w.innerHTML=webHTML(S,{edit:true});fitWeb()}const u=$('#qkUrl');if(u)u.textContent=url()}
 function qkInput(k){
